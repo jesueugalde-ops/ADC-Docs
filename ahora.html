@@ -191,9 +191,12 @@ h2::before{content:'';flex:none;width:34px;height:1px;background:linear-gradient
 @keyframes respira{0%,100%{stroke-opacity:.55}50%{stroke-opacity:1}}
 /* Centro */
 .centro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 17%;pointer-events:none}
-.cimg{position:relative;width:27cqw;height:27cqw;width:min(27cqw,160px);height:min(27cqw,160px);display:flex;align-items:center;justify-content:center;margin-bottom:2.2cqw;border:1px solid var(--oro-borde-med);border-radius:10px;outline:1px solid var(--oro-borde);outline-offset:4px;background:rgba(3,3,4,.55);overflow:hidden;box-shadow:0 0 26px rgba(201,168,76,.16)}
+.cpar{display:flex;align-items:center;justify-content:center;gap:2.6cqw;margin-bottom:2.2cqw}
+.cpar .cimg{margin-bottom:0}
+.cimg{position:relative;width:18cqw;height:18cqw;width:min(18cqw,110px);height:min(18cqw,110px);flex:none;display:flex;align-items:center;justify-content:center;margin-bottom:2.2cqw;border:1px solid var(--oro-borde-med);border-radius:10px;outline:1px solid var(--oro-borde);outline-offset:4px;background:rgba(3,3,4,.55);overflow:hidden;box-shadow:0 0 26px rgba(201,168,76,.16)}
 .cimg img{display:block;width:100%;height:100%;object-fit:contain}
 .cimg img[hidden]{display:none}
+.cimg.imi{width:23cqw;height:18cqw;width:min(23cqw,138px);height:min(18cqw,110px)}
 .cimg .cn{font:300 clamp(28px,9cqw,52px)/1 var(--serif);color:var(--oro);opacity:.8}
 .cimg.cambia{animation:cambia .7s var(--ease) both}
 @keyframes cambia{0%{opacity:0;transform:scale(.88) rotate(-2deg);filter:brightness(1.7)}100%{opacity:1;transform:none;filter:none}}
@@ -206,7 +209,8 @@ h2::before{content:'';flex:none;width:34px;height:1px;background:linear-gradient
   .centro{padding:0 14%}
   .centro .k{display:none}
   .centro.pv #cmk{display:block;margin-top:0;margin-bottom:2px}
-  .cimg{margin-bottom:1.8cqw;outline:none}
+  .cpar{margin-bottom:1.8cqw;gap:2cqw}
+  .cimg{outline:none}
   .centro .v{font-size:clamp(12.5px,3.9cqw,16px)}
   .centro .v+.v{margin-top:2px}
 }
@@ -224,7 +228,7 @@ h2::before{content:'';flex:none;width:34px;height:1px;background:linear-gradient
 <div class="reloj">
 <svg id="rj" viewBox="-10 -10 640 640" role="img" aria-label="Reloj de 24 horas del Tonalpohualli"></svg>
 <div class="centro">
-<div class="cimg" id="cimg"><img id="cim" alt="" hidden><span class="cn" id="cnum"></span></div>
+<div class="cpar"><div class="cimg" id="cimg" title="Momento"><img id="cim" alt="" hidden><span class="cn" id="cnum"></span></div><div class="cimg imi" id="cimg2" title="Imantli"><img id="cim2" alt="" hidden><span class="cn" id="cnum2"></span></div></div>
 <div class="hora" id="hh">--:--:--</div>
 <div class="k" id="cmk">Momento</div><div class="v" id="cm">—</div>
 <div class="k" id="ck">Hora · Imantli</div><div class="v" id="ci">—</div></div>
@@ -433,6 +437,19 @@ const CR=2*Math.PI*205; /* circunferencia del anillo de progreso */
 const BASE="https://jesueugalde-ops.github.io/ADC-Docs/",
 IMG=new Array(20).fill(undefined); /* undefined = buscando · null = no hay · texto = ruta que sí cargó */
 function cands(i){const fn="img/tonal/"+p2(i+1)+"-"+S[i].toLowerCase()+".png?v=115";return[fn,BASE+fn]}
+/* ── Imágenes de los Imantli (V1.15): una por número de Imantli (1-20), no por nombre, porque 3/8 Mictlantecuhtli, 5/11 Xochipilli y 6/20 Xochiquetzalli
+   se pintan distinto en el códice. Primero se busca img/imantli/NN-nombre.png (redibujo limpio, fondo transparente);
+   si aún no existe, img/imantli/NN-nombre.jpg (escena del Borgia en tarjeta). Sin ninguna, se muestra el número. */
+const IMSL=["centeotl","pahtecatl","mictlantecuhtli","quetzalcoatl","xochipilli","xochiquetzalli","tlaloc","mictlantecuhtli","tlahuizcalpantecuhtli","mixcoatl","xochipilli","tonatiuh","tezcatlipoca","xipe-totec","macuilxochitl","mayahuel","tlazohteotl","mictlancihuatl","chalchiuhtlicue","xochiquetzalli"],
+IMI=new Array(20).fill(undefined);let cenI=-1;
+function candsI(i){const b="img/imantli/"+p2(i+1)+"-"+IMSL[i];return[b+".png?v=116",b+".jpg?v=116",BASE+b+".png?v=116",BASE+b+".jpg?v=116"]}
+function probeI(i){const c=candsI(i);let n=0;
+ (function next(){if(n>=c.length){IMI[i]=null;if(cenI===i)showImgI(i);return}
+  const u=c[n++],im=new Image();im.onload=()=>{IMI[i]=u;if(cenI===i)showImgI(i)};im.onerror=next;im.src=u})()}
+function showImgI(i){
+ const u=IMI[i],im=g("cim2"),n=g("cnum2");n.textContent=i+1;
+ if(typeof u==="string"){if(im.getAttribute("src")!==u)im.src=u;im.alt="Imantli "+(i+1)+": "+IM[i];im.hidden=false;n.hidden=true}
+ else{im.hidden=true;n.hidden=false}}
 function probe(i){const c=cands(i);let n=0;
  (function next(){if(n>=c.length){IMG[i]=null;paint(i);return}
   const u=c[n++],im=new Image();im.onload=()=>{IMG[i]=u;paint(i)};im.onerror=next;im.src=u})()}
@@ -496,8 +513,8 @@ function center(k,pv,flash){
  g("cmk").textContent=pv?"Momento · "+fmt(ANC[O.P]+k*18)+"–"+fmt(ANC[O.P]+k*18+18):"Momento";
  g("ck").textContent="Hora · Imantli "+(im+1);g("ci").textContent=IM[im];
  g("cm").classList.toggle("pvw",pv);g("cmk").classList.toggle("pvw",pv);c.classList.toggle("pv",pv);
- const nuevo=cenS!==s;cenS=s;cenK=k;showImg(s);
- if(flash&&nuevo&&!REDUCE){const f=g("cimg");f.classList.remove("cambia");void f.offsetWidth;f.classList.add("cambia")}}
+ const nuevo=cenS!==s,nuevoI=cenI!==im;cenS=s;cenI=im;cenK=k;showImg(s);showImgI(im);
+ if(flash&&!REDUCE){[[nuevo,"cimg"],[nuevoI,"cimg2"]].forEach(([c,id])=>{if(c){const f=g(id);f.classList.remove("cambia");void f.offsetWidth;f.classList.add("cambia")}})}}
 function setPv(k){
  clearTimeout(pvT);
  MOS.forEach(e=>e.classList.remove("pv"));
@@ -535,6 +552,6 @@ const rj=g("rj");
 rj.addEventListener("mouseover",e=>{const c=e.target.closest&&e.target.closest(".mo");if(c)setPv(+c.dataset.k)});
 rj.addEventListener("mouseleave",()=>{if(HOVER)setPv(null)});
 
-for(let i=0;i<20;i++)probe(i);
+for(let i=0;i<20;i++){probe(i);probeI(i)}
 tick();setInterval(tick,1000)})();
 </script></body></html>
