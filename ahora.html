@@ -426,13 +426,13 @@ g=i=>document.getElementById(i),p2=n=>String(n).padStart(2,"0");
 const REDUCE=matchMedia("(prefers-reduced-motion:reduce)").matches,HOVER=matchMedia("(hover:hover)").matches;
 const CR=2*Math.PI*205; /* circunferencia del anillo de progreso */
 
-/* ── Imágenes de los tonales (V1.14): solo el símbolo sencillo del tonal, sin acompañante ──
+/* ── Imágenes de los tonales (V1.14): símbolo del tonal sin acompañante, PNG con fondo transparente (360 px de ancho) ──
    img/tonal/NN-nombre.png (ej. img/tonal/01-cipactli.png). Los sellos img/NN-nombre.png (tonal + acompañante)
    ya NO se usan en el reloj. Si la página no vive junto a la carpeta img/, se busca la misma ruta en tu GitHub Pages.
    Si no hay imagen, el reloj muestra el número del tonal. */
 const BASE="https://jesueugalde-ops.github.io/ADC-Docs/",
 IMG=new Array(20).fill(undefined); /* undefined = buscando · null = no hay · texto = ruta que sí cargó */
-function cands(i){const fn="img/tonal/"+p2(i+1)+"-"+S[i].toLowerCase()+".png?v=114";return[fn,BASE+fn]}
+function cands(i){const fn="img/tonal/"+p2(i+1)+"-"+S[i].toLowerCase()+".png?v=115";return[fn,BASE+fn]}
 function probe(i){const c=cands(i);let n=0;
  (function next(){if(n>=c.length){IMG[i]=null;paint(i);return}
   const u=c[n++],im=new Image();im.onload=()=>{IMG[i]=u;paint(i)};im.onerror=next;im.src=u})()}
