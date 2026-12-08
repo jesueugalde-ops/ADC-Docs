@@ -171,6 +171,9 @@ h2::before{content:'';flex:none;width:34px;height:1px;background:linear-gradient
 .mo.on+.mi{opacity:0}
 .imn{font:500 12px var(--sans);fill:var(--gris-cl);text-anchor:middle;dominant-baseline:central;transition:fill .6s var(--ease)}
 .imn.on{fill:#0A0806;font-weight:600}
+.imt{pointer-events:none}
+.imp{fill:rgba(6,5,4,.8);stroke:var(--oro-borde-med);stroke-width:.8;transition:stroke .6s var(--ease),fill .6s var(--ease)}
+.imp.on{stroke:#0A0806;stroke-width:1.4;fill:rgba(6,5,4,.92)}
 .tk{stroke:var(--oro-borde-med);stroke-width:1}
 .hl{font:italic 500 21px var(--serif);fill:var(--oro-vivo);text-anchor:middle;dominant-baseline:central}
 .ancla{fill:var(--oro-puro)}
@@ -444,8 +447,14 @@ const IMSL=["centeotl","pahtecatl","mictlantecuhtli","quetzalcoatl","xochipilli"
 IMI=new Array(20).fill(undefined);let cenI=-1;
 function candsI(i){const b="img/imantli/"+p2(i+1)+"-"+IMSL[i];return[b+".png?v=116",b+".jpg?v=116",BASE+b+".png?v=116",BASE+b+".jpg?v=116"]}
 function probeI(i){const c=candsI(i);let n=0;
- (function next(){if(n>=c.length){IMI[i]=null;if(cenI===i)showImgI(i);return}
-  const u=c[n++],im=new Image();im.onload=()=>{IMI[i]=u;if(cenI===i)showImgI(i)};im.onerror=next;im.src=u})()}
+ (function next(){if(n>=c.length){IMI[i]=null;paintI(i);return}
+  const u=c[n++],im=new Image();im.onload=()=>{IMI[i]=u;paintI(i)};im.onerror=next;im.src=u})()}
+/* en el anillo, la imagen del Imantli sigue el giro del anillo pero nunca queda de cabeza (mitad de abajo +180°) */
+function rotI(a){a=mod(a,360);return(a>90&&a<270)?a+180:a}
+function paintI(i){
+ document.querySelectorAll('#rj image.imti[data-i="'+i+'"]').forEach(e=>{if(typeof IMI[i]==="string")e.setAttribute("href",IMI[i]);else e.removeAttribute("href")});
+ const t=document.querySelectorAll("#rj .imn")[i];if(t)t.setAttribute("display",IMI[i]===null?"inline":"none");
+ if(cenI===i)showImgI(i)}
 function showImgI(i){
  const u=IMI[i],im=g("cim2"),n=g("cnum2");n.textContent=i+1;
  if(typeof u==="string"){if(im.getAttribute("src")!==u)im.src=u;im.alt="Imantli "+(i+1)+": "+IM[i];im.hidden=false;n.hidden=true}
@@ -459,7 +468,7 @@ function paint(i){
  if(cenS===i)showImg(i)}
 
 let key="",O=null,P=-1,G=-1,lastG=-2,hand=null,prev=null,pvT=0,cenS=-1,cenK=-1;
-let IMS=[],IMN=[],MOS=[],carga=null,chispa=null,lente=null,lenteImg=null;
+let IMS=[],IMN=[],IMP=[],MOS=[],carga=null,chispa=null,lente=null,lenteImg=null;
 function parts(){const p={};FH.formatToParts(new Date()).forEach(x=>{if(x.type!="literal")p[x.type]=+x.value});p.hour%=24;return p}
 const pt=(r,a)=>{const t=(a-90)*Math.PI/180;return[CX+r*Math.cos(t),CX+r*Math.sin(t)]};
 const arc=(r0,r1,a0,a1)=>{const A=pt(r1,a0),B=pt(r1,a1),C=pt(r0,a1),D=pt(r0,a0);return"M"+A+"A"+r1+" "+r1+" 0 0 1 "+B+"L"+C+"A"+r0+" "+r0+" 0 0 0 "+D+"Z"};
@@ -472,7 +481,8 @@ function ring(an){
     "<circle class='carga' id='carga' cx='"+CX+"' cy='"+CX+"' r='205' transform='rotate(-90 "+CX+" "+CX+")' stroke-dasharray='"+CR.toFixed(2)+"' stroke-dashoffset='"+CR.toFixed(2)+"'/>"+
     "<g id='chispa' transform='rotate(0 "+CX+" "+CX+")'><circle class='chp' cx='"+CX+"' cy='105' r='3.4'/></g>";
  for(let i=0;i<20;i++){const a0=i*18+.5,a1=(i+1)*18-.5,q=pt(255,i*18+9);
-  s+="<path class='im' d='"+arc(240,270,a0,a1)+"'><title>Imantli "+(i+1)+": "+IM[i]+"</title></path><text class='imn' x='"+q[0]+"' y='"+q[1]+"'>"+(i+1)+"</text>"}
+  s+="<path class='im' d='"+arc(240,270,a0,a1)+"'><title>Imantli "+(i+1)+": "+IM[i]+"</title></path><text class='imn' x='"+q[0]+"' y='"+q[1]+"' display='none'>"+(i+1)+"</text>"+
+     "<g class='imt' transform='translate("+q[0]+" "+q[1]+") rotate("+rotI(i*18+9)+")'><rect class='imp' x='-17' y='-13' width='34' height='26' rx='4'/><image class='imti' data-i='"+i+"' x='-15' y='-11' width='30' height='22' preserveAspectRatio='xMidYMid meet'"+(typeof IMI[i]==="string"?" href='"+IMI[i]+"'":"")+"/></g>"}
  for(let k=0;k<80;k++){const a=k*4.5+2.25,q=pt(222,a),sg=k%20,u=typeof IMG[sg]==="string"?" href='"+IMG[sg]+"'":"";
   s+="<path class='mo' data-k='"+k+"' d='"+arc(212,232,k*4.5+.35,(k+1)*4.5-.35)+"'><title>"+S[sg]+" · "+TR[sg]+" · "+fmt(an+k*18)+"–"+fmt(an+k*18+18)+"</title></path>"+
      "<image class='mi' data-s='"+sg+"' x='"+(q[0]-8)+"' y='"+(q[1]-8)+"' width='16' height='16' preserveAspectRatio='xMidYMid meet' transform='rotate("+a+" "+q[0]+" "+q[1]+")'"+u+"/>"}
@@ -485,13 +495,13 @@ function ring(an){
  s+="<g id='mano'><line class='aguja' x1='"+a0[0]+"' y1='"+a0[1]+"' x2='"+a1[0]+"' y2='"+a1[1]+"'/><circle class='pivote' cx='"+a0[0]+"' cy='"+a0[1]+"' r='4'/></g>";
  g("rj").innerHTML=s;
  hand=g("mano");carga=g("carga");chispa=g("chispa");lente=g("lente");lenteImg=g("lenteimg");
- IMS=[...document.querySelectorAll("#rj .im")];IMN=[...document.querySelectorAll("#rj .imn")];MOS=[...document.querySelectorAll("#rj .mo")];
+ IMS=[...document.querySelectorAll("#rj .im")];IMN=[...document.querySelectorAll("#rj .imn")];IMP=[...document.querySelectorAll("#rj .imp")];MOS=[...document.querySelectorAll("#rj .mo")];
  lastG=-2;cenK=-1}
 
 /* ── Marca el Imantli y el Momento actuales; mueve la lente ── */
 function mark(){
  const im=G/4|0;
- IMS.forEach((e,i)=>e.classList.toggle("on",i==im));IMN.forEach((e,i)=>e.classList.toggle("on",i==im));
+ IMS.forEach((e,i)=>e.classList.toggle("on",i==im));IMN.forEach((e,i)=>e.classList.toggle("on",i==im));IMP.forEach((e,i)=>e.classList.toggle("on",i==im));
  MOS.forEach((e,k)=>e.classList.toggle("on",k==G));
  if(G===lastG)return;
  const q=pt(217,G*4.5+2.25),sg=G%20;
