@@ -294,7 +294,7 @@ function calc(v){
  if(idx>=365){o.reinicio=true;return o}
  o.Nn=mod(Y-1610,13)+1;const p=mod(Y-1610,52);o.tb=p/13|0;o.row=p%13;
  o.nem=idx>=360;
- if(o.nem){o.s=5*P+(idx-360);o.nd=idx-360+1;N.push("Día de Nemontemi: el Numeral y el Señor de la Noche solo se obtienen por dictado directo (no hay fórmula). Rumbo, Trecena y Tezcatlipoca no existen en estos días (ausencia estructural).")}
+ if(o.nem){o.s=5*P+(idx-360);o.nd=idx-360+1;const dn=5*p+(idx-360);o.nn=dn%13+1;o.nzz=dn%9+1;N.push("Día de Nemontemi: el Numeral del día y el Señor de la Noche salen de la tabla del libro (p.35): los 5 días de los 52 años forman una rueda continua de 260 (Numeral = d mod 13 + 1, Señor de la Noche = d mod 9 + 1, con d = 5 × lugar del año en el ciclo + día − 1). Rumbo, Trecena y Tezcatlipoca no existen en estos días (ausencia estructural).")}
  else{o.v=idx/20|0;o.s=idx%20;o.n=mod((o.Nn-1)*9+(o.s+1)+o.v*7,13)||13;
   const st=mod(o.s-(o.n-1),20);o.t0=mod(st*17,20);o.st=st;o.rb=RB[o.t0%4];o.nz=(o.s+2*o.v)%9}
  if(cm!=null){const m=mod(cm-ANC[P],1440),g=m/18|0,r=m%18;o.m=m;o.g=g;o.im=g/4|0;o.ms=g%20;
@@ -397,7 +397,7 @@ function text(v,o,man,full){
  else l.push("Rumbo: "+o.rb.slice(0,4).join(", ")+(full?" — "+RBT[o.rb[0]]:""),"Tezcatlipoca – Espejo: "+E(o.rb[4])+G(o.rb[4]));
  l.push("");
  if(o.hasT){l.push("Momento: "+S[o.ms]+", "+TR[o.ms],"Hora: "+EB(FR[o.im][0])+(full?HG(o.im):""));if(o.um){l.push("Umbral: "+ms(o.um[0])+"  ↔  "+ms(o.um[1]));const i2=o.um[1]/4|0;if(full&&i2!=o.im)l.push("Hora del otro lado: "+EB(FR[i2][0])+HG(i2))}l.push("")}
- const n=o.nem?man.n:o.n,nz=o.nem?man.z:o.nz+1;
+ const n=o.nem?o.nn:o.n,nz=o.nem?o.nzz:o.nz+1;
  l.push("Numeral del día: "+(n?n+", "+NU[n-1]+", "+NM[n-1]+(full?" — "+NUMT[n-1]:""):"pendiente de dictado"),"Signo del día: "+S[o.s]+", "+TR[o.s]+(full?" — Palabras clave: "+SIGK[o.s].join(", ")+"  ·  "+SIGT[o.s]:""),"Acompañante: "+E(AC[o.s])+G(AC[o.s]),"Pareja complementaria: "+PAR[S[o.s]]+", "+TR[S.indexOf(PAR[S[o.s]])],"");
  if(n){const d=SD[n-1];l.push("Tonalli – Día – Luz","Señor del día externo: "+E(d[0])+G(d[0]),"Animal volátil: "+VG(d[1],full),"Acompañante interno: "+E(d[2])+G(d[2]),"")}
  else l.push("Tonalli – Día – Luz","Señor del día: pendiente (se indexa al conocer el Numeral)","");
