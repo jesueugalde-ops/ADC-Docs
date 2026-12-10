@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tonalpohualli · La siembra de tu nombre · Mázatl Xamayari</title>
-<meta name="description" content="Tu identidad tiene origen en el tiempo. Recibe la siembra de tu nombre con tu Tonalpohualli, según la correlación de Arturo Meza.">
+<title>Tonalpohualli · Tu Amoxtli y sesión de interpretación · Mázatl Xamayari</title>
+<meta name="description" content="Tu identidad tiene origen en el tiempo. Sesión en línea de 1 hora con tu Amoxtli de tu Ihiyotl, el libro de tu nacimiento.">
 <meta name="theme-color" content="#060608">
 <link rel="icon" href="img/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
-<meta property="og:title" content="Tonalpohualli · La siembra de tu nombre">
+<meta property="og:title" content="Tonalpohualli · Tu Amoxtli de tu Ihiyotl">
 <meta property="og:description" content="Tu identidad tiene origen en el tiempo. Conocerlo cambia la forma en que decides.">
 <meta property="og:image" content="https://jesueugalde-ops.github.io/ADC-Docs/img/og-tonalpohualli.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -81,6 +81,15 @@
 .foot-venado{display:block;width:62px;height:auto;margin:0 auto 14px}
 .foot-aviso{max-width:560px;margin:18px auto 0;font:300 13px/1.7 var(--sans);letter-spacing:0;color:var(--gris)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero .linea{animation:none}}
+
+/* Precio y vigencia de la promoción */
+.precio{font:300 22px/1.2 var(--serif);color:var(--gris);margin:28px 0 8px}
+.precio strong{font:500 clamp(44px,7vw,64px)/1 var(--serif);color:var(--oro-vivo);margin-left:10px}
+.ley s{opacity:.55;margin-left:6px}
+[data-regular]{display:none}
+.sin-promo [data-promo]{display:none}
+.sin-promo [data-regular]{display:revert}
+#amoxtli .ej{margin-top:56px}
 </style>
 </head>
 <body>
@@ -98,8 +107,8 @@
     Mázatl Xamayari
   </a>
   <div class="nav-actions">
-    <a href="https://wa.me/525643440676?text=Hola%20M%C3%A1zatl%2C%20quiero%20apartar%20mi%20siembra." class="nav-cta" target="_blank" rel="noopener">
-      <svg class="lucide-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-message-circle"/></svg> <span class="nav-cta-full">Apartar mi siembra</span><span class="nav-cta-short">Apartar</span>
+    <a href="https://wa.me/525643440676?text=Hola%20M%C3%A1zatl%2C%20quiero%20mi%20Amoxtli%20y%20mi%20sesi%C3%B3n%20de%20interpretaci%C3%B3n%20del%20Tonalpohualli." class="nav-cta" target="_blank" rel="noopener">
+      <svg class="lucide-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-message-circle"/></svg> <span class="nav-cta-full">Agendar mi sesión</span><span class="nav-cta-short">Agendar</span>
     </a>
   </div>
 </nav>
@@ -112,13 +121,13 @@
     <h1>Tu identidad tiene origen en el <em>tiempo</em>.</h1>
     <div class="linea" aria-hidden="true"></div>
     <p class="hero-promesa">Conocerlo te ayuda a decidir mejor.</p>
-    <p class="hero-def">El Tonalpohualli es el calendario sagrado de los mexicas. Con tu fecha de nacimiento descubres tu signo y lo que dice de ti.</p>
+    <p class="hero-def">El Tonalpohualli es el calendario sagrado de los mexicas. En una sesión de 1 hora reflejas tu vida en él y te llevas tu <em>Amoxtli de tu Ihiyotl</em>, el libro de tu nacimiento.</p>
     <div class="hero-cta-group">
-      <a class="cta-btn" target="_blank" rel="noopener" href="https://wa.me/525643440676?text=Hola%20M%C3%A1zatl%2C%20quiero%20apartar%20mi%20siembra.">
-        <svg class="lucide-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-message-circle"/></svg> Apartar mi siembra
+      <a class="cta-btn" target="_blank" rel="noopener" href="https://wa.me/525643440676?text=Hola%20M%C3%A1zatl%2C%20quiero%20mi%20Amoxtli%20y%20mi%20sesi%C3%B3n%20de%20interpretaci%C3%B3n%20del%20Tonalpohualli.">
+        <svg class="lucide-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-message-circle"/></svg> Agendar por WhatsApp
       </a>
-      <a class="btn-secundario" href="#proceso">
-        <svg class="lucide-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chevron-down"/></svg> Cómo es el proceso
+      <a class="btn-secundario" href="#amoxtli">
+        <svg class="lucide-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chevron-down"/></svg> Conocer tu Amoxtli
       </a>
     </div>
   </div>
@@ -126,56 +135,23 @@
     <img src="img/piedra-del-sol.webp" width="800" height="800" fetchpriority="high" decoding="async" alt="Piedra del Sol, calendario azteca" onerror="this.closest('figure').remove()">
   </figure>
   <ul class="ley">
-    <li><svg class="lucide-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg><span class="ley-t">Sesión en línea: 30&nbsp;min</span></li>
-    <li><svg class="lucide-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-circle-dollar-sign"/></svg><span class="ley-t">Ofrenda: $250&nbsp;MXN por persona</span></li>
-    <li><svg class="lucide-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-circle-check"/></svg><span class="ley-t">Recibes tu formato en PDF</span></li>
+    <li><svg class="lucide-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg><span class="ley-t">Sesión en línea: 1&nbsp;hora</span></li>
+    <li><svg class="lucide-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-circle-dollar-sign"/></svg><span class="ley-t"><span data-promo>$500&nbsp;MXN hasta el 31 de diciembre <s>$1,000</s></span><span data-regular>Ofrenda: $1,000&nbsp;MXN</span></span></li>
+    <li><svg class="lucide-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-circle-check"/></svg><span class="ley-t">Incluye tu Amoxtli en PDF</span></li>
   </ul>
 </section>
 
-<section class="section alt" id="aplica">
+<section class="section alt" id="amoxtli">
   <div class="wrap">
-    <div class="eyebrow">Lo que cambia</div>
-    <h2 class="sec-title">¿Cómo aplica en <em>tu vida</em>?</h2>
-    <div class="lead-wrap"><p class="editorial-lead">El Tonalpohualli te invita a ser tú, en lugar de copiar caminos ajenos.</p></div>
+    <div class="eyebrow">Incluido en tu sesión</div>
+    <h2 class="sec-title">Tu <em>Amoxtli</em> de tu Ihiyotl</h2>
+    <p class="sec-desc">El libro de tu nacimiento. <em>Amoxtli</em> es códice en náhuatl: un libro hecho para ti, que se queda contigo toda la vida.</p>
     <ul class="ben">
-      <li>Entiendes por qué has vivido lo que has vivido, y para qué.</li>
-      <li>Conoces tus fortalezas y lo que viniste a aprender.</li>
-      <li>Reconoces tus patrones y aprendes a cambiarlos.</li>
-      <li>Entiendes tu ritmo y tus ciclos.</li>
-      <li>Decides con más claridad, sin forzar la vida.</li>
-      <li>Entiendes mejor a quienes te rodean.</li>
+      <li>El mapa de tu Ihiyotl.</li>
+      <li>Cada concepto de tu nacimiento, con su nombre en náhuatl y en español.</li>
+      <li>Imágenes de códice que acompañan cada parte.</li>
+      <li>Una narrativa escrita para ti y preguntas sencillas para reflexionar.</li>
     </ul>
-  </div>
-</section>
-
-<section class="section" id="proceso">
-  <div class="wrap">
-    <div class="eyebrow">El proceso</div>
-    <h2 class="sec-title">Cinco pasos, <em>a tu ritmo</em></h2>
-    <ol class="pasos">
-      <li><h3>Aparta tu lugar</h3><p>$250 MXN por persona, por depósito o transferencia. Te paso los datos por WhatsApp.</p></li>
-      <li><h3>Mándame tus datos de nacimiento</h3><p>Fecha, hora y lugar. Si no sabes la hora, se calcula sin ella.</p></li>
-      <li><h3>Elige tu horario</h3><p>Escoge el día y la hora que te acomoden entre los que te propongo.</p></li>
-      <li><h3>Recibe tu siembra</h3><p>Son 30 minutos en línea. Te muestro tu cálculo en pantalla y te explico cada parte. Ten papel y pluma a la mano.</p>
-        <div class="siembra"><p>No es una interpretación: es la siembra de tu nombre. Es mucha información valiosa y suele emocionar, por eso voy con pausas: me detengo para que me cuentes qué piensas y qué sientes.</p><div class="pausa-puntos" aria-hidden="true"><i></i><i></i><i></i></div></div></li>
-      <li><h3>Llévate tu PDF</h3><p>Te lo paso al empezar, para que lo veas conmigo. Trae tus 22 conceptos con su nombre en náhuatl y en español, y el sello de tu signo.</p></li>
-    </ol>
-    <div class="cierre-proceso">
-      <p class="nota">Si después de tu siembra quieres ir más a fondo, lo platicamos.</p>
-      <div class="hero-cta-group" style="align-items:flex-start">
-        <a class="cta-btn" target="_blank" rel="noopener" href="https://wa.me/525643440676?text=Hola%20M%C3%A1zatl%2C%20quiero%20apartar%20mi%20siembra.">
-          <svg class="lucide-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-message-circle"/></svg> Apartar mi siembra por WhatsApp
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section alt" id="formato">
-  <div class="wrap">
-    <div class="eyebrow">Tu formato</div>
-    <h2 class="sec-title">Así se ve <em>tu cálculo</em></h2>
-    <p class="sec-desc">Nombre en náhuatl, traducción al español y el sello de tu signo y tu acompañante.</p>
     <div class="ej">
       <figure class="sello">
         <div class="sello-marco"><img src="img/07-mazatl.png" data-c="img/tonal/07-mazatl.png" alt="Sello del Códice Borgia: Mazatl" onerror="var c=this.dataset.c;if(c){this.dataset.c='';this.src=c}else this.closest('figure').remove()"></div>
@@ -185,20 +161,86 @@
         <div class="fila"><dt>Signo del día</dt><dd>Mazatl<small>Venado</small></dd></div>
         <div class="fila"><dt>Numeral del día</dt><dd>3, Yei<small>Equilibrio</small></dd></div>
         <div class="fila"><dt>Acompañante</dt><dd>Tlalocantecuhtli<small>Ímpetu, tenacidad, moldeamiento</small></dd></div>
-        <div class="fila"><dt>Rumbo</dt><dd>Tlahuiztlampa<small>Oriente · lugar del amanecer · amarillo</small></dd></div>
+        <div class="fila"><dt>Rumbo</dt><dd>Tlahuiztlanpa<small>Oriente · lugar del amanecer · amarillo</small></dd></div>
       </dl>
     </div>
-    <p class="nota ej-nota">Ejemplo: el tonal de Mázatl. Tu formato incluye los 22 conceptos.</p>
+    <p class="nota ej-nota">Ejemplo: una parte del tonal de Mázatl.</p>
   </div>
 </section>
+
+<section class="section" id="aplica">
+  <div class="wrap">
+    <div class="eyebrow">Lo que cambia</div>
+    <h2 class="sec-title">¿Cómo aplica en <em>tu vida</em>?</h2>
+    <div class="lead-wrap"><p class="editorial-lead">El Tonalpohualli te invita a ser tú, en lugar de copiar caminos ajenos.</p></div>
+    <ul class="ben">
+      <li>Te ayuda a entenderte.</li>
+      <li>Te ayuda a comprender tu forma de relacionarte.</li>
+      <li>Te ayuda a comprender a tu familia y a tu pareja.</li>
+      <li>Te ayuda a centrarte y reconocerte.</li>
+      <li>Reconoces tus patrones y aprendes a cambiarlos.</li>
+      <li>Entiendes tu ritmo y tus ciclos.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section alt" id="proceso">
+  <div class="wrap">
+    <div class="eyebrow">El proceso</div>
+    <h2 class="sec-title">Seis pasos, <em>a tu ritmo</em></h2>
+    <ol class="pasos">
+      <li><h3>Escríbeme por WhatsApp</h3><p>Resuelvo tus dudas antes de que decidas.</p></li>
+      <li><h3>Mándame tus datos de nacimiento</h3><p>Fecha, lugar y hora. Si no sabes la hora, se calcula sin ella.</p></li>
+      <li><h3>Aparta y elige tu horario</h3><p>Te comparto los datos para tu transferencia y mi agenda para que escojas día y hora.</p></li>
+      <li><h3>Recibe tu Amoxtli antes de la sesión</h3><p>Es la primera versión. Léelo y anota lo que te resuena, lo que no te hace sentido y lo que quieras profundizar. Ahí está tu mayor aprendizaje. Si lo vas a imprimir, espera la versión final.</p></li>
+      <li><h3>Tu sesión de interpretación</h3><p>1 hora en línea por Google Meet o videollamada de WhatsApp. Te recomiendo la computadora para ver las imágenes, y tener tu Amoxtli en el celular para acercarlo. Trae cuaderno y pluma.</p>
+        <div class="siembra"><p>El Amoxtli es la base. En la sesión lo bajamos a tu vida: tu naturaleza es una cosa, y otra es cómo tus experiencias la han marcado, reforzado o alejado. Voy con pausas para que preguntes y vayas hilando lo tuyo.</p><div class="pausa-puntos" aria-hidden="true"><i></i><i></i><i></i></div></div></li>
+      <li><h3>Recibe tu Amoxtli final</h3><p>Aclaradas tus dudas, te envío la versión definitiva. Es tu libro de por vida.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="ofrenda">
+  <div class="wrap">
+    <div class="eyebrow">Tu ofrenda</div>
+    <h2 class="sec-title">Sesión de 1 hora <em>+ tu Amoxtli</em></h2>
+    <div data-promo>
+      <p class="precio"><s>$1,000</s> <strong>$500 MXN</strong></p>
+      <p class="sec-desc">50% de descuento para todas las personas hasta el 31 de diciembre de 2026.</p>
+    </div>
+    <div data-regular>
+      <p class="precio"><strong>$1,000 MXN</strong></p>
+    </div>
+    <p class="sec-desc"><em>Familia cósmica:</em> danzantes del sol y de la luna, temazcaleros y hermanos del calpulli tienen 50% siempre ($500 MXN).</p>
+    <p class="nota">Al terminar te pido unos minutos para contarme cómo te fue. Si no puedes asistir, reagendamos sin problema avisando 24 horas antes.</p>
+    <div class="hero-cta-group" style="align-items:flex-start">
+      <a class="cta-btn" target="_blank" rel="noopener" href="https://wa.me/525643440676?text=Hola%20M%C3%A1zatl%2C%20quiero%20mi%20Amoxtli%20y%20mi%20sesi%C3%B3n%20de%20interpretaci%C3%B3n%20del%20Tonalpohualli.">
+        <svg class="lucide-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-message-circle"/></svg> Agendar por WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="comunidad">
+  <div class="wrap">
+    <div class="eyebrow">Camina en comunidad</div>
+    <h2 class="sec-title">Temazcales y <em>calpulli</em></h2>
+    <p class="sec-desc">Conoce el Calpulli Cuauhtlatoatzin y su calendario de temazcales.</p>
+    <div class="hero-cta-group" style="align-items:flex-start">
+      <a class="btn-secundario" target="_blank" rel="noopener" href="https://jesueugalde-ops.github.io/ADC-Docs/indextemazcales.html">Ver temazcales y calendario</a>
+    </div>
+  </div>
+</section>
+
+
 
 <section class="section cta-final" id="cta-final">
   <div class="wrap">
     <h2 class="sec-title centrado">Porque tú no estás separado del <em>tiempo</em></h2>
     <p class="cta-lema">Recuerda: tú eres tiempo.</p>
     <div class="cta-final-acciones" style="margin-top:34px">
-      <a class="cta-btn" target="_blank" rel="noopener" href="https://wa.me/525643440676?text=Hola%20M%C3%A1zatl%2C%20quiero%20apartar%20mi%20siembra.">
-        <svg class="lucide-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-message-circle"/></svg> Apartar mi siembra por WhatsApp
+      <a class="cta-btn" target="_blank" rel="noopener" href="https://wa.me/525643440676?text=Hola%20M%C3%A1zatl%2C%20quiero%20mi%20Amoxtli%20y%20mi%20sesi%C3%B3n%20de%20interpretaci%C3%B3n%20del%20Tonalpohualli.">
+        <svg class="lucide-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-message-circle"/></svg> Agendar por WhatsApp
       </a>
       <p class="nota">¿Te recomendó alguien? Cuéntame quién en tu mensaje.</p>
     </div>
@@ -213,6 +255,11 @@
   <p class="foot-aviso">Mázatl Xamayari ofrece acompañamiento personal. No constituye terapia ni atención médica o psicológica. Los resultados varían de una persona a otra.</p>
   <a class="foot-link" href="https://jesueugalde-ops.github.io/ADC-Docs/aviso-de-privacidad.html" target="_blank" rel="noopener">Aviso de privacidad</a>
 </footer>
+
+<script>
+// La promoción termina sola el 31 de diciembre de 2026 (hora del centro de México)
+if (Date.now() >= Date.parse('2027-01-01T00:00:00-06:00')) document.documentElement.classList.add('sin-promo');
+</script>
 
 </body>
 </html>
