@@ -51,7 +51,7 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--oro-vivo);outline-
 </div></section>
 <section class="section"><div class="wrap fw"><h2 class="sec-title">¿Quieres recomendarme?</h2>
 <p class="sec-desc n">Son 3 pasos:</p>
-<ol class="pas"><li>Toca el botón y elige a la persona.</li><li>Pídele que me escriba y me diga que va de tu parte.</li><li>Me manda su fecha, lugar y hora de nacimiento, y agendamos.</li></ol><div class="bt"><a class="cta-btn" target="_blank" rel="noopener" href="https://wa.me/?text=Viv%C3%AD%20mi%20sesi%C3%B3n%20del%20Tonalpohualli%20con%20M%C3%A1zatl%20y%20pens%C3%A9%20en%20ti.%20Aqu%C3%AD%20la%20conoces%3A%20https%3A//jesueugalde-ops.github.io/ADC-Docs/Landing_Tonalpohualli.html%20Si%20te%20animas%2C%20dile%20que%20vas%20de%20mi%20parte.">Compartir por WhatsApp</a></div>
+<ol class="pas"><li>Toca el botón y elige a la persona.</li><li>Pídele que me escriba y me diga que va de tu parte.</li><li>Me manda su fecha, lugar y hora de nacimiento, y agendamos.</li></ol><div class="bt"><a class="cta-btn" target="_blank" rel="noopener" id="comparte" href="https://wa.me/?text=Viv%C3%AD%20mi%20sesi%C3%B3n%20del%20Tonalpohualli%20con%20M%C3%A1zatl%20y%20pens%C3%A9%20en%20ti.%20Aqu%C3%AD%20la%20conoces%3A%20https%3A//jesueugalde-ops.github.io/ADC-Docs/Landing_Tonalpohualli.html%20Si%20te%20animas%2C%20dile%20que%20vas%20de%20mi%20parte.">Compartir por WhatsApp</a></div>
 </div></section></main><footer class="foot"><img class="foot-venado" src="img/logo-venado.webp" width="438" height="526" alt="Venado geométrico, logotipo de Fer U"><div>MÁZATL XAMAYARI</div>
 <p>Mázatl Xamayari ofrece acompañamiento personal. No constituye terapia ni atención médica o psicológica. Los resultados varían de una persona a otra.</p>
 <a class="foot-link" href="https://jesueugalde-ops.github.io/ADC-Docs/aviso-de-privacidad.html" target="_blank" rel="noopener">Aviso de privacidad</a></footer><script>const WA="525643440676";
@@ -67,4 +67,4 @@ function ok(){const er=document.getElementById('er'),q=i=>document.querySelector
  const f=c.find(x=>x[1]);er.textContent=f?f[2]:'';if(f)f[0].scrollIntoView({behavior:'smooth',block:'center'});return!f}
 function wa(){if(ok())location.href='https://wa.me/'+WA+'?text='+encodeURIComponent(build())}
 function cp(b){if(!ok())return;navigator.clipboard.writeText(build()).then(()=>{b.textContent='Copiado'},()=>{b.textContent='No se pudo copiar'})}
-function pr(){if(ok())window.print()}</script></body></html>
+function pr(){if(ok())window.print()}</script><script>if(Date.now()<Date.parse('2027-01-01T00:00:00-06:00'))document.getElementById('comparte').href='https://wa.me/?text=Viv%C3%AD%20mi%20sesi%C3%B3n%20del%20Tonalpohualli%20con%20M%C3%A1zatl%20y%20pens%C3%A9%20en%20ti.%20Aqu%C3%AD%20la%20conoces%3A%20https%3A//jesueugalde-ops.github.io/ADC-Docs/Landing_Tonalpohualli.html%20Si%20te%20animas%2C%20dile%20que%20vas%20de%20mi%20parte%20y%20recibes%2050%25%20de%20descuento.';</script></body></html>
