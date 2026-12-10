@@ -249,7 +249,7 @@ h2::before{content:'';flex:none;width:34px;height:1px;background:linear-gradient
 <footer class="foot">
 <img class="venado" src="img/venado.png" alt="Venado, Mázatl Xamayari" width="437" height="525" onerror="this.remove()">
 <p class="sig">Mázatl Xamayari</p>
-<p class="nota">Mismo motor que la calculadora (skill tonalpohualli-arturo-meza, sincronizado al 22-oct-2026). Glosario ampliado con el libro de Meza: volátiles, fracciones, acompañantes, signos, numerales y animales de la noche (6-dic-2026). Hora de Tenochtitlan, sin horario de verano.</p>
+<p class="nota">Mismo motor que la calculadora (skill tonalpohualli-arturo-meza, sincronizado al 9-dic-2026). Glosario ampliado con el libro de Meza: volátiles, fracciones, acompañantes, signos, numerales y animales de la noche (6-dic-2026). Hora de Tenochtitlan, sin horario de verano.</p>
 </footer>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -272,7 +272,7 @@ const D=(y,m,d)=>Date.UTC(y,m-1,d),
 sun=(y,m,n)=>{if(n>0){const o=(7-new Date(D(y,m,1)).getUTCDay())%7;return 1+o+7*(n-1)}const e=new Date(D(y,m+1,0));return e.getUTCDate()-e.getUTCDay()};
 function dstR(r,y){
  if(r=="c"){if(y<1996||y>2022)return null;return y==2001?[D(y,5,sun(y,5,1)),D(y,9,sun(y,9,-1))]:[D(y,4,sun(y,4,1)),D(y,10,sun(y,10,-1))]}
- if(r=="b"){if(y<1965||y>2025)return null;if(y==1974)return[D(y,1,6),D(y,10,27)];if(y==1975)return[D(y,2,23),D(y,10,26)];
+ if(r=="b"){if(y<1965)return null;if(y==1974)return[D(y,1,6),D(y,10,27)];if(y==1975)return[D(y,2,23),D(y,10,26)];
   if(y<=1986)return[D(y,4,sun(y,4,-1)),D(y,10,sun(y,10,-1))];if(y<=2009)return[D(y,4,sun(y,4,1)),D(y,10,sun(y,10,-1))];return[D(y,3,sun(y,3,2)),D(y,11,sun(y,11,1))]}
  return null}
 function calc(v){

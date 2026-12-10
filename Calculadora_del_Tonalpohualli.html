@@ -190,7 +190,7 @@ h2::before{content:'';flex:none;width:34px;height:1px;background:linear-gradient
 <footer class="foot">
 <img class="venado" src="img/venado.png" alt="Venado, Mázatl Xamayari" width="437" height="525" onerror="this.remove()">
 <p class="sig">Mázatl Xamayari</p>
-<p class="nota">(sincronizados al 22-oct-2026).</p>
+<p class="nota">Sincronizado al 9-dic-2026.</p>
 </footer>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -213,7 +213,7 @@ const D=(y,m,d)=>Date.UTC(y,m-1,d),
 sun=(y,m,n)=>{if(n>0){const o=(7-new Date(D(y,m,1)).getUTCDay())%7;return 1+o+7*(n-1)}const e=new Date(D(y,m+1,0));return e.getUTCDate()-e.getUTCDay()};
 function dstR(r,y){
  if(r=="c"){if(y<1996||y>2022)return null;return y==2001?[D(y,5,sun(y,5,1)),D(y,9,sun(y,9,-1))]:[D(y,4,sun(y,4,1)),D(y,10,sun(y,10,-1))]}
- if(r=="b"){if(y<1965||y>2025)return null;if(y==1974)return[D(y,1,6),D(y,10,27)];if(y==1975)return[D(y,2,23),D(y,10,26)];
+ if(r=="b"){if(y<1965)return null;if(y==1974)return[D(y,1,6),D(y,10,27)];if(y==1975)return[D(y,2,23),D(y,10,26)];
   if(y<=1986)return[D(y,4,sun(y,4,-1)),D(y,10,sun(y,10,-1))];if(y<=2009)return[D(y,4,sun(y,4,1)),D(y,10,sun(y,10,-1))];return[D(y,3,sun(y,3,2)),D(y,11,sun(y,11,1))]}
  return null}
 function calc(v){
@@ -351,7 +351,7 @@ function text(v,o,man,full){
  if(o.notes.length){l.push("","Notas:");o.notes.forEach(x=>l.push("· "+x))}
  return l.join("\n")}
 /*UI*/
-const $=i=>document.getElementById(i);let LT="";
+const $=i=>document.getElementById(i);let LT="",LTS="",NOM="";
 (function(){$("dd").innerHTML="<option value=''>Día</option>"+Array.from({length:31},(_,i)=>"<option>"+(i+1)+"</option>").join("");
 $("mm").innerHTML="<option value=''>Mes</option>"+MES.map((x,i)=>"<option value="+(i+1)+">"+x[0].toUpperCase()+x.slice(1)+"</option>").join("");
 let h="<option value=''>Año</option>";for(let a=new Date().getFullYear();a>=1900;a--)h+="<option>"+a+"</option>";$("yy").innerHTML=h})();
@@ -456,11 +456,63 @@ function buildPdf(J,txt,img){
  for(let p=1;p<=N;p++){d.setPage(p);dc(LINEA);d.setLineWidth(.2);d.line(M,PH-17,X2,PH-17);
   fnt("normal",8,GRIS);d.text("Mázatl Xamayari · Tonalpohualli · correlación de Arturo Meza",M,PH-12);d.text(p+" / "+N,X2,PH-12,{align:"right"})}
  return d}
-function pdf(){const J=window.jspdf;if(!J){alert("No se pudo cargar el generador de PDF. Revisa tu conexión.");return}
+/* ═══ PDF sencillo (para entregar) · 9-dic-2026 ═══
+   Solo el cálculo y los nombres en español y náhuatl: sin definiciones ni interpretación. No calcula nada: usa text(v,o,man,false). */
+function simpleTxt(v,o){
+ const l=[];
+ for(const x of text(v,o,{},false).split("\n")){
+  if(x=="Notas:")break;
+  if(x.startsWith("Acompañantes del portador"))continue;
+  l.push(x.replace(/ \(trad\. literal\)/g,""))}
+ while(l.length&&!l[l.length-1])l.pop();
+ if(o.notes.some(n=>n.startsWith("Horario de verano vigente")))l.push("","· Hora ajustada por horario de verano (1 hora menos que la del reloj).");
+ return l.join("\n")}
+function buildSimple(J,txt,img){
+ const ORO=[140,109,31],TINTA=[28,28,28],GRIS=[105,105,105],LINEA=[218,214,203],PW=215.9,PH=279.4,M=18,X2=PW-M,VX=64,VW=X2-VX,TOP=13,BOT=PH-22;
+ const gs=[];let g=null;
+ String(txt).replace(/↔/g,"/").replace(/−/g,"-").split("\n").forEach(l=>{
+  if(!l.trim()){g=null;return}
+  if(!g){g={h:"",r:[],n:[]};gs.push(g)}
+  if(l.startsWith("· ")){g.n.push(l.slice(2));return}
+  const m=l.match(/^([^:]+):\s(.*)$/);
+  if(m)g.r.push([m[1],m[2]]);else g.h=l.replace(/:$/,"")});
+ const id=gs.length&&!gs[0].h?gs.shift():null;
+ /* se prueba de holgado a compacto hasta que quepa en una sola hoja */
+ const paint=k=>{
+  const d=new J.jsPDF({unit:"mm",format:"letter"}),tc=c=>d.setTextColor(c[0],c[1],c[2]),dc=c=>d.setDrawColor(c[0],c[1],c[2]),
+   LH=s=>s*.3528*k.lh,fnt=(st,s,c)=>{d.setFont("times",st);d.setFontSize(s);tc(c)},
+   trk=(s,x,y,cs,al)=>{const a=[...s],cw=a.map(c=>d.getTextWidth(c)),w=cw.reduce((p,q)=>p+q,0)+cs*(a.length-1);let px=al=="c"?x-w/2:x;a.forEach((c,i)=>{d.text(c,px,y);px+=cw[i]+cs})};
+  let y=TOP;const need=h=>{if(y+h>BOT){d.addPage();y=TOP}};
+  dc(ORO);d.setLineWidth(.5);d.line(M,y,X2,y);y+=8.5;
+  fnt("normal",18,TINTA);trk("TONALPOHUALLI",PW/2,y,3.2,"c");y+=5.6;
+  fnt("italic",10,ORO);d.text("Mapa del Ihiyotl",PW/2,y,{align:"center"});y+=3.5;
+  if(img){let w=k.sello,h=w*img.h/img.w;if(h>k.sello){h=k.sello;w=h*img.w/img.h}d.addImage(img.u,"PNG",(PW-w)/2,y,w,h);y+=h+6}else y+=4;
+  if(id)id.r.forEach((r,i)=>{fnt("normal",7,ORO);trk(r[0].toUpperCase(),PW/2,y,1.3,"c");y+=i?4.4:6;
+    fnt("normal",i?10.5:16,i?GRIS:TINTA);d.text(r[1],PW/2,y,{align:"center"});y+=i?5:5.4});
+  dc(ORO);d.setLineWidth(.2);d.line(PW/2-14,y,PW/2+14,y);y+=k.gap;
+  gs.forEach(G=>{
+   if(G.h){need(18);fnt("normal",8,ORO);trk(G.h.toUpperCase(),M,y+2.4,1.3);y+=4.4;dc(ORO);d.setLineWidth(.3);d.line(M,y,X2,y);y+=1.2}
+   G.r.forEach((r,i)=>{
+    fnt("normal",k.fs,TINTA);const ml=d.splitTextToSize(r[1],VW),h=ml.length*LH(k.fs)+k.pad;need(h);
+    let yy=y+k.pad/2+k.fs*.3528;ml.forEach(s=>{d.text(s,VX,yy);yy+=LH(k.fs)});
+    fnt("normal",8.3,ORO);d.text(r[0],M,y+k.pad/2+k.fs*.3528);y+=h;
+    if(i<G.r.length-1){dc(LINEA);d.setLineWidth(.15);d.line(M,y,X2,y)}});
+   G.n.forEach(x=>{fnt("italic",8,GRIS);need(5);d.text(x,M,y+3.4);y+=4.5});
+   y+=k.gap});
+  const N=d.getNumberOfPages();
+  for(let p=1;p<=N;p++){d.setPage(p);dc(LINEA);d.setLineWidth(.2);d.line(M,PH-19,X2,PH-19);
+   fnt("normal",8.5,ORO);d.text("Mázatl Xamayari · Tonalpohualli",PW/2,PH-14.2,{align:"center"});
+   fnt("normal",8,GRIS);d.text("Tu interpretación y tu Amoxtli completo: WhatsApp +52 56 4344 0676 · TikTok @ferugaldemx",PW/2,PH-9.8,{align:"center"})}
+  return d};
+ let d;
+ for(const k of [{sello:34,fs:10.5,lh:1.3,pad:2.8,gap:5},{sello:30,fs:10,lh:1.25,pad:2.2,gap:3.6},{sello:24,fs:9.5,lh:1.2,pad:1.7,gap:2.6},{sello:20,fs:9,lh:1.16,pad:1.2,gap:1.8}]){d=paint(k);if(d.getNumberOfPages()==1)break}
+ return d}
+const nomArch=(n,suf)=>"Tonalpohualli_"+(String(n||"").normalize("NFD").replace(/[̀-ͯ]/g,"").trim().replace(/[^A-Za-z0-9]+/g,"_")||"sin_nombre")+suf+".pdf";
+function pdf(sencillo){const J=window.jspdf;if(!J){alert("No se pudo cargar el generador de PDF. Revisa tu conexión.");return}
  let img=null;const im=document.querySelector("#out img.tonal");
  /* sello del Códice Borgia (signo + acompañante); si la imagen no cargó, el PDF sale sin él */
  try{if(im&&im.complete&&im.naturalWidth){const c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext("2d").drawImage(im,0,0);img={u:c.toDataURL("image/png"),w:im.naturalWidth,h:im.naturalHeight}}}catch(e){}
- buildPdf(J,LT,img).save("tonalpohualli.pdf")}
+ (sencillo===true?buildSimple(J,LTS,img).save(nomArch(NOM,"")):buildPdf(J,LT,img).save(nomArch(NOM,"_con_interpretacion")))}
 /* Sello: primero img/NN-signo.png; si no está, img/tonal/NN-signo.png; si no, el nombre original de la captura; si no, se oculta */
 const OR=L("Cipaktli,Ehecatl,Calli,Cuetzpallin,Coatl,Miquiztli,Mazatl,Tochtli,Atl,Itzcuintli,Ozomahtli,Malinalli,Acatl,Ocelotl,Cuauhtli,Cozcacuauhtli,ollin,Tekpatl,Kiawitl,Xochitl");
 function tfb(e){const c=(e.dataset.c||"").split("|").filter(Boolean),n=c.shift();if(!n){e.remove();return}e.dataset.c=c.join("|");e.src=n}
@@ -474,11 +526,11 @@ function run(){
  const o=calc(v);
  if(o.reinicio){out.innerHTML="<h2 class=tit>Tu Tonalpohualli</h2><div class=card><p class=warn>Esa hora cae en el cuarto de día (las 6 h de cierre y reinicio que cada año agrega al terminar sus 365 días) y el libro no le asigna día tonal. Consúltalo con tu maestro.</p></div>";return}
  const man={};
- LT=text(v,o,man,true)+"\n\n— Mázatl Xamayari";
+ LT=text(v,o,man,true)+"\n\n— Mázatl Xamayari";LTS=simpleTxt(v,o);NOM=v.nm;
  const fn=String(o.s+1).padStart(2,"0")+"-"+S[o.s].toLowerCase()+".png",img="img/"+fn,alt=["img/tonal/"+fn,"img/"+OR[o.s]+".png"].join("|");
  let h="<h2 class=tit>Tu Tonalpohualli</h2><div class=card><img class=tonal src='"+img+"' data-c='"+alt+"' alt='"+S[o.s]+"' onerror='tfb(this)'>"+ficha(LT)+"</div>";
- h+=strips(o)+"<div class=btns><button id=pf class=btn-secundario type=button>Crear PDF</button></div>";
- out.innerHTML=h;$("pf").onclick=pdf;}
+ h+=strips(o)+"<div class=btns><button id=ps class=btn-secundario type=button>PDF sencillo (solo cálculo)</button><button id=pf class=btn-secundario type=button>PDF con interpretación</button></div>";
+ out.innerHTML=h;$("pf").onclick=()=>pdf(false);$("ps").onclick=()=>pdf(true);}
 $("go").onclick=()=>{const o=$("out");o.classList.remove("nuevo");run();void o.offsetWidth;o.classList.add("nuevo")};
 $("rg").onchange=()=>{$("mw").hidden=!"of".includes($("rg").value)};$("mw").hidden=true;
 /* Línea de progreso */
