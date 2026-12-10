@@ -231,6 +231,7 @@ footer{text-align:center;padding:2rem 1.25rem;color:var(--suave);font-size:.95re
     <p class="lead" style="margin-bottom:1rem">Pedimos amorosamente un costo de recuperación por cada temazcal.</p>
     <p class="precio"><span class="ofr"></span></p>
     <p style="margin-top:.8rem">Y flores, frutas o semillas para el altar.</p>
+    <p class="ofr-nota" style="margin-top:.8rem;color:var(--cempa)"></p>
   </div>
   <img src="img/xochipilli.jpg" alt="Estatua de Xochipilli rodeada de flores de cempasúchil" loading="lazy">
 </div></section>
@@ -340,7 +341,7 @@ footer{text-align:center;padding:2rem 1.25rem;color:var(--suave);font-size:.95re
 <section id="preguntas"><div class="wrap">
   <h2>Preguntas frecuentes</h2>
   <details><summary>Es mi primera vez, ¿puedo ir?</summary><p>Sí. Escríbenos por WhatsApp y te explicamos cómo es y qué necesitas. Llega con tiempo para conocer el lugar.</p></details>
-  <details><summary>¿Cuánto cuesta?</summary><p>Pedimos un costo de recuperación de <span class="ofr"></span> por temazcal, más flores, frutas o semillas para el altar.</p></details>
+  <details><summary>¿Cuánto cuesta?</summary><p>Pedimos un costo de recuperación de <span class="ofr"></span> por temazcal, más flores, frutas o semillas para el altar. <span class="ofr-nota"></span></p></details>
   <details><summary>¿Cómo aparto mi lugar?</summary><p>Escríbenos por WhatsApp desde el botón "Apartar" de la fecha que quieras. También puedes unirte al grupo de tu temazcal.</p></details>
   <details><summary>¿Qué diferencia hay entre mujeres, hombres y mixtos?</summary><p>En el de mujeres y en el de hombres cada grupo se reúne a rezar entre sí. En el mixto nos reunimos mujeres y hombres. Los tres son ceremonias de sanación.</p></details>
   <details><summary>¿Tengo que ir en ayuno?</summary><p>Es una invitación, como parte de la preparación. Si es tu primera vez o tienes una condición de salud, avísanos y bebe líquidos.</p></details>
@@ -383,7 +384,7 @@ const CONTACTO = { 1:'525560886496', 2:'525643440676', 3:'525616132673' }; // 1 
 // Pega aquí los enlaces de invitación a cada grupo de WhatsApp
 const GRUPOS = { mujeres:'', hombres:'', mixtos:'' };
 // Ofrenda por temazcal
-const OFRENDA = '$250';
+const OFRENDA = '$200';  // general; una fecha puede llevar su propia ofrenda
 // Danza de Luna · domingos de preparación (deja fechas vacío cuando no haya)
 const DANZA = { mes:'', fechas:[] };
 const MES = { nombre:'Diciembre', veintenas:'Veintenas Quecholli (hasta el 16) y Panquetzaliztli (desde el 17)' };
@@ -391,7 +392,7 @@ const TIPOS = { mujeres:'Temazcal para mujeres', hombres:'Temazcal para hombres'
 // tonal: nombre del tonal del día · glifo: ruta de la imagen (vacío si aún no hay) · hora, lema y nota: opcionales
 const FECHAS = [
   { dia:'Domingo', n:13, tipo:'mixto', tonal:'4 Ollin · Movimiento', glifo:'img/17-ollin.png',
-    hora:'9 AM · Prendida del Abuelo Fuego', lema:'Medicina de la tierra. Preparemos nuestro cuerpo para el invierno.' }
+    ofrenda:'$250', hora:'9 AM · Prendida del Abuelo Fuego', lema:'Medicina de la tierra. Preparemos nuestro cuerpo para el invierno.' }
 ];
 /* ================================ */
 const wa = (num, txt) => 'https://wa.me/' + num + (txt ? '?text=' + encodeURIComponent(txt) : '');
@@ -404,7 +405,7 @@ document.getElementById('fechas').innerHTML = FECHAS.map(f => {
   const hora = f.hora ? '<span class="hora">' + f.hora + '</span>' : '';
   return '<li class="fecha t-' + f.tipo + (f.glifo ? '' : ' sin-glifo') + '">' + img +
     '<div class="num"><small>' + f.dia + '</small><b>' + f.n + '</b></div>' +
-    '<div class="info"><div>' + hora + '<strong>' + t + '</strong>' + (f.lema ? '<span class="lema">' + f.lema + '</span>' : '') + '<span class="tonal">Tonal ' + f.tonal + ' · Ofrenda amorosa ' + OFRENDA + '</span></div>' +
+    '<div class="info"><div>' + hora + '<strong>' + t + '</strong>' + (f.lema ? '<span class="lema">' + f.lema + '</span>' : '') + '<span class="tonal">Tonal ' + f.tonal + ' · Ofrenda amorosa ' + (f.ofrenda || OFRENDA) + '</span></div>' +
     '<a class="btn mini" href="' + wa(CONTACTO[1], msg) + '" target="_blank" rel="noopener">Apartar</a></div></li>';
 }).join('');
 document.getElementById('luna-fechas').innerHTML = !DANZA.fechas.length ? '<li class="luna-fecha"><div class="t"><strong>Fechas por anunciar</strong><span>Se publican aquí cuando se abre la preparación.</span></div></li>' : DANZA.fechas.map(f => {
@@ -414,6 +415,8 @@ document.getElementById('luna-fechas').innerHTML = !DANZA.fechas.length ? '<li c
     '<a class="btn mini" href="' + wa(CONTACTO[1], msg) + '" target="_blank" rel="noopener">Apoyar</a></li>';
 }).join('');
 document.querySelectorAll('.ofr').forEach(e => e.textContent = OFRENDA);
+const especiales = FECHAS.filter(f => f.ofrenda && f.ofrenda !== OFRENDA).map(f => 'El temazcal del ' + f.dia.toLowerCase() + ' ' + f.n + ' de ' + MES.nombre.toLowerCase() + ' es de ' + f.ofrenda + '.').join(' ');
+document.querySelectorAll('.ofr-nota').forEach(e => e.textContent = especiales);
 document.querySelectorAll('.masinfo').forEach(b => b.addEventListener('click', () => {
   const p = document.getElementById(b.getAttribute('aria-controls'));
   const abre = b.getAttribute('aria-expanded') !== 'true';
