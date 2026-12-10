@@ -73,6 +73,13 @@
 .fila dd{margin:0;font:400 26px/1.25 var(--serif);color:var(--blanco)}
 .fila dd small{display:block;margin-top:4px;font:300 14px/1.55 var(--sans);color:var(--gris-cl)}
 .ej-nota{margin-top:36px}
+.pags{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2.4vw,28px);margin-top:28px}
+.pags figure{margin:0}
+.pags a{display:block;border:1px solid var(--oro-borde-med);padding:4px}
+.pags img{display:block;width:100%;height:auto}
+.pags figcaption{font:300 13px/1.5 var(--sans);color:var(--gris-cl);text-align:center;margin-top:10px}
+.pags-t{margin-top:56px;text-align:center}
+@media(max-width:620px){.pags{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:74%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.pags figure{scroll-snap-align:center}}
 @media(max-width:820px){.ej{grid-template-columns:1fr;max-width:420px;margin-left:auto;margin-right:auto}}
 
 /* Cierre y pie */
@@ -165,6 +172,12 @@
       </dl>
     </div>
     <p class="nota ej-nota">Ejemplo: una parte del tonal de Mázatl.</p>
+    <p class="sec-desc pags-t">Así se ve por dentro. Toca una página para verla en grande.</p>
+    <div class="pags">
+      <figure><a href="img/amoxtli-1-que-es.webp" target="_blank" rel="noopener"><img src="img/amoxtli-1-que-es.webp" width="1125" height="2000" loading="lazy" decoding="async" alt="Página del Amoxtli: qué es el Tonalpohualli"></a><figcaption>Qué es el Tonalpohualli</figcaption></figure>
+      <figure><a href="img/amoxtli-2-como-aplica.webp" target="_blank" rel="noopener"><img src="img/amoxtli-2-como-aplica.webp" width="1125" height="2000" loading="lazy" decoding="async" alt="Página del Amoxtli: cómo aplica en tu vida"></a><figcaption>Cómo aplica en tu vida</figcaption></figure>
+      <figure><a href="img/amoxtli-3-mapa.webp" target="_blank" rel="noopener"><img src="img/amoxtli-3-mapa.webp" width="1125" height="2000" loading="lazy" decoding="async" alt="Mapa del Ihiyotl de Mázatl Xamayari, con los glifos de su tonal alrededor de un corazón"></a><figcaption>El Mapa de tu Ihiyotl</figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -194,7 +207,7 @@
       <li><h3>Aparta y elige tu horario</h3><p>Te comparto los datos para tu transferencia y mi agenda para que escojas día y hora.</p></li>
       <li><h3>Recibe tu Amoxtli antes de la sesión</h3><p>Es la primera versión. Léelo y anota lo que te resuena, lo que no te hace sentido y lo que quieras profundizar. Ahí está tu mayor aprendizaje. Si lo vas a imprimir, espera la versión final.</p></li>
       <li><h3>Tu sesión de interpretación</h3><p>De 60 a 90 minutos en línea por Google Meet o videollamada de WhatsApp. Te recomiendo la computadora para ver las imágenes, y tener tu Amoxtli en el celular para acercarlo. Trae cuaderno y pluma.</p>
-        <div class="siembra"><p>El Amoxtli es la base. En la sesión lo bajamos a tu vida: tu naturaleza es una cosa, y otra es cómo tus experiencias la han marcado, reforzado o alejado. Voy con pausas para que preguntes y vayas hilando lo tuyo.</p><div class="pausa-puntos" aria-hidden="true"><i></i><i></i><i></i></div></div></li>
+        <div class="siembra"><p>El Amoxtli es la base. En la sesión lo integramos a tu vida: tu naturaleza es una cosa, y otra es cómo tus experiencias la han marcado, reforzado o alejado. Voy con pausas para que preguntes y vayas hilando lo tuyo.</p><div class="pausa-puntos" aria-hidden="true"><i></i><i></i><i></i></div></div></li>
       <li><h3>Recibe tu Amoxtli final</h3><p>Aclaradas tus dudas, te envío la versión definitiva. Es tu libro de por vida.</p></li>
     </ol>
   </div>
