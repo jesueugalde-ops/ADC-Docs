@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Temazcal ceremonial · Calpulli Cuauhtlatoatzin</title>
-<meta name="description" content="Temazcales ceremoniales de sanación en Agua Blanca, Huixquilucan. Para mujeres, hombres y mixtos.">
+<title>Calpulli Cuauhtlatoatzin · Temazcales, Danza de Luna y talleres</title>
+<meta name="description" content="Temazcales, ceremonias, Danza de Luna, caminatas y talleres en Huixquilucan, Estado de México.">
 <link rel="icon" href="img/logo.png">
 
 <!-- Vista previa al compartir el link (WhatsApp, Facebook, Telegram) -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
 <meta property="og:site_name" content="Calpulli Cuauhtlatoatzin">
-<meta property="og:title" content="Temazcal ceremonial · Calpulli Cuauhtlatoatzin">
-<meta property="og:description" content="Temazcales ceremoniales de sanación, en Agua Blanca, Huixquilucan. Para mujeres, hombres y mixtos.">
+<meta property="og:title" content="Calpulli Cuauhtlatoatzin · Temazcales, Danza de Luna y talleres">
+<meta property="og:description" content="Temazcales, ceremonias, Danza de Luna, caminatas y talleres en Huixquilucan, Estado de México.">
 <meta property="og:url" content="https://jesueugalde-ops.github.io/ADC-Docs/indextemazcales.html">
 <meta property="og:image" content="https://jesueugalde-ops.github.io/ADC-Docs/img/logo.png">
 <meta property="og:image:alt" content="Logotipo del Calpulli Cuauhtlatoatzin">
@@ -136,7 +136,18 @@ details p{margin-top:.6rem;color:var(--suave)}
 .contacto .lead{margin-inline:auto}
 .contacto .btn{margin:.4rem}
 footer{text-align:center;padding:2rem 1.25rem;color:var(--suave);font-size:.95rem}
+.que{display:grid;gap:1rem}
+.que article{background:var(--noche2);border-radius:12px;border-top:4px solid var(--turq);padding:1.2rem 1.3rem;display:flex;flex-direction:column;align-items:flex-start;gap:.4rem}
+.que .ico{font-size:1.8rem;line-height:1}
+.que h3{margin:0;color:var(--turq);font-size:1.35rem}
+.que p{color:var(--suave)}
+.que a:not(.btn){color:var(--cempa);font-weight:700;margin-top:auto}
+.info .lema{display:block;font-family:var(--serif);font-size:1.2rem;line-height:1.3;margin:.25rem 0}
+.fecha .num small b{font:inherit}
+@media(max-width:759px){.fecha,.fecha.sin-glifo{grid-template-columns:auto auto 1fr}.fecha img{width:80px;height:80px}.fecha .info{grid-column:1/-1}}
+@media(min-width:560px) and (max-width:759px){.que{grid-template-columns:1fr 1fr}}
 @media(min-width:760px){
+.que{grid-template-columns:repeat(3,1fr)}
 .dos{grid-template-columns:1fr 1fr}.tipos{grid-template-columns:repeat(3,1fr)}.cols{grid-template-columns:1fr 1fr}
 .luna-grid{grid-template-columns:5fr 6fr}.acts{grid-template-columns:repeat(3,1fr);align-items:start}.luna-fechas{grid-template-columns:repeat(3,1fr)}
 .galeria{grid-template-columns:repeat(4,1fr)}.fecha{grid-template-columns:72px 80px 1fr auto}.fecha.sin-glifo{grid-template-columns:80px 1fr auto}.info{display:contents}
@@ -154,11 +165,107 @@ footer{text-align:center;padding:2rem 1.25rem;color:var(--suave);font-size:.95re
 
 <main>
 <div class="hero"><div class="wrap" style="width:100%">
-  <h1>Temazcal ceremonial</h1>
-  <p>Ceremonia de sanación ancestral. Para mujeres, para hombres y mixtos.</p>
-  <a class="btn" href="#calendario">Ver calendario</a><a class="btn sec" data-wa="1" href="#">WhatsApp</a>
-  <a class="luna-link" href="#danza-luna">🌕 Danza de Luna: se abren fechas para las Cihuas →</a>
+  <h1>Calpulli Cuauhtlatoatzin</h1>
+  <p>La venerable águila que habla. Temazcales, ceremonias, Danza de Luna, caminatas y talleres.</p>
+  <a class="btn" href="#calendario">Calendario de diciembre</a><a class="btn sec" data-wa="1" href="#">WhatsApp</a>
 </div></div>
+
+<section id="calendario"><div class="wrap">
+  <h2>Calendario</h2>
+  <div class="mes"><b id="mes-nombre"></b><span id="mes-veintenas"></span></div>
+  <ul class="fechas" id="fechas"></ul>
+  <p class="nota">Cada fecha respeta la energía del tonal del día. Escríbenos para apartar tu lugar. Las demás actividades se anuncian aquí.</p>
+</div></section>
+
+<section id="actividades" style="background:var(--noche2)"><div class="wrap">
+  <h2>Lo que hacemos</h2>
+  <p class="lead">En el Calpulli nos reunimos a rezar, a caminar, a cantar y a aprender.</p>
+  <div class="que">
+    <article style="background:var(--noche)"><div class="ico" aria-hidden="true">🔥</div><h3>Temazcales</h3><p>Ceremonia de sanación para Cihuas, Guerreros y mixtos.</p><a href="#tipos">Conocer los temazcales →</a></article>
+    <article style="background:var(--noche)"><div class="ico" aria-hidden="true">🌕</div><h3>Danza de Luna</h3><p>Rezo universal de las Cihuas. Acompañamos su preparación.</p><a href="#danza-luna">Conocer la Danza de Luna →</a></article>
+    <article style="background:var(--noche)"><div class="ico" aria-hidden="true">🌽</div><h3>Ceremonias</h3><p>Nos reunimos a rezar en comunidad.</p><a data-wa="1" data-msg="Hola Angeles, quiero saber de las próximas ceremonias del Calpulli." href="#">Preguntar fechas →</a></article>
+    <article style="background:var(--noche)"><div class="ico" aria-hidden="true">⛰️</div><h3>Caminatas</h3><p>Salimos a caminar juntos.</p><a data-wa="1" data-msg="Hola Angeles, quiero saber de las próximas caminatas del Calpulli." href="#">Preguntar fechas →</a></article>
+    <article style="background:var(--noche)"><div class="ico" aria-hidden="true">🥁</div><h3>Talleres</h3><p>Talleres de canto y para hacer tu tambor.</p><a data-wa="1" data-msg="Hola Angeles, quiero saber de los talleres de canto y de tambor." href="#">Preguntar fechas →</a></article>
+    <article style="background:var(--noche)"><div class="ico" aria-hidden="true">📖</div><h3>Haz tu Tonalpohualli</h3><p>Taller el próximo año, 2027.</p><a href="Landing_Tonalpohualli.html">Conoce tu Tonalpohualli en sesión personal →</a></article>
+  </div>
+</div></section>
+
+<section id="calpulli"><div class="wrap dos">
+  <img src="img/ollin.jpg" alt="Ofrenda de flores en forma de Ollin" loading="lazy">
+  <div>
+    <h2>Cuauhtlatoatzin</h2>
+    <p style="font-family:var(--serif);font-size:1.5rem;color:var(--cempa);margin-bottom:1rem">La venerable águila que habla.</p>
+    <p class="lead">Somos una organización dedicada a la preservación y salvaguarda de nuestra cultura.</p>
+    <p>Nuestro temazcal es una ceremonia de sanación, no un servicio de bienestar. Venimos a rezar, a soltar y a cerrar ciclos, en comunidad.</p>
+  </div>
+</div></section>
+
+<section id="tipos" ><div class="wrap">
+  <h2>Temazcal ceremonial</h2>
+  <p class="lead">Hay temazcales para mujeres, para hombres y mixtos. Únete al grupo de WhatsApp del que te llame.</p>
+  <div class="tipos">
+    <article class="tipo t-mujeres" >
+      <img src="img/mujeres.jpg" alt="Mujeres frente al fuego antes del temazcal" loading="lazy">
+      <div><h3>Cihuas</h3>
+      <p>Entre mujeres nos preparamos física, mental y espiritualmente. Abrimos la abundancia, el amor y el compañerismo. Vamos unidas en un solo rezo: por mí, por ti, por la familia, por nuestra comunidad, por nuestro pueblo y por el Universo.</p>
+      <a class="btn mini" data-wa="1" data-msg="Hola Angeles, quiero más información del temazcal para mujeres." href="#">Más info con Angeles</a></div>
+    </article>
+    <article class="tipo t-hombres" >
+      <img src="img/hombres.jpg" alt="Hombres reunidos antes del temazcal" loading="lazy">
+      <div><h3>Guerreros</h3>
+      <p>Venimos con permiso de nuestro rostro, corazón y sexualidad. Nos reconocemos, nos aceptamos y soltamos lo que hoy nos lastima. Dejamos atrás prejuicios, culpas y miedos, ordenamos el interior y cerramos un ciclo para renovar fuerzas. Como hermanos.</p>
+      <a class="btn mini" data-wa="2" data-msg="Hola Fer, quiero más información del temazcal para hombres." href="#">Más info con Fer</a></div>
+    </article>
+    <article class="tipo t-mixto" >
+      <img src="img/mixto.jpg" alt="Mujeres y hombres reunidos junto al fuego" loading="lazy">
+      <div><h3>Mixtos</h3><small>Domingos y algunos sábados por la noche</small>
+      <p>Mujeres y hombres en un solo rezo. Nos reconocemos, soltamos lo que hoy nos lastima y ordenamos el interior. Abrimos el corazón al amor y al compañerismo: por nosotros, por la familia, por nuestra comunidad y por el Universo.</p>
+      <a class="btn mini" data-wa="3" data-msg="Hola Alfredo, quiero más información del temazcal mixto." href="#">Más info con Alfredo</a></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="ofrenda"><div class="wrap dos">
+  <div>
+    <h2>Nuestra ofrenda</h2>
+    <p class="lead" style="margin-bottom:1rem">Pedimos amorosamente un costo de recuperación por cada temazcal.</p>
+    <p class="precio"><span class="ofr"></span></p>
+    <p style="margin-top:.8rem">Y flores, frutas o semillas para el altar.</p>
+  </div>
+  <img src="img/xochipilli.jpg" alt="Estatua de Xochipilli rodeada de flores de cempasúchil" loading="lazy">
+</div></section>
+
+<section id="preparacion"><div class="wrap">
+  <h2>Cómo prepararte</h2>
+  <div class="cols">
+    <div>
+      <h3>Qué llevar</h3>
+      <ul class="l">
+        <li>Ropa para el temazcal: short o falda de danzante del sol, falda, vestido</li>
+        <li>Paliacate</li>
+        <li>Toalla y cambio de ropa</li>
+        <li>Sandalias</li>
+        <li>Agua para antes y después</li>
+        <li>Instrumentos, si tienes (opcional)</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Tu ofrenda</h3>
+      <ul class="l"><li>Flores</li><li>Frutas</li><li>Semillas</li></ul>
+      <p style="margin-top:1rem">Te invitamos a llegar en ayuno de sólidos y a tomar solo líquidos ese día. Si es tu primera vez o tienes alguna condición de salud, avísanos antes.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="precauciones-temazcal" style="background:var(--noche2)"><div class="wrap">
+  <h2>Precauciones</h2>
+  <div class="cols">
+    <div class="aviso"><h3>Avísanos antes si tienes</h3>
+      <ul class="l"><li>Diabetes, hipertensión o hipoglucemia</li><li>Embarazo</li></ul></div>
+    <div class="aviso"><h3>No es recomendable entrar con</h3>
+      <ul class="l"><li>Cáncer avanzado</li><li>Problemas graves del corazón o de circulación</li><li>Insuficiencia renal, epilepsia o esquizofrenia</li><li>Heridas profundas, cirugías recientes o tatuajes recientes</li><li>Enfermedades contagiosas, deshidratación o estado de ebriedad</li></ul></div>
+  </div>
+</div></section>
 
 <section id="danza-luna" class="luna"><div class="wrap">
   <div class="luna-grid">
@@ -167,9 +274,9 @@ footer{text-align:center;padding:2rem 1.25rem;color:var(--suave);font-size:.95re
       <figcaption>Danzantes de luna en círculo de estudio</figcaption>
     </figure>
     <div>
-      <p class="eyebrow">🌕 Danza de Luna · Cihuas</p>
-      <h2>Se abren fechas para acompañar a nuestras hermanas a su <em>preparación</em></h2>
-      <p class="lead">Abrimos el Calpulli para acompañar a las Cihuas en su preparación para la Danza de Luna, un rezo universal. Lo hacemos con servicio, con un temazcalito y con el acopio de víveres que sostiene a nuestros apoyos.</p>
+      <p class="eyebrow">🌕 Cihuas</p>
+      <h2>Danza de <em>Luna</em></h2>
+      <p class="lead">Un rezo universal. En su preparación, el Calpulli acompaña a las Cihuas con servicio, con un temazcalito y con el acopio de víveres que sostiene a nuestros apoyos.</p>
       <p>Si te gustaría conocer la experiencia de la Danza de Luna, puedes acudir a las instalaciones como apoyo.</p>
     </div>
   </div>
@@ -177,7 +284,7 @@ footer{text-align:center;padding:2rem 1.25rem;color:var(--suave);font-size:.95re
   <h3 class="sub">Domingos de preparación</h3>
   <ul class="luna-fechas" id="luna-fechas"></ul>
 
-  <h3 class="sub">Realizaremos</h3>
+  <h3 class="sub">Así acompañamos la preparación</h3>
   <div class="acts">
     <article class="act">
       <div class="ico" aria-hidden="true">🌱</div>
@@ -230,98 +337,14 @@ footer{text-align:center;padding:2rem 1.25rem;color:var(--suave);font-size:.95re
   </div>
 </div></section>
 
-<section id="calendario"><div class="wrap">
-  <h2>Próximos temazcales</h2>
-  <div class="mes"><b id="mes-nombre"></b><span id="mes-veintenas"></span></div>
-  <ul class="fechas" id="fechas"></ul>
-  <p class="nota">Cada fecha respeta la energía del tonal del día. Escríbenos para apartar tu lugar.</p>
-</div></section>
-
-<section class="ofrenda"><div class="wrap dos">
-  <div>
-    <h2>Nuestra ofrenda</h2>
-    <p class="lead" style="margin-bottom:1rem">Pedimos amorosamente un costo de recuperación por cada temazcal.</p>
-    <p class="precio">$200</p>
-    <p style="margin-top:.8rem">Y flores, frutas o semillas para el altar.</p>
-  </div>
-  <img src="img/xochipilli.jpg" alt="Estatua de Xochipilli rodeada de flores de cempasúchil" loading="lazy">
-</div></section>
-
-<section id="calpulli"><div class="wrap dos">
-  <img src="img/ollin.jpg" alt="Ofrenda de flores en forma de Ollin" loading="lazy">
-  <div>
-    <h2>Cuauhtlatoatzin</h2>
-    <p style="font-family:var(--serif);font-size:1.5rem;color:var(--cempa);margin-bottom:1rem">La venerable águila que habla.</p>
-    <p class="lead">Somos una organización dedicada a la preservación y salvaguarda de nuestra cultura.</p>
-    <p>Nuestro temazcal es una ceremonia de sanación, no un servicio de bienestar. Venimos a rezar, a soltar y a cerrar ciclos, en comunidad.</p>
-  </div>
-</div></section>
-
-<section id="tipos" style="background:var(--noche2)"><div class="wrap">
-  <h2>Elige tu temazcal</h2>
-  <p class="lead">Hay temazcales para mujeres, para hombres y mixtos. Únete al grupo de WhatsApp del que te llame.</p>
-  <div class="tipos">
-    <article class="tipo t-mujeres" style="background:var(--noche)">
-      <img src="img/mujeres.jpg" alt="Mujeres frente al fuego antes del temazcal" loading="lazy">
-      <div><h3>Cihuas</h3>
-      <p>Entre mujeres nos preparamos física, mental y espiritualmente. Abrimos la abundancia, el amor y el compañerismo. Vamos unidas en un solo rezo: por mí, por ti, por la familia, por nuestra comunidad, por nuestro pueblo y por el Universo.</p>
-      <a class="btn mini" data-wa="1" data-msg="Hola Angeles, quiero más información del temazcal para mujeres." href="#">Más info con Angeles</a></div>
-    </article>
-    <article class="tipo t-hombres" style="background:var(--noche)">
-      <img src="img/hombres.jpg" alt="Hombres reunidos antes del temazcal" loading="lazy">
-      <div><h3>Guerreros</h3>
-      <p>Venimos con permiso de nuestro rostro, corazón y sexualidad. Nos reconocemos, nos aceptamos y soltamos lo que hoy nos lastima. Dejamos atrás prejuicios, culpas y miedos, ordenamos el interior y cerramos un ciclo para renovar fuerzas. Como hermanos.</p>
-      <a class="btn mini" data-wa="2" data-msg="Hola Fer, quiero más información del temazcal para hombres." href="#">Más info con Fer</a></div>
-    </article>
-    <article class="tipo t-mixto" style="background:var(--noche)">
-      <img src="img/mixto.jpg" alt="Mujeres y hombres reunidos junto al fuego" loading="lazy">
-      <div><h3>Mixtos</h3><small>Domingos y algunos sábados por la noche</small>
-      <p>Mujeres y hombres en un solo rezo. Nos reconocemos, soltamos lo que hoy nos lastima y ordenamos el interior. Abrimos el corazón al amor y al compañerismo: por nosotros, por la familia, por nuestra comunidad y por el Universo.</p>
-      <a class="btn mini" data-wa="3" data-msg="Hola Alfredo, quiero más información del temazcal mixto." href="#">Más info con Alfredo</a></div>
-    </article>
-  </div>
-</div></section>
-
-<section id="preparacion"><div class="wrap">
-  <h2>Cómo prepararte</h2>
-  <div class="cols">
-    <div>
-      <h3>Qué llevar</h3>
-      <ul class="l">
-        <li>Ropa para el temazcal: short o falda de danzante del sol, falda, vestido</li>
-        <li>Paliacate</li>
-        <li>Toalla y cambio de ropa</li>
-        <li>Sandalias</li>
-        <li>Agua para antes y después</li>
-        <li>Instrumentos, si tienes (opcional)</li>
-      </ul>
-    </div>
-    <div>
-      <h3>Tu ofrenda</h3>
-      <ul class="l"><li>Flores</li><li>Frutas</li><li>Semillas</li></ul>
-      <p style="margin-top:1rem">Te invitamos a llegar en ayuno de sólidos y a tomar solo líquidos ese día. Si es tu primera vez o tienes alguna condición de salud, avísanos antes.</p>
-    </div>
-  </div>
-</div></section>
-
-<section id="precauciones-temazcal" style="background:var(--noche2)"><div class="wrap">
-  <h2>Precauciones</h2>
-  <div class="cols">
-    <div class="aviso"><h3>Avísanos antes si tienes</h3>
-      <ul class="l"><li>Diabetes, hipertensión o hipoglucemia</li><li>Embarazo</li></ul></div>
-    <div class="aviso"><h3>No es recomendable entrar con</h3>
-      <ul class="l"><li>Cáncer avanzado</li><li>Problemas graves del corazón o de circulación</li><li>Insuficiencia renal, epilepsia o esquizofrenia</li><li>Heridas profundas, cirugías recientes o tatuajes recientes</li><li>Enfermedades contagiosas, deshidratación o estado de ebriedad</li></ul></div>
-  </div>
-</div></section>
-
 <section id="preguntas"><div class="wrap">
   <h2>Preguntas frecuentes</h2>
   <details><summary>Es mi primera vez, ¿puedo ir?</summary><p>Sí. Escríbenos por WhatsApp y te explicamos cómo es y qué necesitas. Llega con tiempo para conocer el lugar.</p></details>
-  <details><summary>¿Cuánto cuesta?</summary><p>Pedimos un costo de recuperación de $200 por temazcal, más flores, frutas o semillas para el altar.</p></details>
+  <details><summary>¿Cuánto cuesta?</summary><p>Pedimos un costo de recuperación de <span class="ofr"></span> por temazcal, más flores, frutas o semillas para el altar.</p></details>
   <details><summary>¿Cómo aparto mi lugar?</summary><p>Escríbenos por WhatsApp desde el botón "Apartar" de la fecha que quieras. También puedes unirte al grupo de tu temazcal.</p></details>
   <details><summary>¿Qué diferencia hay entre mujeres, hombres y mixtos?</summary><p>En el de mujeres y en el de hombres cada grupo se reúne a rezar entre sí. En el mixto nos reunimos mujeres y hombres. Los tres son ceremonias de sanación.</p></details>
   <details><summary>¿Tengo que ir en ayuno?</summary><p>Es una invitación, como parte de la preparación. Si es tu primera vez o tienes una condición de salud, avísanos y bebe líquidos.</p></details>
-  <details><summary>¿Qué significan los Tonales del calendario?</summary><p>Usamos el Tonalpohualli para identificar cada temazcal. El Tonal es el la energía de ese día. Los meses se identifican con las veintenas.</p></details>
+  <details><summary>¿Qué significan los Tonales del calendario?</summary><p>Usamos el Tonalpohualli para identificar cada temazcal. El Tonal es la energía de ese día. Los meses se identifican con las veintenas.</p></details>
   <details><summary>¿Y si me siento mal dentro del temazcal?</summary><p>Avisa a quienes guían la ceremonia. Ninguna persona está obligada a permanecer dentro.</p></details>
 </div></section>
 
@@ -352,22 +375,23 @@ footer{text-align:center;padding:2rem 1.25rem;color:var(--suave);font-size:.95re
 </div></section>
 </main>
 
-<footer>Calpulli Cuauhtlatoatzin · Ometeotl</footer>
+<footer>Calpulli Cuauhtlatoatzin · Huixquilucan, Estado de México · Ometeotl</footer>
 
 <script>
 /* ===== Edita aquí cada mes ===== */
 const CONTACTO = { 1:'525560886496', 2:'525643440676', 3:'525616132673' }; // 1 Angeles · 2 Fer · 3 Alfredo
 // Pega aquí los enlaces de invitación a cada grupo de WhatsApp
 const GRUPOS = { mujeres:'', hombres:'', mixtos:'' };
-// Danza de Luna · domingos de preparación
-const DANZA = { mes:'noviembre', fechas:[ {dia:'Domingo', n:8}, {dia:'Domingo', n:15}, {dia:'Domingo', n:22} ] };
-const MES = { nombre:'Noviembre', veintenas:'' };
+// Ofrenda por temazcal
+const OFRENDA = '$250';
+// Danza de Luna · domingos de preparación (deja fechas vacío cuando no haya)
+const DANZA = { mes:'', fechas:[] };
+const MES = { nombre:'Diciembre', veintenas:'Veintenas Quecholli (hasta el 16) y Panquetzaliztli (desde el 17)' };
 const TIPOS = { mujeres:'Temazcal para mujeres', hombres:'Temazcal para hombres', mixto:'Temazcal mixto', 'mixto-nocturno':'Temazcal mixto nocturno' };
-// tonal: nombre del tonal del día · glifo: nombre del archivo en img/glifos/ (déjalo vacío si aún no hay imagen) · hora: opcional
+// tonal: nombre del tonal del día · glifo: ruta de la imagen (vacío si aún no hay) · hora, lema y nota: opcionales
 const FECHAS = [
-  { dia:'Domingo', n:8,  tipo:'mixto', tonal:'Ehecatl',       glifo:'', hora:'' },
-  { dia:'Domingo', n:15, tipo:'mixto', tonal:'Atl',           glifo:'', hora:'' },
-  { dia:'Domingo', n:22, tipo:'mixto', tonal:'Cozcacuauhtli', glifo:'', hora:'' }
+  { dia:'Domingo', n:13, tipo:'mixto', tonal:'4 Ollin · Movimiento', glifo:'img/17-ollin.png',
+    hora:'9 AM · Prendida del Abuelo Fuego', lema:'Medicina de la tierra. Preparemos nuestro cuerpo para el invierno.' }
 ];
 /* ================================ */
 const wa = (num, txt) => 'https://wa.me/' + num + (txt ? '?text=' + encodeURIComponent(txt) : '');
@@ -375,20 +399,21 @@ document.getElementById('mes-nombre').textContent = MES.nombre;
 document.getElementById('mes-veintenas').textContent = MES.veintenas;
 document.getElementById('fechas').innerHTML = FECHAS.map(f => {
   const t = TIPOS[f.tipo];
-  const msg = 'Hola, quiero apartar mi lugar para el tekiu y ' + t.toLowerCase().replace('temazcal ', 'temazcalito ') + ' del ' + f.dia.toLowerCase() + ' ' + f.n + ' de ' + MES.nombre.toLowerCase() + '.';
-  const img = f.glifo ? '<img src="img/glifos/' + f.glifo + '.png" alt="Glifo del tonal ' + f.tonal + '">' : '';
+  const msg = 'Hola Angeles, quiero apartar mi lugar para el ' + t.toLowerCase() + ' del ' + f.dia.toLowerCase() + ' ' + f.n + ' de ' + MES.nombre.toLowerCase() + '.';
+  const img = f.glifo ? '<img src="' + f.glifo + '" alt="Glifo del tonal ' + f.tonal + '">' : '';
   const hora = f.hora ? '<span class="hora">' + f.hora + '</span>' : '';
   return '<li class="fecha t-' + f.tipo + (f.glifo ? '' : ' sin-glifo') + '">' + img +
     '<div class="num"><small>' + f.dia + '</small><b>' + f.n + '</b></div>' +
-    '<div class="info"><div>' + hora + '<strong>Tekiu · Temazcalito ' + f.tipo + '</strong><span class="tonal">Tonal ' + f.tonal + '</span></div>' +
+    '<div class="info"><div>' + hora + '<strong>' + t + '</strong>' + (f.lema ? '<span class="lema">' + f.lema + '</span>' : '') + '<span class="tonal">Tonal ' + f.tonal + ' · Ofrenda amorosa ' + OFRENDA + '</span></div>' +
     '<a class="btn mini" href="' + wa(CONTACTO[1], msg) + '" target="_blank" rel="noopener">Apartar</a></div></li>';
 }).join('');
-document.getElementById('luna-fechas').innerHTML = DANZA.fechas.map(f => {
+document.getElementById('luna-fechas').innerHTML = !DANZA.fechas.length ? '<li class="luna-fecha"><div class="t"><strong>Fechas por anunciar</strong><span>Se publican aquí cuando se abre la preparación.</span></div></li>' : DANZA.fechas.map(f => {
   const msg = 'Hola Angeles, quiero apoyar en la preparación de la Danza de Luna el ' + f.dia.toLowerCase() + ' ' + f.n + ' de ' + DANZA.mes + '.';
   return '<li class="luna-fecha"><div class="num"><small>' + f.dia + '</small><b>' + f.n + '</b></div>' +
     '<div class="t"><strong>' + DANZA.mes.charAt(0).toUpperCase() + DANZA.mes.slice(1) + '</strong><span>Tekiu · Temazcalito</span></div>' +
     '<a class="btn mini" href="' + wa(CONTACTO[1], msg) + '" target="_blank" rel="noopener">Apoyar</a></li>';
 }).join('');
+document.querySelectorAll('.ofr').forEach(e => e.textContent = OFRENDA);
 document.querySelectorAll('.masinfo').forEach(b => b.addEventListener('click', () => {
   const p = document.getElementById(b.getAttribute('aria-controls'));
   const abre = b.getAttribute('aria-expanded') !== 'true';
