@@ -47,8 +47,8 @@ canvas{width:100%;max-width:460px;display:block;margin:10px auto}
 </head>
 <body>
 <nav class="nav">
-  <a href="agencias.html" class="nav-brand">INNOVACIÓN HUMANA</a>
-  <div class="nav-actions"><a href="agencias.html" class="nav-wa">← Volver</a></div>
+  <a href="directores.html" class="nav-brand">INNOVACIÓN HUMANA</a>
+  <div class="nav-actions"><a href="directores.html" class="nav-wa">← Volver</a></div>
 </nav>
 
 <main class="ev" style="padding-top:110px;padding-bottom:70px">
@@ -102,7 +102,7 @@ const Z=v=>v<=3?'Riesgo':v<=6?'Desarrollo':v<=8?'Solidez':'Referencia';
 const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
 const f1=v=>(Math.round(v*10)/10).toFixed(1);
 let role,i,sc;
-const p=new URLSearchParams(location.search).get('rol'); const PS=(p||'').split(',').map(x=>x.trim()).filter(x=>RD[x]); const back=(PS.length&&PS.every(x=>x==='novel'||x==='consolidado'))?'agentes.html':'agencias.html'; document.querySelectorAll('a[href$="agencias.html"]').forEach(l=>{l.href=l.href.replace('agencias.html',back)});
+const p=new URLSearchParams(location.search).get('rol'); const PS=(p||'').split(',').map(x=>x.trim()).filter(x=>RD[x]); const back=(PS.length&&PS.every(x=>x==='novel'||x==='consolidado'))?'agentes.html':'directores.html'; document.querySelectorAll('a[href$="directores.html"]').forEach(l=>{l.href=l.href.replace('directores.html',back)});
 ORD.filter(r=>!PS.length||PS.includes(r)).forEach(r=>{
   const b=document.createElement('button');
   b.textContent=(PS.length?'Empezar como ':'')+RD[r].label;
