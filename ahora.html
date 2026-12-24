@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#08080A">
-<title>El Tonalpohualli de ahora · Mázatl Xamayari</title>
+<title>El Tonalpohualli de ahora · Mazatl Xamayari</title>
 <meta name="description" content="El Tonalpohualli del instante presente con la correlación de Arturo Meza: reloj de 24 h con Imantli y Momentos, signo, numeral, rumbo, señores del día y de la noche.">
 <link rel="icon" href="img/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=2">
@@ -10,7 +10,7 @@
 <meta property="og:type" content="website"><meta property="og:locale" content="es_MX">
 <meta property="og:title" content="El Tonalpohualli de ahora">
 <meta property="og:description" content="Reloj ritual de 24 h y el Tonalpohualli del instante, con la correlación de Arturo Meza.">
-<meta property="og:site_name" content="Tonalpohualli · Mázatl Xamayari">
+<meta property="og:site_name" content="Tonalpohualli · Mazatl Xamayari">
 <meta property="og:image" content="https://jesueugalde-ops.github.io/ADC-Docs/img/piedra-del-sol.webp">
 <meta property="og:image:type" content="image/webp">
 <meta property="og:image:width" content="800">
@@ -247,8 +247,8 @@ h2::before{content:'';flex:none;width:34px;height:1px;background:linear-gradient
 <div id="out" aria-live="polite"></div>
 
 <footer class="foot">
-<img class="venado" src="img/venado.png" alt="Venado, Mázatl Xamayari" width="437" height="525" onerror="this.remove()">
-<p class="sig">Mázatl Xamayari</p>
+<img class="venado" src="img/venado.png" alt="Venado, Mazatl Xamayari" width="437" height="525" onerror="this.remove()">
+<p class="sig">Mazatl Xamayari</p>
 <!-- NOTA INTERNA (oculta al publico desde el 11-dic-2026, Fer U). Motor y version:
 Mismo motor que la calculadora (skill tonalpohualli-arturo-meza, sincronizado al 9-dic-2026). Glosario ampliado con el libro de Meza: volátiles, fracciones, acompañantes, signos, numerales y animales de la noche (6-dic-2026). Hora de Tenochtitlan, sin horario de verano.
 -->
@@ -512,7 +512,7 @@ function buildPdf(J,txt,img){
  /* ── Pie de página en todas las hojas ── */
  const N=d.getNumberOfPages();
  for(let p=1;p<=N;p++){d.setPage(p);dc(LINEA);d.setLineWidth(.2);d.line(M,PH-17,X2,PH-17);
-  fnt("normal",8,GRIS);d.text("Mázatl Xamayari · Tonalpohualli · correlación de Arturo Meza",M,PH-12);d.text(p+" / "+N,X2,PH-12,{align:"right"})}
+  fnt("normal",8,GRIS);d.text("Mazatl Xamayari · Tonalpohualli · correlación de Arturo Meza",M,PH-12);d.text(p+" / "+N,X2,PH-12,{align:"right"})}
  return d}
 function selloData(im){return new Promise(res=>{
  const go=x=>{const c=document.createElement("canvas");c.width=x.naturalWidth;c.height=x.naturalHeight;c.getContext("2d").drawImage(x,0,0);return{u:c.toDataURL("image/png"),w:x.naturalWidth,h:x.naturalHeight}};
@@ -651,7 +651,7 @@ function renderOut(fromBtn){
  const out=g("out");if(!CUR)return;const v=CUR.v,o=CUR.o;
  if(o.reinicio){LT="";out.innerHTML="<h2 class=tit>El Tonalpohualli de este día</h2><div class=card><p class=warn>Esta hora cae en el cuarto de día (las 6 h de cierre y reinicio que cada año agrega al terminar sus 365 días) y el libro no le asigna día tonal. Consúltalo con tu maestro.</p></div>";lastOut="";return}
  const body=text(v,o,{n:0,z:0},true).split("\n").slice(3).join("\n").replace("Tu hora cae","La hora actual cae");
- LT="Día: "+cap(FD.format(new Date()))+"\nHora de referencia: "+p2(v.min/60|0)+":"+p2(v.min%60)+" · Ciudad de México\n\n"+body+"\n\n— Mázatl Xamayari";
+ LT="Día: "+cap(FD.format(new Date()))+"\nHora de referencia: "+p2(v.min/60|0)+":"+p2(v.min%60)+" · Ciudad de México\n\n"+body+"\n\n— Mazatl Xamayari";
  window.__dia=v.y+"-"+p2(v.m)+"-"+p2(v.d);
  const fn=p2(o.s+1)+"-"+S[o.s].toLowerCase()+".png",c=["img/"+fn+"?v=2",BASE+"img/"+fn,"img/tonal/"+fn+"?v=115",BASE+"img/tonal/"+fn];
  const h="<h2 class=tit>El Tonalpohualli de este día</h2><div class=card><img class=tonal src='"+c[0]+"' data-c='"+c.slice(1).join("|")+"' alt='"+S[o.s]+"' onerror='tfb(this)'>"+ficha(body)+"</div>"+strips(o)+"<div class=btns><button id=pf class=btn-secundario type=button>Crear PDF</button></div>";
