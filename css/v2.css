@@ -142,7 +142,7 @@
 .v2-cab.v2-inv{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:36px}
 .v2-cab+.proceso-editorial-grid{margin-top:clamp(40px,4vw,60px)}
 .v2-foto2.alta{margin-top:36px;max-width:380px}.v2-foto2.alta img{aspect-ratio:4/4.6;object-position:30% 50%}
-#preguntas .v2-foto2.alta img[src*="casa-rol"]{object-position:55% 50%}
+#preguntas .v2-foto2.alta img[src*="casa-escucha"]{object-position:20% 50%}
 @media(max-width:900px){
   .v2-frentes,.v2-cab,.v2-cab.v2-inv{grid-template-columns:minmax(0,1fr)}
   .v2-frentes{gap:44px}.v2-frentes .v2-foto2 img{aspect-ratio:3/2}
