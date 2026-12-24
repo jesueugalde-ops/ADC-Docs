@@ -100,3 +100,57 @@
   .proceso-editorial-grid.dr-4{gap:26px!important}
 }
 @media(prefers-reduced-motion:reduce){.js .v2-dims .dimen.activa{animation:none}}
+
+/* ---------- Ronda del 24-dic: planos con beneficio y más fotos ---------- */
+.v2-lienzo{display:block;object-fit:cover}
+/* Fer U · Un antes y un después */
+.dudas.v2-antes{position:relative;overflow:hidden}
+.v2-antes .v2-lienzo{position:absolute;right:0;top:0;width:64%;height:clamp(460px,46vw,700px);object-position:0 40%;-webkit-mask:linear-gradient(90deg,transparent 3%,#0000001a 13%,#00000073 25%,#000 42%),linear-gradient(transparent,#000 14%,#000 56%,transparent 97%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent 3%,#0000001a 13%,#00000073 25%,#000 42%),linear-gradient(transparent,#000 14%,#000 56%,transparent 97%);mask-composite:intersect}
+.v2-antes .ancho{position:relative;display:block}
+.v2-antes .dudas-voz{position:static;max-width:min(38vw,560px);min-height:clamp(420px,38vw,600px)}
+.v2-antes .v2-lista{margin-top:clamp(28px,3vw,48px)}
+.v2-planos-linea{margin-bottom:16px;font-size:16px;color:var(--texto)}.v2-planos-linea b{display:block;margin-bottom:4px;font:500 25px/1.25 var(--serif);color:var(--oro-luz)}
+@media(max-width:999px){
+  .v2-antes{padding-top:0!important}
+  .v2-antes .v2-lienzo{position:static;width:100%;height:auto;aspect-ratio:4/3;-webkit-mask:linear-gradient(transparent,#000 10%,#000 66%,transparent 99%);mask:linear-gradient(transparent,#000 10%,#000 66%,transparent 99%)}
+  .v2-antes .dudas-voz{max-width:none;min-height:0;margin-top:-4vw}
+  #camino-comunidad>img{aspect-ratio:1/1;object-position:50% 0}
+}
+/* Innovación Humana · lo que trabajamos */
+.v2-ancho-texto{max-width:36em}
+.v2-foto2{margin:0;overflow:hidden;clip-path:polygon(0 0,100% 0,100% calc(100% - 26px),calc(100% - 26px) 100%,0 100%)}
+.v2-foto2 img{display:block;width:100%;height:100%;aspect-ratio:3/2;object-fit:cover}
+.v2-frentes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,44px);margin:clamp(40px,4vw,60px) 0 22px}
+.v2-frentes .v2-foto2 img{aspect-ratio:4/3.4}
+.v2-frentes h3{margin-top:24px;font:300 clamp(30px,2.8vw,40px)/1.1 var(--serif);color:var(--blanco)}
+.v2-frentes .dr-coach{margin:4px 0 0;font:italic 300 22px/1.3 var(--serif);color:var(--oro-vivo)}
+.v2-frentes dt{margin-top:18px;font-weight:500;font-size:13.5px;color:var(--oro-vivo)}
+.v2-frentes dd{margin:3px 0 0;font-size:15.5px;line-height:1.6;color:var(--gris-cl)}
+/* Innovación Humana · los planos */
+.section.v2-planos{position:relative;overflow:hidden}
+.section.v2-planos .v2-lienzo{position:absolute;right:0;top:0;width:62%;height:clamp(440px,42vw,640px);object-position:0 40%;-webkit-mask:linear-gradient(90deg,transparent 3%,#0000001a 13%,#00000073 25%,#000 42%),linear-gradient(transparent,#000 14%,#000 52%,transparent 96%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent 3%,#0000001a 13%,#00000073 25%,#000 42%),linear-gradient(transparent,#000 14%,#000 52%,transparent 96%);mask-composite:intersect}
+.v2-planos .wrap{position:relative}
+.v2-planos-texto{max-width:min(36vw,480px);min-height:clamp(340px,30vw,450px)}
+.v2-hojas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,1.6vw,26px);margin:0 0 26px;padding:0;list-style:none}
+.v2-plano svg{display:block;width:100%;height:auto;outline:1px solid rgba(201,168,76,.5);outline-offset:-1px;background:linear-gradient(150deg,rgba(38,30,17,.96),rgba(11,9,10,.97));box-shadow:0 26px 60px #000a}
+.v2-plano .papel{fill:url(#cuadricula)}.v2-plano path{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.v2-plano .t{stroke:#EBCD85;stroke-width:1.7}.v2-plano .f{fill:rgba(232,201,122,.32)}.v2-plano .d{stroke:rgba(201,168,76,.62);stroke-width:1}.v2-plano .g{stroke:rgba(201,168,76,.4);stroke-width:1}.v2-plano .n{fill:#F6E8BE}
+.v2-plano h3{margin-top:18px;font:400 clamp(22px,1.8vw,27px)/1.15 var(--serif);color:var(--blanco);text-wrap:balance}
+.v2-plano p{margin-top:9px;font-size:15px;line-height:1.55;color:var(--oro-vivo);text-wrap:pretty}
+/* Innovación Humana · foto junto al título */
+.v2-cab{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,76px);align-items:center}
+.v2-cab.v2-inv{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:36px}
+.v2-cab+.proceso-editorial-grid{margin-top:clamp(40px,4vw,60px)}
+.v2-foto2.alta{margin-top:36px;max-width:380px}.v2-foto2.alta img{aspect-ratio:4/4.6;object-position:30% 50%}
+#preguntas .v2-foto2.alta img[src*="casa-rol"]{object-position:55% 50%}
+@media(max-width:900px){
+  .v2-frentes,.v2-cab,.v2-cab.v2-inv{grid-template-columns:minmax(0,1fr)}
+  .v2-frentes{gap:44px}.v2-frentes .v2-foto2 img{aspect-ratio:3/2}
+  .section.v2-planos{padding-top:0}
+  .section.v2-planos .v2-lienzo{position:static;width:100%;height:auto;aspect-ratio:4/3;-webkit-mask:linear-gradient(transparent,#000 10%,#000 64%,transparent 98%);mask:linear-gradient(transparent,#000 10%,#000 64%,transparent 98%)}
+  .v2-planos-texto{max-width:none;min-height:0;margin:-5vw 0 32px}
+  .v2-hojas{grid-template-columns:minmax(0,1fr);gap:22px}
+  .v2-plano{display:grid;grid-template-columns:104px minmax(0,1fr);gap:20px;align-items:center}
+  .v2-plano svg{box-shadow:none}.v2-plano h3{margin-top:0;font-size:25px}.v2-plano p{margin-top:5px}
+  .v2-foto2.alta{display:none}
+}
