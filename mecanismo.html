@@ -1,177 +1,168 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<title>El mecanismo del Cauhpohualli</title>
-<meta name="claude:search" content="Reloj de aros concéntricos, al estilo de la Piedra del Sol, que muestra en vivo el Cauhpohualli, la cuenta mexica del tiempo que el Tonalpohualli interpreta: rumbo, señor de la noche, numeral y señor del día, signo, trecena, veintena, año, atado de trece años, Momento e Imantli. Se puede avanzar, retroceder o elegir una fecha, ver los engranes y comprobar la matemática contra las tablas. Fondo negro, rojo almagre y oro. Calendario azteca mecánico.">
+<title>Mecanismo del Cauhpohualli</title>
+<meta name="claude:search" content="Reloj de aros concéntricos, al estilo de la Piedra del Sol, que muestra en vivo el Cauhpohualli, la cuenta mexica del tiempo que el Tonalpohualli interpreta: rumbo, señor de la noche, numeral y señor del día, signo, trecena, veintena, año, atado de trece años, Momento e Imantli. Tiene botones para acercarse y recorrerlo, acelerar el tiempo o elegir una fecha, y secciones que se abren con la lectura, los engranes y la prueba matemática. Fondo negro y oro. Calendario azteca mecánico.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#08080A">
 <meta name="description" content="El Cauhpohualli, la cuenta del tiempo, como un solo mecanismo de aros, con la correlación de Arturo Meza.">
 <link rel="icon" href="img/favicon.ico?v=2" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=2"><link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
-<meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta property="og:title" content="El mecanismo del Cauhpohualli">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta property="og:title" content="Mecanismo del Cauhpohualli">
 <meta property="og:description" content="La cuenta del tiempo como un solo mecanismo de aros, en vivo."><meta property="og:image" content="https://jesueugalde-ops.github.io/ADC-Docs/img/piedra-del-sol.webp"><meta property="og:image:type" content="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Mismos colores y letras que ahora.html (el reloj de 24 h) + rojo almagre y ocre, los colores de la Piedra */
-:root{color-scheme:dark;--negro:#08080A;--oro:#C9A84C;--vivo:#E8C97A;--puro:#FFE08A;--hueso:#F6F6F2;--gris:#B4B1A8;--almagre:#8E2416;--linea:rgba(201,168,76,.26);
- --serif:'Cormorant Garamond',Georgia,serif;--sans:'Montserrat',system-ui,sans-serif}
-*{box-sizing:border-box;min-width:0;margin:0}[hidden]{display:none!important}
-*{font-variant-numeric:lining-nums!important}#lee em{font-variant-numeric:lining-nums tabular-nums!important}
-body{background:var(--negro);color:var(--hueso);font:400 16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums}
-.banda{padding-block:clamp(36px,5vw,72px);padding-left:max(4vw,16px,calc(50% - 620px),env(safe-area-inset-left,0px));padding-right:max(4vw,16px,calc(50% - 620px),env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;text-wrap:balance}
-h1{font-size:clamp(32px,4.6vw,50px)}h2{font-size:clamp(30px,4vw,44px)}h3{font-size:24px;color:var(--vivo)}
-p{max-width:68ch;text-wrap:pretty}h2+p{margin-top:14px;color:var(--gris)}a{color:var(--vivo)}
-button,select,input{font:500 15px/1.2 var(--sans);min-height:44px;padding:10px 14px;color:var(--hueso);background:#141210;border:1px solid var(--linea);border-radius:8px}
-input,select{font-size:16px;width:100%}button{cursor:pointer}button:hover{border-color:var(--oro)}
-button.si,button[aria-pressed=true]{background:var(--vivo);color:#14100a;border-color:var(--vivo)}
-:focus-visible{outline:2px solid var(--puro);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ═══ Mismos tokens, letras y piezas que ahora.html ═══ */
+:root{color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+ --negro-deep:#060608;--negro:#08080A;--oro:#C9A84C;--oro-vivo:#E8C97A;--oro-puro:#FFE08A;--oro-borde:rgba(201,168,76,.18);--oro-borde-med:rgba(201,168,76,.38);
+ --blanco:#F6F6F2;--gris-cl:#BBBBBB;--gris:#8E8E8A;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Montserrat',system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.2,1);--t-fast:.3s var(--ease)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+*{font-variant-numeric:lining-nums!important}#lee em,#cuando{font-variant-numeric:lining-nums tabular-nums!important}
+body{background:var(--negro);color:var(--blanco);font:300 16px/1.7 var(--sans);-webkit-font-smoothing:antialiased;position:relative;overflow-x:clip}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle at 50% 0%,rgba(201,168,76,.07) 0%,transparent 70%);pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:940px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-right,0px)) 40px max(18px,env(safe-area-inset-left,0px))}
+a{color:var(--oro-vivo)}:focus-visible{outline:2px solid var(--oro-puro);outline-offset:3px}
+/* encabezado */
+.hero{text-align:center;padding:clamp(40px,7vw,76px) 0 clamp(28px,5vw,46px)}
+.eyebrow{font:italic 400 clamp(18px,1.2vw + 12px,21px)/1 var(--serif);letter-spacing:.2px;color:var(--oro);margin-bottom:20px;display:flex;align-items:center;justify-content:center;gap:12px}
+.eyebrow::before,.eyebrow::after{content:'';width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--oro))}.eyebrow::after{transform:scaleX(-1)}
+h1{font:300 clamp(38px,7vw,66px)/1.05 var(--serif);letter-spacing:-.5px;text-wrap:balance}h1 em{font-style:italic;font-weight:400;color:var(--oro-vivo)}
+.sub{font:300 clamp(21px,1.6vw + 15px,28px)/1.3 var(--serif);color:var(--gris-cl);margin-top:12px}
+.linea{width:min(220px,50%);height:1px;margin:26px auto 24px;background:linear-gradient(90deg,transparent,var(--oro-vivo),transparent);box-shadow:0 0 14px rgba(232,201,122,.5)}
+.promesa{font:italic 400 clamp(20px,1.6vw + 13px,25px)/1.35 var(--serif);color:var(--oro-vivo);text-wrap:balance}
+/* tarjeta y botones */
+.card{position:relative;background:linear-gradient(180deg,rgba(232,201,122,.05),rgba(20,20,25,.5) 45%);border:1px solid rgba(201,168,76,.16);border-radius:16px;padding:clamp(12px,2.6vw,30px) clamp(8px,2.6vw,30px) clamp(24px,4vw,36px)}
+.card::before{content:'';position:absolute;top:0;left:clamp(24px,4.5vw,44px);width:120px;height:1px;background:linear-gradient(90deg,var(--oro-vivo),transparent)}
+.fila{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+button{font:500 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;min-height:46px;padding:12px 22px;color:var(--oro-vivo);background:transparent;border:1px solid var(--oro-borde-med);border-radius:999px;cursor:pointer;transition:background var(--t-fast),border-color var(--t-fast),color var(--t-fast)}
+button:hover{background:rgba(201,168,76,.10);border-color:var(--oro);color:var(--blanco)}button:disabled{opacity:.45;cursor:default}
+button.cta,button[aria-pressed=true]:not(.l){background:linear-gradient(135deg,var(--oro-vivo),var(--oro));color:#0A0806;border-color:transparent;font-weight:600}
+label{display:block;font:italic 400 19px/1.25 var(--serif);color:var(--oro)}
+input,select{display:block;margin-top:8px;font:300 16px/1.4 var(--sans);width:100%;min-height:50px;padding:12px 16px;background:rgba(3,3,4,.55);color:var(--blanco);border:1px solid var(--oro-borde);border-radius:10px}input:hover,select:hover{border-color:var(--oro-borde-med)}option{background:#0D0D10}
+.nota{font-size:14px;color:var(--gris)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* mecanismo */
+.marco{max-width:min(100%,86vh);margin:0 auto}
+.marco.cerca{max-width:none;height:min(82vh,900px);overflow:auto;border:1px solid var(--oro-borde);border-radius:12px;background:var(--negro-deep);cursor:grab;scrollbar-width:thin;scrollbar-color:var(--oro) transparent}.marco.jala{cursor:grabbing;user-select:none}
+#piedra{display:block;width:100%;height:auto}.cerca #piedra{max-width:none;margin:0 auto}
+#piedra text{font-family:var(--serif);font-weight:600;fill:#E4DCC8;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#piedra .rueda{cursor:pointer;transition:opacity .35s}.cerca #piedra .rueda{cursor:inherit}
+#piedra .c{stroke:rgba(201,168,76,.26);stroke-width:1}
+#piedra .on .c{fill:var(--oro-vivo);stroke:var(--oro-puro)}#piedra .on text{fill:#0A0806;font-weight:700}#piedra .on .pt{fill:#0A0806}
+#piedra .pt{fill:var(--oro-vivo);pointer-events:none}
+#piedra.foco .rueda{opacity:.25}#piedra.foco .rueda.sel{opacity:1}#piedra .veloz{opacity:.34}
+#piedra .hr text{font:italic 500 16px var(--serif);fill:var(--oro-vivo)}
+#piedra .ci text{display:none}#Rsigno .ci text{display:inline!important}#piedra image{pointer-events:none}
+.pie{text-align:center;min-height:62px;margin:14px auto 16px;padding:0 10px}.pie b{display:block;font:400 clamp(21px,3vw,26px)/1.25 var(--serif);color:var(--oro-vivo)}.pie span{font-size:14px;color:var(--gris)}
+#tiempo{margin-top:22px;padding:22px clamp(8px,2vw,20px) 4px;border-top:1px solid var(--oro-borde)}
+#tiempo .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;max-width:680px;margin:20px auto 14px}.paso{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:end}.paso button{min-height:50px;padding:0 20px;font-size:20px;letter-spacing:0}
+#tiempo .nota{text-align:center}
+/* secciones: un botón cada una */
+.secs{display:grid;gap:12px;margin-top:clamp(28px,5vw,44px)}
+summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}
+.sec{border:1px solid var(--oro-borde-med);border-radius:30px;transition:border-color var(--t-fast),background var(--t-fast)}.sec:hover{border-color:var(--oro)}.sec[open]{border-radius:16px;background:linear-gradient(180deg,rgba(232,201,122,.05),rgba(20,20,25,.5) 45%)}
+.sec>summary{position:relative;min-height:58px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px 54px;font:400 clamp(20px,2.4vw,24px)/1.2 var(--serif);color:var(--oro-vivo);border-radius:30px}
+.sec>summary::after,.h>summary::after{content:'';position:absolute;right:26px;top:50%;width:9px;height:9px;margin-top:-7px;border:solid var(--oro);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform var(--t-fast)}[open]>summary::after{transform:translateY(4px) rotate(225deg)}
+.cu{padding:6px clamp(14px,3.4vw,38px) 34px}.cu>p{max-width:62ch;margin:0 auto 20px;text-align:center;color:var(--gris-cl)}.cu .fila{margin:4px 0 22px}
+#lee{border-top:1px solid var(--oro-borde)}#lee button{display:grid;grid-template-columns:minmax(92px,140px) minmax(0,1fr) auto;gap:2px 14px;align-items:baseline;width:100%;text-align:left;padding:12px 6px;border:0;border-bottom:1px solid var(--oro-borde);border-radius:0;font:300 16px/1.4 var(--sans);letter-spacing:0;text-transform:none;color:var(--blanco)}
+#lee button[aria-pressed=true]{background:rgba(201,168,76,.12)}#lee i{font-style:normal;font-size:13.5px;color:var(--gris)}#lee b{font:400 23px/1.2 var(--serif)}#lee small{grid-column:2/4;font-size:14px;color:var(--gris-cl)}#lee em{font-style:normal;font-size:13.5px;color:var(--gris);white-space:nowrap}
+.lt{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--gris);padding:0 6px 8px}
+.par{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}@media(min-width:760px){.par{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+.ing svg{display:block;width:100%;height:auto}.ing svg text{font-family:var(--serif);font-weight:600;text-anchor:middle;dominant-baseline:central;fill:#E4DCC8}.ing .on text{fill:var(--oro-puro);font-weight:700}.ing figcaption{margin-top:10px;font-size:15px;text-align:center;color:var(--gris-cl)}.ing figcaption b{color:var(--oro-puro);font-weight:500}
+.hall{display:grid;gap:34px 44px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));text-align:center;margin-top:8px}.hall big{display:block;font:300 clamp(31px,3.6vw,38px)/1.1 var(--serif);color:var(--oro-vivo)}.hall h3{font:italic 400 21px/1.25 var(--serif);color:var(--oro);margin:6px 0}.hall p{font-size:15px;color:var(--gris-cl)}
+.res{display:grid;gap:16px 24px;grid-template-columns:repeat(2,minmax(0,1fr));text-align:center;margin-top:20px}.res b{display:block;font:300 clamp(38px,5vw,52px)/1.1 var(--serif);color:var(--oro-vivo)}.res .nota{grid-column:1/-1;max-width:60ch;margin:0 auto}
+.barra{height:2px;background:var(--oro-borde)}.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--oro),var(--oro-puro));box-shadow:0 0 10px rgba(232,201,122,.45)}
+table{width:100%;border-collapse:collapse;margin:30px 0 16px;font-size:14.5px}th{font-weight:400;text-align:left;color:var(--gris);font-size:13.5px}th,td{padding:10px 14px 10px 0;border-bottom:1px solid var(--oro-borde);vertical-align:top}td:first-child{font:400 20px/1.2 var(--serif);color:var(--oro-vivo)}
+code{font:500 13.5px/1.6 ui-monospace,Menlo,Consolas,monospace;color:var(--oro-vivo);overflow-wrap:anywhere}
+@media(max-width:700px){thead{display:none}tr{display:grid;padding:10px 0;border-bottom:1px solid var(--oro-borde)}td{border:0;padding:2px 0}td[data-l]::before{content:attr(data-l) ': ';color:var(--gris);font-size:13px}}
+.h{border-bottom:1px solid var(--oro-borde)}.h>summary{position:relative;padding:16px 48px;text-align:center}.h b{display:block;font:400 23px/1.2 var(--serif);color:var(--blanco)}.h[open] b{color:var(--oro-vivo)}.h small{font-size:13.5px;color:var(--gris)}
+.tx{max-width:66ch;margin:0 auto;padding:2px 0 24px;font-size:15.5px;color:var(--gris-cl)}.tx p+p,.gua+p{margin-top:12px}
+.gua{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px 0}.gua i{font:500 18px/36px var(--serif);min-width:38px;height:38px;border-radius:19px;text-align:center;border:1px solid var(--oro-borde-med);color:var(--oro-vivo)}.gua .jun{padding:0 16px;background:linear-gradient(135deg,var(--oro-vivo),var(--oro));color:#0A0806}
+.sol{position:relative;max-width:400px;margin:4px auto 26px}.sol img{display:block;width:100%;height:auto;border-radius:50%}.sol svg{position:absolute;inset:0;width:100%;height:100%}
+.cu ul{list-style:none;max-width:66ch;margin:0 auto;font-size:15.5px;color:var(--gris-cl)}.cu li{position:relative;padding:12px 0 12px 26px;border-bottom:1px solid var(--oro-borde)}.cu li::before{content:'';position:absolute;left:4px;top:23px;width:6px;height:6px;transform:rotate(45deg);background:var(--oro)}.cu li b{color:var(--oro-vivo);font-weight:500}.cu .nota{max-width:66ch;margin:16px auto 0}
+/* pie */
+.foot{position:relative;margin-top:clamp(56px,8vw,90px);padding:44px 0 12px;text-align:center}
+.foot::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--oro-borde-med),transparent)}
+.foot::after{content:'';position:absolute;top:-4px;left:50%;width:8px;height:8px;transform:translateX(-50%) rotate(45deg);background:var(--negro-deep);border:1px solid var(--oro)}
+.venado{display:block;margin:0 auto 18px;height:120px;width:auto;filter:drop-shadow(0 0 22px rgba(201,168,76,.2))}.sig{font:italic 400 24px/1.2 var(--serif);color:var(--oro-vivo)}
 </style></head><body>
+<main>
+<header class="hero">
+<p class="eyebrow">Correlación Arturo Meza</p>
+<h1>Mecanismo del <em>Cauhpohualli</em></h1>
+<p class="sub">La cuenta del tiempo</p>
+<div class="linea"></div>
+<p class="promesa" id="cuando">&nbsp;</p>
+</header>
 
-<style>
-.uno{padding-top:max(20px,env(safe-area-inset-top,0px))}
-.cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px;margin-bottom:14px}
-.cab p{font:italic 500 21px/1.3 var(--serif);color:var(--vivo)}
-.def{color:var(--gris);margin:-6px 0 16px}
-.mesa{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:1020px){.mesa{grid-template-columns:minmax(0,1.62fr) minmax(330px,1fr);align-items:start}}
-.piedra{position:relative}
-#piedra{display:block;width:100%;height:auto;max-height:min(80vh,880px);margin-inline:auto;touch-action:manipulation}
-#piedra.cerca{max-height:82vh}
-#piedra text{font-family:var(--serif);font-weight:600;fill:#EADFC6;text-anchor:middle;dominant-baseline:central;pointer-events:none}
-#piedra .rueda{cursor:pointer;transition:opacity .35s}
-#piedra .c{stroke:#0b0806;stroke-width:1.6}
-#piedra .on .c{fill:var(--vivo);stroke:var(--puro)}#piedra .on text{fill:#1a0f06;font-weight:700}#piedra .on .pt{fill:#7a1a0e}
-#piedra .pt{fill:#E3B565;pointer-events:none}
-#piedra.foco .rueda{opacity:.28}#piedra.foco .rueda.sel{opacity:1}
-#piedra .veloz{opacity:.34}#piedra .ci text{display:none}#Rsigno .ci text{display:inline!important}#piedra image{pointer-events:none}#piedra .hr text{font-family:var(--sans);font-weight:500;fill:var(--gris)}
-.zoom{position:absolute;right:0;top:0}
-.mando{display:grid;gap:10px;margin-top:14px}
-.mando>div{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
-.mando label{flex:1 1 150px;font-size:13px;color:var(--gris);display:grid;gap:4px}
-.mando button{flex:0 0 auto}.nota{font-size:14px;color:var(--gris)}
-</style>
-<section class="banda uno">
-<div class="cab"><h1>El mecanismo del Cauhpohualli</h1><p id="cuando">&nbsp;</p></div>
-<p class="def">El Cauhpohualli es la cuenta del tiempo. El Tonalpohualli es su interpretación.</p>
-<div class="mesa">
-<div>
- <div class="piedra"><svg id="piedra" viewBox="-600 -600 1200 1200" role="img" aria-label="Mecanismo de aros del Cauhpohualli"></svg>
- <button class="zoom" id="zoom" type="button" aria-pressed="false">Acercar</button></div>
- <div class="mando">
-  <div><button id="ahora" class="si" type="button">Ahora</button><button id="corre" type="button">Dar cuerda</button>
-   <label>Velocidad<select id="vel"><option value="18">1 Momento por segundo</option><option value="1440" selected>1 día por segundo</option><option value="18720">1 trecena por segundo</option><option value="28800">1 veintena por segundo</option><option value="525960">1 año por segundo</option></select></label></div>
-  <div><button id="menos" type="button" aria-label="Un paso atrás">−</button><label>Paso<select id="paso"><option value="18">1 Momento (18 min)</option><option value="72">1 Imantli (72 min)</option><option value="1440" selected>1 día</option><option value="18720">13 días</option><option value="28800">20 días</option><option value="525960">1 año</option><option value="6837480">13 años</option><option value="27349920">52 años</option></select></label><button id="mas" type="button" aria-label="Un paso adelante">+</button></div>
-  <div><label>Fecha<input type="date" id="fecha" min="1900-03-13" max="2099-12-31"></label><label>Hora<input type="time" id="hora"></label></div>
-  <div><button id="hip" type="button" aria-pressed="false">Cerrar los huecos con hipótesis</button></div>
-  <p class="nota" id="aviso">Hora de Tenochtitlan. Si la fecha tuvo horario de verano, réstale 1 hora al reloj.</p>
- </div>
+<div class="card" id="reloj">
+<div class="marco" id="marco"><svg id="piedra" viewBox="-600 -600 1200 1200" role="img" aria-label="Mecanismo de aros del Cauhpohualli"></svg></div>
+<p class="pie" id="pie" aria-live="polite"><b></b><span></span></p>
+<div class="fila"><button id="zoom" type="button">Acercar</button><button id="aleja" type="button" hidden>Alejar</button><button id="bt" type="button" aria-expanded="false" aria-controls="tiempo">Acelerar el tiempo</button><button id="ahora" class="cta" type="button" hidden>Volver a ahora</button><button id="hipoff" type="button" hidden>Apagar hipótesis</button></div>
+<div id="tiempo" hidden>
+<div class="fila"><button id="corre" type="button">Dar cuerda</button></div>
+<div class="g"><label>Velocidad<select id="vel"><option value="18">1 Momento por segundo</option><option value="1440" selected>1 día por segundo</option><option value="18720">1 trecena por segundo</option><option value="28800">1 veintena por segundo</option><option value="525960">1 año por segundo</option></select></label>
+<div class="paso"><button id="menos" type="button" aria-label="Un paso atrás">−</button><label>Paso<select id="paso"><option value="18">1 Momento (18 min)</option><option value="72">1 Imantli (72 min)</option><option value="1440" selected>1 día</option><option value="18720">13 días</option><option value="28800">20 días</option><option value="525960">1 año</option><option value="6837480">13 años</option><option value="27349920">52 años</option></select></label><button id="mas" type="button" aria-label="Un paso adelante">+</button></div>
+<label>Fecha<input type="date" id="fecha" min="1900-03-13" max="2099-12-31"></label><label>Hora<input type="time" id="hora"></label></div>
+<p class="nota" id="aviso">Hora de Tenochtitlan. Si la fecha tuvo horario de verano, réstale 1 hora al reloj.</p>
 </div>
-<style>
-#lee{border-top:1px solid var(--linea)}
-#lee button{display:grid;grid-template-columns:minmax(92px,124px) minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;width:100%;text-align:left;padding:8px 6px;background:none;border:0;border-bottom:1px solid var(--linea);border-radius:0;font-weight:400}
-#lee button:hover{background:#15120d}#lee button[aria-pressed=true]{background:#2A1009;color:inherit}
-#lee i{font-style:normal;font-size:13px;color:var(--oro)}#lee b{font:600 21px/1.15 var(--serif)}
-#lee small{grid-column:2/4;font-size:13px;line-height:1.4;color:var(--gris)}#lee em{font-style:normal;font-size:13px;color:var(--gris);white-space:nowrap;font-variant-numeric:tabular-nums}
-.lt{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--gris);padding:0 6px 6px}
-</style>
-<div><div class="lt"><span>Del centro hacia afuera. Toca un aro para aislarlo.</span><span>cambia en</span></div><div id="lee"></div></div>
 </div>
-</section>
 
-<style>
-.ing{background:#1C0B07}
-.ing .par{display:grid;gap:28px;grid-template-columns:minmax(0,1fr);margin-top:26px}
-@media(min-width:860px){.ing .par{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
-.ing svg{display:block;width:100%;height:auto}.ing svg text{font-family:var(--serif);font-weight:600;text-anchor:middle;dominant-baseline:central;fill:#EADFC6}
-.ing figcaption{margin-top:10px;font-size:15px;color:#D8CDB8;max-width:60ch}.ing figcaption b{color:var(--puro);font-weight:600}
-.ing .on text{fill:var(--puro);font-weight:700}
-.bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-</style>
-<section class="banda ing"><h2>Un diente por día, un diente por año</h2>
-<p>El mismo empujón mueve todas las ruedas del día. Como tienen distinto número de lugares, tardan en volver a encontrarse, y de ese desfase nace la cuenta.</p>
-<div class="bt"><button type="button" data-paso="1440">+1 día</button><button type="button" data-paso="18720">+13 días</button><button type="button" data-paso="525960">+1 año</button><button type="button" id="ahora2">Volver a ahora</button></div>
-<div class="par"><figure><svg id="tren1" viewBox="0 0 640 300" role="img" aria-label="Engranes del día: numeral de 13, signo de 20, noche de 9"></svg><figcaption id="cap1"></figcaption></figure>
-<figure><svg id="tren2" viewBox="0 0 430 300" role="img" aria-label="Engranes del año: numeral de 13 y portador de 4"></svg><figcaption id="cap2"></figcaption></figure></div>
-</section>
-
-<style>
-.hall{display:grid;gap:34px 48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));margin-top:30px}
-.hall big{display:block;font:500 clamp(32px,3.2vw,40px)/1.05 var(--serif);color:var(--puro);margin-bottom:8px}
-.hall h3{margin-bottom:6px}.hall p{font-size:15.5px;color:#D5D1C6}
-</style>
-<section class="banda"><h2>Cómo encaja todo en un solo número</h2>
-<p>Cuenta los Momentos de 18 minutos desde el 12 de marzo de 2026 a las 06:43, cuando empezó el año 1-Tochtli. Ese número basta: cada aro es solo lo que sobra al dividirlo.</p>
-<div class="hall">
+<div class="secs">
+<details class="sec" id="lectura"><summary>Lectura de este momento</summary><div class="cu"><div class="lt"><span>Del centro hacia afuera. Toca una línea para ver su aro.</span><span>cambia en</span></div><div id="lee"></div></div></details>
+<details class="sec" id="engranes"><summary>Los engranes</summary><div class="cu"><p>El mismo empujón mueve todas las ruedas del día. Como tienen distinto número de lugares, tardan en volver a encontrarse, y de ese desfase nace la cuenta.</p>
+<div class="fila"><button type="button" data-paso="1440">+1 día</button><button type="button" data-paso="18720">+13 días</button><button type="button" data-paso="525960">+1 año</button><button type="button" id="ahora2">Ahora</button></div>
+<div class="par ing"><figure><svg id="tren1" viewBox="0 0 640 300" role="img" aria-label="Engranes del día: numeral de 13, signo de 20, noche de 9"></svg><figcaption id="cap1"></figcaption></figure>
+<figure><svg id="tren2" viewBox="0 0 430 300" role="img" aria-label="Engranes del año: numeral de 13 y portador de 4"></svg><figcaption id="cap2"></figcaption></figure></div></div></details>
+<details class="sec" id="numero"><summary>Todo en un solo número</summary><div class="cu"><p>Cuenta los Momentos de 18 minutos desde el 12 de marzo de 2026 a las 06:43, cuando empezó el año 1-Tochtli. Ese número basta: cada aro es solo lo que sobra al dividirlo.</p><div class="hall">
 <div><big>80 Momentos = 1 día</big><h3>La hora mueve al día</h3><p>Los 20 signos dan una vuelta cada 6 horas, cuatro vueltas por día. De cuatro en cuatro forman los 20 Imantli.</p></div>
 <div><big>365 días + 6 horas</big><h3>El cuarto de día es una vuelta entera</h3><p>Las 6 horas que sobran al cerrar el año son exactamente 20 Momentos. Por eso cada año arranca seis horas después que el anterior (amanecer, mediodía, atardecer, medianoche) y siempre en Momento Cipactli: esa rueda nunca se corta.</p></div>
 <div><big>72 + 1 = 73</big><h3>Los Nemontemi son un Tonalpohualli escondido</h3><p>En 52 años, los días de veintena suman 72 Tonalpohualli completos. Los 5 Nemontemi de cada año, juntos, forman uno más: los 260 pares de numeral y signo, cada uno una sola vez. 73 × 260 = 52 × 365.</p></div>
 <div><big>4 × 13, dos veces</big><h3>Los rumbos y los años tienen la misma forma</h3><p>Cuatro trecenas de días recorren los 4 rumbos en 52 días. Cuatro trecenas de años recorren los 4 Tlalpilli en 52 años.</p></div>
 <div><big>52 × 6 h = 13 días</big><h3>Lo que sobra también es una trecena</h3><p>Los cuartos de día de una vuelta de 52 años suman 13 días exactos. La vuelta completa mide 18,993 días: 73 Tonalpohualli más una trecena de días.</p></div>
 <div><big>1,519,440</big><h3>La vuelta completa, en Momentos</h3><p>A los 52 años todos los aros regresan juntos a su primer lugar. La vuelta actual empezó en 2026 y termina el 12 de marzo de 2078 a las 06:43.</p></div>
-</div></section>
-
-<style>
-.prueba{background:#2A1009}.prueba .res{display:grid;gap:18px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:24px;align-items:end}
-.prueba .res div b{display:block;font:500 clamp(38px,5vw,58px)/1 var(--serif);color:var(--puro);font-variant-numeric:lining-nums tabular-nums}
-.barra{height:6px;background:#120604;border-radius:3px;margin-top:20px;overflow:hidden}.barra i{display:block;height:100%;width:0;background:var(--vivo)}
-table{width:100%;border-collapse:collapse;margin-top:26px;font-size:15px}th{font-weight:500;text-align:left;color:var(--oro);font-size:14px}th,td{padding:10px 14px 10px 0;border-bottom:1px solid rgba(232,201,122,.2);vertical-align:top}td:first-child{font:600 20px/1.2 var(--serif)}
-code{font:500 14px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#F0DFB6;overflow-wrap:anywhere}
-@media(max-width:700px){thead{display:none}tr{display:grid;padding:10px 0;border-bottom:1px solid rgba(232,201,122,.2)}td{border:0;padding:2px 0}td[data-l]::before{content:attr(data-l) ': ';color:var(--oro);font-size:13px}}
-</style>
-<section class="banda prueba"><h2>La prueba</h2>
-<p>Dos motores que no se conocen. Uno busca la fecha en las tablas del libro, como la calculadora. El otro solo gira engranes y no sabe qué es un calendario gregoriano. Si el mecanismo es verdadero, deben decir lo mismo en cada Momento de los 52 años.</p>
-<div class="bt"><button id="probar" class="si" type="button">Comprobar los 52 años</button></div>
-<div class="barra"><i id="av"></i></div>
+</div></div></details>
+<details class="sec" id="prueba"><summary>La prueba de los 52 años</summary><div class="cu"><p>Dos motores que no se conocen. Uno busca la fecha en las tablas del libro, como la calculadora. El otro solo gira engranes y no sabe qué es un calendario gregoriano. Deben decir lo mismo en cada Momento.</p>
+<div class="fila"><button id="probar" class="cta" type="button">Comprobar los 52 años</button></div><div class="barra"><i id="av"></i></div>
 <div class="res" aria-live="polite"><div><b id="pn">0</b>Momentos comparados</div><div><b id="pd">0</b>diferencias</div><p class="nota" id="pt">Compara año, Tlalpilli, veintena, trecena, rumbo, signo, numeral, señor de la noche, Imantli y Momento.</p></div>
-<table><thead><tr><th>Aro</th><th>Lugares</th><th>Avanza cada</th><th>Da la vuelta en</th><th>Cómo se calcula</th></tr></thead><tbody id="tabla"></tbody></table>
-<p class="nota" style="margin-top:16px"><b>M</b> = Momentos desde el arranque · <b>a</b> = año dentro de la vuelta (0 a 51) · <b>d</b> = día del año (0 a 364) · <b>k</b> = 360a + d en días de veintena, o 5a + (d − 360) en Nemontemi · «mod» = lo que sobra al dividir.</p>
-</section>
-
-<style>.dos{display:grid;gap:30px 48px;grid-template-columns:minmax(0,1fr)}@media(min-width:900px){.dos{grid-template-columns:minmax(0,.85fr) minmax(0,1fr);align-items:center}}
-.sol{position:relative;max-width:520px;margin-inline:auto}.sol img{display:block;width:100%;height:auto;border-radius:50%}.sol svg{position:absolute;inset:0;width:100%;height:100%}
-.dos li,.ab li{margin-bottom:12px;color:#D5D1C6;font-size:15.5px}.dos ul,.ab ul{padding-left:20px;margin-top:16px;max-width:70ch}li::marker{color:var(--oro)}li b{color:var(--vivo);font-weight:600}</style>
-<section class="banda"><div class="dos">
-<div class="sol"><img id="sol" src="img/piedra-del-sol.webp" width="800" height="800" alt="Piedra del Sol a color, con los veinte signos en el aro interior"><svg viewBox="0 0 800 800" aria-hidden="true"><g fill="none" stroke="#08080A" stroke-width="13"><path id="fl1" d="M400 34V205"/><path d="M345 214A200 200 0 0 0 214 345"/></g><g fill="none" stroke="#FFE08A" stroke-width="6"><path d="M400 34V205"/><path d="M345 214A200 200 0 0 0 214 345M206 318l8 30 25-18"/></g></svg></div>
-<div><h2>Qué toma de la Piedra del Sol</h2>
-<ul><li><b>Los aros con un mismo centro.</b> Cada ciclo es un aro y todos comparten eje.</li>
-<li><b>El sentido de los signos.</b> En la Piedra, los veinte signos empiezan arriba y corren contra las manecillas. Aquí también; por eso los aros giran a favor de ellas y el siguiente lugar entra por la izquierda.</li>
-<li><b>El eje de arriba.</b> El rayo superior de la Piedra apunta a su fecha labrada, <a href="https://www.inah.gob.mx/foto-del-dia/piedra-del-sol">13-Acatl (INAH)</a>. Aquí ese rayo es la línea de lectura: lo que queda debajo es lo que está vivo.</li></ul>
-<p class="nota" style="margin-top:14px">La Piedra labrada no gira, y el arqueólogo Eduardo Matos Moctezuma la presenta como <a href="https://arqueologiamexicana.mx/mexico-antiguo/de-la-piedra-del-sol">«mal llamada Calendario Azteca»</a>. Los aros van del tiempo más corto al más largo, con el rumbo junto al centro. Ese acomodo y los colores son diseño de este mecanismo, no una lectura arqueológica.</p></div>
-</div></section>
-
-<style>.hue{display:grid;margin-top:26px;border-top:1px solid var(--linea)}.hue article{display:grid;gap:6px 40px;padding:24px 0;border-bottom:1px solid var(--linea);grid-template-columns:minmax(0,1fr)}
-@media(min-width:860px){.hue article{grid-template-columns:minmax(0,270px) minmax(0,1fr)}}.hue h3{font-size:27px}.hue small{display:block;margin-top:6px;font-size:14px;color:var(--gris)}.hue p{font-size:16px;color:#D5D1C6}.hue p+p,.gua+p{margin-top:10px}.gua{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.gua i{font:600 18px/36px var(--serif);width:38px;height:38px;border-radius:50%;text-align:center;background:var(--vivo);color:#1a0f06;border:1px solid var(--vivo)}.gua .jun{width:auto;padding:0 16px;border-radius:19px;background:var(--almagre);color:var(--hueso)}</style>
-<section class="banda ab" style="background:#120F0A"><h2>Dónde se detiene y cómo lo cierra la aritmética</h2>
-<p>El libro no nombra todas las horas. Esto da la cuenta cuando se le deja seguir sobre las mismas ruedas. Con las hipótesis encendidas, ninguno de los 1,519,440 Momentos de la vuelta queda sin tonal ni trecena.</p>
-<div class="bt"><button type="button" data-ir="2027-03-12T09:30:00Z">Ver el cuarto de día de 2027</button><button type="button" data-ir="2027-03-09T12:00:00Z">Ver los Nemontemi de 2027</button><button type="button" data-ir="2078-03-11T21:00:00Z">Ver la noche de los dos señores, 2078</button></div>
-<div class="hue">
-<article><div><h3>Cuarto de día</h3><small>Hipótesis en estudio, no del libro</small></div><div>
+<table><thead><tr><th>Aro</th><th>Lugares</th><th>Avanza cada</th><th>Da la vuelta en</th><th>Cómo se calcula</th></tr></thead><tbody id="tabla"></tbody></table><p class="nota"><b>M</b> = Momentos desde el arranque · <b>a</b> = año dentro de la vuelta (0 a 51) · <b>d</b> = día del año (0 a 364) · <b>k</b> = 360a + d en días de veintena, o 5a + (d − 360) en Nemontemi · «mod» = lo que sobra al dividir.</p></div></details>
+<details class="sec" id="huecos"><summary>Los huecos y su aritmética</summary><div class="cu"><p>El libro no nombra todas las horas. Esto da la cuenta cuando se le deja seguir sobre las mismas ruedas. Con las hipótesis encendidas, ninguno de los 1,519,440 Momentos de la vuelta queda sin tonal ni trecena.</p><div class="fila"><button id="hip" type="button" aria-pressed="false">Encender hipótesis</button><button type="button" data-ir="2027-03-12T09:30:00Z">Cuarto de día, 2027</button><button type="button" data-ir="2027-03-09T12:00:00Z">Nemontemi, 2027</button><button type="button" data-ir="2078-03-11T21:00:00Z">Dos señores, 2078</button></div><details class="h"><summary><b>Cuarto de día</b><small>Hipótesis en estudio, no del libro</small></summary><div class="tx">
 <p>Las 6 horas de cierre caen en un momento distinto cada año: en Tochtli de 06:43 a 12:43, en Acatl hasta las 18:43, en Tekpatl hasta las 00:43 y en Calli hasta las 06:43. Las cuatro juntas arman un día completo, de amanecer a amanecer.</p>
 <p>En 52 años arman 13 días. En el libro la cuenta de cada año abre en Cipactli; si esta también, los cuartos forman la trecena Ce Cipactli, de 1-Cipactli a 13-Acatl, toda en Tlahuiztlanpa, el lugar del amanecer.</p>
 <p><code>a = año en la vuelta, de 0 a 51 · c = parte entera de a / 4 · numeral y signo: c + 1 · señor de la noche: (c mod 9) + 1</code></p>
-<p>Hay un paralelo en la investigación mexicana. <a href="https://nahuatl.historicas.unam.mx/index.php/ecn/article/download/77995/69108/230607">Araceli Rojas (UNAM, 2022)</a> recoge entre los ayöök de Oaxaca que cada año empieza un cuarto de día después, y propone que el Códice Fejérváry-Mayer lo muestra así: Caña a mediodía, Pedernal al atardecer, Casa a medianoche y Conejo al amanecer. Son los mismos momentos de esta cuenta. Qué tonal llevan esas horas no lo dice; eso lo propone esta aritmética.</p></div></article>
-<article><div><h3>Trecena de los Nemontemi</h3><small>Hipótesis en estudio, por verificar con Arturo Meza</small></div><div>
+<p>Hay un paralelo en la investigación mexicana. <a href="https://nahuatl.historicas.unam.mx/index.php/ecn/article/download/77995/69108/230607">Araceli Rojas (UNAM, 2022)</a> recoge entre los ayöök de Oaxaca que cada año empieza un cuarto de día después, y propone que el Códice Fejérváry-Mayer lo muestra así: Caña a mediodía, Pedernal al atardecer, Casa a medianoche y Conejo al amanecer. Son los mismos momentos de esta cuenta. Qué tonal llevan esas horas no lo dice; eso lo propone esta aritmética.</p></div></details>
+<details class="h"><summary><b>Trecena de los Nemontemi</b><small>Hipótesis en estudio, por verificar con Arturo Meza</small></summary><div class="tx">
 <p>Los 260 Nemontemi de una vuelta forman un Tonalpohualli. Contados de 13 en 13 dan sus 20 trecenas, y en los 260 casos el rumbo de esa trecena es el que ya tiene el día. Sus días no van seguidos: cada trecena se reparte entre 3 o 4 años.</p>
-<p><code>trecena = Ce + el signo número ((signo − numeral) mod 20) + 1</code></p></div></article>
-<article><div><h3>Cambio de cuenta</h3><small>Resuelto con aritmética</small></div><div>
-<p>Al entrar los Nemontemi, los aros del día saltan a otro lugar y al empezar el año regresan. No es una falla: son tres cuentas sobre las mismas ruedas. Veintenas, 18,720 días; Nemontemi, 260; cuartos, 13. Suman 18,993, la vuelta exacta de 52 años.</p></div></article>
-<article><div><h3>Señor de la noche</h3><small>Hipótesis en estudio, con respaldo en el Tonalámatl de Aubin</small></div><div>
+<p><code>trecena = Ce + el signo número ((signo − numeral) mod 20) + 1</code></p></div></details>
+<details class="h"><summary><b>Cambio de cuenta</b><small>Resuelto con aritmética</small></summary><div class="tx">
+<p>Al entrar los Nemontemi, los aros del día saltan a otro lugar y al empezar el año regresan. No es una falla: son tres cuentas sobre las mismas ruedas. Veintenas, 18,720 días; Nemontemi, 260; cuartos, 13. Suman 18,993, la vuelta exacta de 52 años.</p></div></details>
+<details class="h"><summary><b>Señor de la noche</b><small>Hipótesis en estudio, con respaldo en el Tonalámatl de Aubin</small></summary><div class="tx">
 <p>Imagina 9 guardianes que cuidan la noche por turnos: el 1, el 2, y así hasta el 9. Luego vuelve el 1. En los días de veintena, los 52 años les alcanzan justo: 2,080 rondas completas.</p>
 <p>Los Nemontemi son otra lista, de solo 260 noches. Alcanzan para 28 rondas y sobran 8 noches: al 9 no le toca. Si la última noche la cuidan juntos el 8 y el 9, son 29 rondas exactas y la vuelta siguiente abre otra vez con el 1, como en la tabla del libro.</p>
 <div class="gua" role="img" aria-label="Última ronda: los guardianes 1 a 7 cuidan una noche cada uno; el 8 y el 9 cuidan juntos la última"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i class="jun">8 y 9</i></div>
 <p>Así lo pinta la página 20 del Tonalámatl de Aubin: el último día, 13-Xochitl, lleva a Tepeyolohtli y, detrás de su cabeza, a Tlaloc (<a href="https://archivos.juridicas.unam.mx/www/bjv/libros/14/6541/12.pdf">Ron van Meer, UNAM, 2021</a>). Son el 8 y el 9 de esta cuenta, y es el mismo día que cierra los Nemontemi de la vuelta. Hay otra lectura: que el noveno solo se omite al final (<a href="https://www.iifilologicas.unam.mx/estmesoam/uploads/Vol%C3%BAmenes/Volumen%208/villase%C3%B1or-tonalamatl.pdf">nota sobre el Códice Borbónico, UNAM</a>).</p>
-<p>El libro de Meza anota solo al 8 en esa noche. Pasa una vez cada 52 años: la última fue el 11 de marzo de 2026 y la próxima será el 11 de marzo de 2078.</p></div></article>
-<article><div><h3>Fechas lejanas</h3><small>Hipótesis en estudio, no del libro</small></div><div>
-<p>La rueda cuenta días, no fechas. El año 2100 no lleva 29 de febrero: si la cuenta no se rompe, a partir de ahí el año nuevo pasa del 12 al 13 de marzo. Por lo mismo, antes de marzo de 1900 caía el 11. Entre 1900 y 2100 las tablas y la rueda coinciden.</p></div></article>
-</div>
-<h3 style="margin-top:30px">De dónde sale cada cosa</h3>
+<p>El libro de Meza anota solo al 8 en esa noche. Pasa una vez cada 52 años: la última fue el 11 de marzo de 2026 y la próxima será el 11 de marzo de 2078.</p></div></details>
+<details class="h"><summary><b>Fechas lejanas</b><small>Hipótesis en estudio, no del libro</small></summary><div class="tx">
+<p>La rueda cuenta días, no fechas. El año 2100 no lleva 29 de febrero: si la cuenta no se rompe, a partir de ahí el año nuevo pasa del 12 al 13 de marzo. Por lo mismo, antes de marzo de 1900 caía el 11. Entre 1900 y 2100 las tablas y la rueda coinciden.</p></div></details>
+</div></details>
+<details class="sec" id="piedra-del-sol"><summary>La Piedra del Sol</summary><div class="cu"><div class="sol"><img id="sol" src="img/piedra-del-sol.webp" width="800" height="800" alt="Piedra del Sol a color, con los veinte signos en el aro interior"><svg viewBox="0 0 800 800" aria-hidden="true"><g fill="none" stroke="#08080A" stroke-width="13"><path id="fl1" d="M400 34V205"/><path d="M345 214A200 200 0 0 0 214 345"/></g><g fill="none" stroke="#FFE08A" stroke-width="6"><path d="M400 34V205"/><path d="M345 214A200 200 0 0 0 214 345M206 318l8 30 25-18"/></g></svg></div>
+<ul><li><b>Los aros con un mismo centro.</b> Cada ciclo es un aro y todos comparten eje.</li>
+<li><b>El sentido de los signos.</b> En la Piedra, los veinte signos empiezan arriba y corren contra las manecillas. Aquí también; por eso los aros giran a favor de ellas y el siguiente lugar entra por la izquierda.</li>
+<li><b>El eje de arriba.</b> El rayo superior de la Piedra apunta a su fecha labrada, <a href="https://www.inah.gob.mx/foto-del-dia/piedra-del-sol">13-Acatl (INAH)</a>. Aquí ese rayo es la línea de lectura: lo que queda debajo es lo que está vivo.</li></ul>
+<p class="nota" style="margin-top:14px">La Piedra labrada no gira, y el arqueólogo Eduardo Matos Moctezuma la presenta como <a href="https://arqueologiamexicana.mx/mexico-antiguo/de-la-piedra-del-sol">«mal llamada Calendario Azteca»</a>. Los aros van del tiempo más corto al más largo, con el rumbo junto al centro. Ese acomodo y los colores son diseño de este mecanismo, no una lectura arqueológica.</p></div></details>
+<details class="sec" id="fuentes"><summary>De dónde sale cada cosa</summary><div class="cu">
 <ul><li><b>Del libro de Arturo Meza:</b> los inicios de año, el orden de signos y veintenas, los numerales, los señores, los Nemontemi, los Imantli y los años.</li>
 <li><b>De las láminas del Códice Borgia, con la regla de Fer U:</b> el rumbo de los días de Nemontemi.</li>
 <li><b>Del Tonalámatl de Aubin, p. 20:</b> la noche con dos señores. Que toque en los Nemontemi es propuesta de este mecanismo.</li>
 <li><b>Aritmética de este mecanismo, no del libro:</b> el número único, el 72 + 1, la vuelta de 6 horas, la trecena que sobra y las hipótesis de arriba.</li>
 <li><b>La diferencia con otras cuentas:</b> en otras lecturas, como la de <a href="https://journals.unam.mx/index.php/ecn/article/download/17673/16852/24784">Ana Díaz (UNAM)</a>, la rueda de 260 días sigue corriendo durante los Nemontemi. En esta correlación se detiene, y los Nemontemi llevan su propia cuenta. Los dos caminos suman 73 Tonalpohualli en 52 años.</li></ul>
-<p style="margin-top:34px;font:italic 500 24px/1.3 var(--serif);color:var(--vivo)">Mazatl Xamayari</p></section>
+</div></details>
+</div>
+
+<footer class="foot">
+<img class="venado" src="img/venado.png" alt="Venado, Mazatl Xamayari" width="437" height="525">
+<p class="sig">Mazatl Xamayari</p>
+</footer>
+</main>
 
 <script>
 {
@@ -262,16 +253,16 @@ const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i));
 const IMAGENES={rumbo:null,momento:TONAL,imantli:IMANTLI,numeral:null,signo:TONAL,noche:null,trecena:null,veintena:null};
 /* c: inicio en vueltas · w: ancho en vueltas */
 const RUEDAS=[
- {id:"rumbo",r:[96,132],f:["#4A130C","#3A0E09"],k:rep(4,i=>({t:RB[i][0],c:i/4,w:1/4,cinta:COL[i]})),max:20},
- {id:"momento",r:[134,180],f:["#191713","#211E18"],k:rep(20,i=>({t:S[i],c:i/20,w:1/20})),max:20},
- {id:"imantli",r:[182,228],f:["#211E18","#191713"],k:rep(20,i=>({t:IM[i],c:i/20,w:1/20})),max:18},
- {id:"numeral",r:[230,276],f:["#4A130C","#3A0E09"],k:rep(13,i=>({t:SD[i][0],n:i+1,c:i/13,w:1/13})),max:15},
- {id:"signo",r:[278,330],f:["#5A170E","#47110A"],k:rep(20,i=>({t:S[i],c:i/20,w:1/20})),max:19},
- {id:"noche",r:[332,360],f:["#2B0B07","#3A0E09"],k:rep(9,i=>({t:SN[i][0],c:i/9,w:1/9})),max:16},
- {id:"trecena",r:[362,394],f:["#3A2A0E","#2E210B"],k:rep(20,i=>({t:TREC(i),c:i/20,w:1/20,cinta:COL[i%4]})),max:17},
- {id:"veintena",r:[396,427],f:["#2E210B","#3A2A0E"],k:[...rep(18,i=>({t:VE[i][0],c:20*i/365.25,w:20/365.25})),{t:"5",c:360/365.25,w:5/365.25,nem:1},{t:"",c:365/365.25,w:.25/365.25,nem:1}],max:19},
- {id:"ano",r:[429,467],f:["#3F2D0F","#33240B"],k:rep(52,i=>({t:PO[i%4],n2:i%13+1,c:i/52,w:1/52})),max:13},
- {id:"tlal",r:[469,494],f:["#2E210B","#4B3612"],k:rep(4,i=>({t:"Ce "+PO[i],c:i/4,w:1/4})),max:19},
+ {id:"rumbo",r:[96,132],f:["#17140C","#1E1A0F"],k:rep(4,i=>({t:RB[i][0],c:i/4,w:1/4,cinta:COL[i]})),max:20},
+ {id:"momento",r:[134,180],f:["#101013","#16161A"],k:rep(20,i=>({t:S[i],c:i/20,w:1/20})),max:20},
+ {id:"imantli",r:[182,228],f:["#16161A","#101013"],k:rep(20,i=>({t:IM[i],c:i/20,w:1/20})),max:18},
+ {id:"numeral",r:[230,276],f:["#1E1A0F","#17140C"],k:rep(13,i=>({t:SD[i][0],n:i+1,c:i/13,w:1/13})),max:15},
+ {id:"signo",r:[278,330],f:["#262011","#1D190E"],k:rep(20,i=>({t:S[i],c:i/20,w:1/20})),max:19},
+ {id:"noche",r:[332,360],f:["#121214","#19160E"],k:rep(9,i=>({t:SN[i][0],c:i/9,w:1/9})),max:16},
+ {id:"trecena",r:[362,394],f:["#1E1A0F","#17140C"],k:rep(20,i=>({t:TREC(i),c:i/20,w:1/20,cinta:COL[i%4]})),max:17},
+ {id:"veintena",r:[396,427],f:["#131316","#1A1710"],k:[...rep(18,i=>({t:VE[i][0],c:20*i/365.25,w:20/365.25})),{t:"5",c:360/365.25,w:5/365.25,nem:1},{t:"",c:365/365.25,w:.25/365.25,nem:1}],max:19},
+ {id:"ano",r:[429,467],f:["#1B1810","#131316"],k:rep(52,i=>({t:PO[i%4],n2:i%13+1,c:i/52,w:1/52})),max:13},
+ {id:"tlal",r:[469,494],f:["#17140C","#241E10"],k:rep(4,i=>({t:"Ce "+PO[i],c:i/4,w:1/4})),max:19},
  {id:"hora",r:[506,528],f:["#0E0D0B","#0E0D0B"],k:rep(24,i=>({t:p2(i),c:i/24,w:0})),max:13}];
 const pt=(r,v)=>{const a=-v*2*Math.PI-Math.PI/2;return[(r*Math.cos(a)).toFixed(2),(r*Math.sin(a)).toFixed(2)]}; /* v en vueltas, contra las manecillas */
 const sector=(r0,r1,a,b)=>{const g=b-a>.5?1:0;return"M"+pt(r1,a)+"A"+r1+" "+r1+" 0 "+g+" 0 "+pt(r1,b)+"L"+pt(r0,b)+"A"+r0+" "+r0+" 0 "+g+" 1 "+pt(r0,a)+"Z"};
@@ -279,14 +270,14 @@ const arco=(r,a,b)=>"M"+pt(r,b)+"A"+r+" "+r+" 0 0 1 "+pt(r,a);
 const talla=(t,w,m)=>Math.min(m,w/(Math.max(t.length,1)*.5));
 
 /* ── Dibujo de la piedra (una vez) ── */
-let s="<defs><radialGradient id='gc'><stop offset='0' stop-color='#A5301D'/><stop offset='1' stop-color='#4A130C'/></radialGradient></defs><circle r='556' fill='#1A0A06'/>";
-s+=rep(104,i=>"<circle cx='"+pt(545,i/104)[0]+"' cy='"+pt(545,i/104)[1]+"' r='"+(i%26?5:8)+"' fill='"+(i%2?"#8E2416":"#C9852B")+"'/>").join("");
+let s="<defs><radialGradient id='gc'><stop offset='0' stop-color='#1C180E'/><stop offset='1' stop-color='#060608'/></radialGradient></defs><circle r='556' fill='#0A0A0C' stroke='rgba(201,168,76,.18)'/>";
+s+=rep(104,i=>"<circle cx='"+pt(545,i/104)[0]+"' cy='"+pt(545,i/104)[1]+"' r='"+(i%26?5:8)+"' fill='"+(i%26?i%2?"#4A3F20":"#8C7535":"#E8C97A")+"'/>").join("");
 RUEDAS.forEach((R,q)=>{const[r0,r1]=R.r,h=r1-r0,rm=(r0+r1)/2;
  s+="<g class='rueda"+(R.id=="hora"?" hr":"")+"' id='R"+R.id+"' data-q='"+q+"'><g class='giro'>";
- if(R.id=="hora")s+="<circle r='"+rm+"' fill='none' stroke='#0E0D0B' stroke-width='"+h+"'/>";
+ if(R.id=="hora")s+="<circle r='"+rm+"' fill='none' stroke='#0A0A0C' stroke-width='"+h+"'/>";
  R.k.forEach((k,i)=>{const mid=k.c+k.w/2,rot=-mid*360,L=k.w*2*Math.PI*rm*.92,img=IMAGENES[R.id];
   if(R.id=="hora"){const[a,b]=pt(rm+1,k.c);s+="<path d='M"+pt(r0,k.c)+"L"+pt(r0+5,k.c)+"' stroke='#C9A84C'/><text x='"+a+"' y='"+(+b)+"' font-size='13' transform='rotate("+(-k.c*360)+" "+a+" "+b+")'>"+k.t+"</text>";return}
-  s+="<g class='k'><path class='c' fill='"+(k.nem?"#6B1C10":R.f[i%2])+"' d='"+sector(r0,r1,k.c,k.c+k.w)+"'/>";
+  s+="<g class='k'><path class='c' fill='"+(k.nem?"#5A4A20":R.f[i%2])+"' d='"+sector(r0,r1,k.c,k.c+k.w)+"'/>";
   if(k.cinta)s+="<path d='"+arco(r0+3,k.c+.002,k.c+k.w-.002)+"' fill='none' stroke='"+k.cinta+"' stroke-width='4'/>";
   if(img&&R.id=="signo"){const z=h-19,[x,y]=pt(r1-3-z/2,mid),[tx,ty]=pt(r0+9,mid);
    s+="<image data-u='"+img(i)+"' x='"+(x-z*.7)+"' y='"+(y-z/2)+"' width='"+z*1.4+"' height='"+z+"' transform='rotate("+rot+" "+x+" "+y+")'/><text x='"+tx+"' y='"+ty+"' font-size='"+talla(k.t,L*.95,14).toFixed(1)+"' transform='rotate("+rot+" "+tx+" "+ty+")'>"+k.t+"</text></g>";return}
@@ -302,7 +293,7 @@ RUEDAS.forEach((R,q)=>{const[r0,r1]=R.r,h=r1-r0,rm=(r0+r1)/2;
   s+="</g>"});
  s+="</g></g>"});
 /* línea de lectura + centro (fijos) */
-s+="<path d='M0 -98V-532' stroke='#B3301C' stroke-width='1.3' opacity='.6' pointer-events='none'/><path d='M0 -528L-19 -590H19Z' fill='#C9852B' stroke='#FFE08A' stroke-width='2'/><path d='M0 -548L-7 -582H7Z' fill='#8E2416'/>";
+s+="<path d='M0 -98V-532' stroke='#0A0806' stroke-width='1.2' opacity='.45' pointer-events='none'/><path d='M0 -528L-19 -590H19Z' fill='#E8C97A' stroke='#FFE08A' stroke-width='2'/><path d='M0 -548L-7 -582H7Z' fill='#08080A'/>";
 s+="<circle r='94' fill='url(#gc)' stroke='#C9A84C' stroke-width='2.5'/><g id='cen'><g id='cpt'></g><image id='cim' x='-46' y='-44' width='92' height='62'/><text id='c1' y='35' font-size='30'></text><text id='c2' y='57' font-size='15' style='font-weight:500'></text><text id='c3' y='74' font-size='12' style='font-weight:500'></text></g>";
 $("piedra").innerHTML=s;
 $("piedra").querySelectorAll("image[data-u]").forEach(e=>{const u=e.dataset.u;e.addEventListener("load",()=>e.parentNode.classList.add("ci"));e.addEventListener("error",()=>{if(e.getAttribute("href")===u)e.setAttribute("href",BASE+u);else e.remove()});e.setAttribute("href",u)});
@@ -350,7 +341,7 @@ function lectura(ts){const e=eng(ts),q=((ts-T0)/6e4)-e.m,md=e.md+q,dn=ANO-e.r-q,
  w("momento","Momento",S[e.mom],TR[e.mom]+um,18-md%18);
  w("imantli","Hora · Imantli",(e.im+1)+" · "+IM[e.im],FT[e.im]==IM[e.im]?"Fracción "+(e.im+1)+" de 20":FT[e.im],72-md%72);
  return F}
-$("lee").innerHTML=["rumbo","momento","imantli","numeral","signo","noche","trecena","veintena","ano","tlal"].map(i=>"<button type='button' id='L"+i+"' data-id='"+i+"' aria-pressed='false'><i></i><b></b><em></em><small></small></button>").join("");
+$("lee").innerHTML=["rumbo","momento","imantli","numeral","signo","noche","trecena","veintena","ano","tlal"].map(i=>"<button type='button' class='l' id='L"+i+"' data-id='"+i+"' aria-pressed='false'><i></i><b></b><em></em><small></small></button>").join("");
 
 /* ── Estado y movimiento ── */
 let ts=real(),vivo=true,jala=false,sel=null,ult=0,txt="",raf=0;
@@ -375,7 +366,7 @@ function pinta(dt){const{e,P,A}=lugares(ts),v=jala?+$("vel").value/60:0;let muev
   $("c2").textContent=con?TR[e.sig]:"sin día tonal";$("c3").textContent=e.fase=="nem"?"Nemontemi "+e.nd+" de 5":e.cu?"Cuarto "+e.cu+" de 4":"";
   $("cpt").innerHTML=con?rep(e.num,j=>{const f=j/5|0,c=Math.min(5,e.num-f*5),nf=Math.ceil(e.num/5);return"<circle cx='"+((j%5-(c-1)/2)*12)+"' cy='"+(-80+f*11+(nf<3?6:0))+"' r='4.4' fill='#FFE08A'/>"}).join(""):"";
   $("piedra").setAttribute("aria-label","Mecanismo de aros. "+F.map(x=>x.l+": "+x.b).join(". "));
-  trenes(e)}
+  pieT(F);trenes(e)}
  return mueve}
 let anoche=0;
 function paso(now){raf=0;const dt=Math.min(.1,(now-ult)/1000||.016);ult=now;
@@ -383,31 +374,49 @@ function paso(now){raf=0;const dt=Math.min(.1,(now-ult)/1000||.016);ult=now;
  if(pinta(dt)||jala)pide()}
 function pide(){if(!raf)raf=requestAnimationFrame(paso)}
 function cuerda(x){jala=x;$("corre").textContent=x?"Detener":"Dar cuerda";$("corre").setAttribute("aria-pressed",x);if(x)modo(false);ult=performance.now();pide()}
-function modo(x){vivo=x;$("ahora").classList.toggle("si",x);txt="";if(x&&jala)cuerda(false);pide()}
+function modo(x){vivo=x;$("ahora").hidden=x;txt="";if(x&&jala)cuerda(false);pide()}
 function ve(t){if(jala)cuerda(false);modo(false);ts=Math.min(LIM[1],Math.max(LIM[0],t));txt="";pide()}
 setInterval(()=>{if(vivo&&!document.hidden)pide()},1000);document.addEventListener("visibilitychange",pide);
 $("ahora").onclick=$("ahora2").onclick=()=>modo(true);$("corre").onclick=()=>cuerda(!jala);
 $("mas").onclick=()=>ve(ts+$("paso").value*6e4);$("menos").onclick=()=>ve(ts-$("paso").value*6e4);
 document.querySelectorAll("[data-paso]").forEach(b=>b.onclick=()=>ve(ts+b.dataset.paso*6e4));
 $("fecha").onchange=$("hora").onchange=()=>{const t=Date.parse($("fecha").value+"T"+($("hora").value||"12:00")+":00Z");if(!isNaN(t))ve(t)};
-function hipo(x){HIP=x;$("hip").setAttribute("aria-pressed",x);$("hip").textContent=x?"Hipótesis encendidas: apagar":"Cerrar los huecos con hipótesis";txt="";pide()}
-$("hip").onclick=()=>hipo(!HIP);
-document.querySelectorAll("[data-ir]").forEach(b=>b.onclick=()=>{hipo(true);ve(Date.parse(b.dataset.ir));document.querySelector(".cab").scrollIntoView({behavior:QUIETO?"auto":"smooth"})});
-function elige(id){sel=sel===id?null:id;$("piedra").classList.toggle("foco",!!sel);NODOS.forEach((n,i)=>n.e.classList.toggle("sel",RUEDAS[i].id===sel));document.querySelectorAll("#lee button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===sel))}
+function hipo(x){HIP=x;$("hip").setAttribute("aria-pressed",x);$("hip").textContent=x?"Apagar hipótesis":"Encender hipótesis";$("hipoff").hidden=!x;txt="";pide()}
+$("hip").onclick=()=>hipo(!HIP);$("hipoff").onclick=()=>hipo(false);
+document.querySelectorAll("[data-ir]").forEach(b=>b.onclick=()=>{hipo(true);ve(Date.parse(b.dataset.ir));$("reloj").scrollIntoView({behavior:QUIETO?"auto":"smooth"})});
+function elige(id){sel=sel===id?null:id;$("piedra").classList.toggle("foco",!!sel);NODOS.forEach((n,i)=>n.e.classList.toggle("sel",RUEDAS[i].id===sel));document.querySelectorAll("#lee button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===sel));pieT(lectura(ts))}
 $("lee").onclick=e=>{const b=e.target.closest("button");if(b)elige(b.dataset.id)};
 $("piedra").onclick=e=>{const g=e.target.closest(".rueda");if(g&&RUEDAS[g.dataset.q].id!="hora")elige(RUEDAS[g.dataset.q].id);else if(sel)elige(sel)};
-$("zoom").onclick=()=>{const c=$("piedra").classList.toggle("cerca");$("piedra").setAttribute("viewBox",c?"-200 -598 400 610":"-600 -600 1200 1200");$("zoom").textContent=c?"Ver completa":"Acercar";$("zoom").setAttribute("aria-pressed",c)};
+/* Acercar: el mecanismo completo crece dentro de un marco que se recorre con el dedo, la rueda o arrastrando */
+let niv=0;
+function acerca(n){const M=$("marco"),P=$("piedra"),a=M.scrollWidth,cx=niv?(M.scrollLeft+M.clientWidth/2)/a:.5,cy=niv?(M.scrollTop+M.clientHeight/2)/M.scrollHeight:0;
+ niv=Math.max(0,Math.min(3,n));M.classList.toggle("cerca",niv>0);M.tabIndex=niv?0:-1;
+ P.style.width=niv?Math.round(Math.max($("reloj").clientWidth*[0,1.5,2.2,3.2][niv],[0,860,1300,1900][niv]))+"px":"";
+ if(niv){M.scrollLeft=cx*M.scrollWidth-M.clientWidth/2;M.scrollTop=cy*M.scrollHeight-(cy?M.clientHeight/2:0)}
+ $("zoom").disabled=niv==3;$("zoom").textContent=niv?"Acercar más":"Acercar";$("aleja").hidden=!niv;$("aleja").textContent=niv==1?"Ver completo":"Alejar"}
+$("zoom").onclick=()=>acerca(niv+1);$("aleja").onclick=()=>acerca(niv-1);
+{const M=$("marco");let d=null,mov=false;
+ M.addEventListener("pointerdown",e=>{mov=false;if(niv&&e.pointerType=="mouse"&&e.button==0)d=[e.clientX,e.clientY,M.scrollLeft,M.scrollTop]});
+ addEventListener("pointermove",e=>{if(!d)return;const x=e.clientX-d[0],y=e.clientY-d[1];if(Math.abs(x)+Math.abs(y)>5){mov=true;M.classList.add("jala")}M.scrollLeft=d[2]-x;M.scrollTop=d[3]-y});
+ addEventListener("pointerup",()=>{d=null;M.classList.remove("jala")});addEventListener("pointercancel",()=>{d=null});
+ M.addEventListener("click",e=>{if(mov){e.stopPropagation();e.preventDefault();mov=false}},true)}
+/* Panel del tiempo */
+$("bt").onclick=()=>{const v=$("tiempo").hidden;$("tiempo").hidden=!v;$("bt").setAttribute("aria-expanded",v);$("bt").textContent=v?"Ocultar el tiempo":"Acelerar el tiempo"};
+/* Renglón bajo el mecanismo: el aro elegido, o el tonal del momento */
+function pieT(F){const x=F.find(f=>f.id===(sel||"signo")),e=eng(ts),p=$("pie").children;
+ const a=sel?x.l+": "+x.b:e.sig!=null?e.num+"-"+S[e.sig]:"Cuarto de día",b=sel?x.d:"Toca un aro para saber qué marca";
+ if(p[0].textContent!==a)p[0].textContent=a;if(p[1].textContent!==b)p[1].textContent=b}
 
 /* ── Engranes con dientes reales: 2 dientes por día; 4 por año ── */
 function rueda(cx,cy,n,dp,mo,sig,eti,fill,nom,fs){const Z=n*dp,rp=Z*mo/2,ra=rp+mo*.92,rf=rp-mo*1.1,u=2*Math.PI/Z,p=(r,a)=>(r*Math.cos(a)).toFixed(2)+" "+(r*Math.sin(a)).toFixed(2);let d="";
  for(let i=0;i<Z;i++){const a=i*u;d+=(i?"L":"M")+p(rf,a-u*.29)+"L"+p(ra,a-u*.13)+"L"+p(ra,a+u*.13)+"L"+p(rf,a+u*.29)}
  return{cx,cy,n,sig,h:"<g transform='translate("+cx+" "+cy+")'><g class='g'><path d='"+d+"Z' fill='"+fill+"' stroke='#E8C97A' stroke-width='1'/><circle r='"+(rf-3)+"' fill='none' stroke='rgba(0,0,0,.35)' stroke-width='2'/>"+
-  rep(n,i=>"<g class='e' transform='rotate("+(-sig*i*360/n)+")'><text y='"+(-(rf-fs*.95))+"' font-size='"+fs+"'>"+eti(i)+"</text></g>").join("")+"</g><path d='M0 "+(-ra-3)+"l-6 -11h12z' fill='#FFE08A'/><circle r='"+Math.min(rf*.42,46)+"' fill='#1C0B07' stroke='#C9A84C'/>"+nom+"</g>"}}
+  rep(n,i=>"<g class='e' transform='rotate("+(-sig*i*360/n)+")'><text y='"+(-(rf-fs*.95))+"' font-size='"+fs+"'>"+eti(i)+"</text></g>").join("")+"</g><path d='M0 "+(-ra-3)+"l-6 -11h12z' fill='#FFE08A'/><circle r='"+Math.min(rf*.42,46)+"' fill='#08080A' stroke='#C9A84C'/>"+nom+"</g>"}}
 const nomb=(a,b,f)=>"<text y='-7' font-size='"+f+"'>"+a+"</text><text y='"+(f*.75)+"' font-size='"+f*.8+"' style='font-weight:500'>"+b+"</text>";
 /* fase: el signo pone diente en el contacto; los vecinos ponen hueco */
 const M1=5.9,M2=6.4,ys=170,xs=318,d13=(40+26)*M1/2,d9=(40+18)*M1/2;
-const G1=[rueda(xs-d13,ys,13,2,M1,-1,i=>i+1,"#7A1F12",nomb("Numeral","13",15),17),rueda(xs,ys,20,2,M1,1,i=>i+1,"#A06A1C",nomb("Signo","20",19),16),rueda(xs+d9,ys,9,2,M1,-1,i=>i+1,"#2F4E63",nomb("Noche","9",12),14)];
-const G2=[rueda(172,165,13,4,4.7,1,i=>i+1,"#7A1F12",nomb("Numeral","13",19),20),rueda(172+(52+16)*4.7/2,165,4,4,4.7,-1,i=>PO[i][0],"#A06A1C","",16)];
+const G1=[rueda(xs-d13,ys,13,2,M1,-1,i=>i+1,"#2B2413",nomb("Numeral","13",15),17),rueda(xs,ys,20,2,M1,1,i=>i+1,"#54461F",nomb("Signo","20",19),16),rueda(xs+d9,ys,9,2,M1,-1,i=>i+1,"#1B1B20",nomb("Noche","9",12),14)];
+const G2=[rueda(172,165,13,4,4.7,1,i=>i+1,"#2B2413",nomb("Numeral","13",19),20),rueda(172+(52+16)*4.7/2,165,4,4,4.7,-1,i=>PO[i][0],"#54461F","",16)];
 const FASE=[180/26,0,10,180/52+0,0]; /* medio diente de desfase donde hace falta */
 $("tren1").innerHTML=G1.map(g=>g.h).join("");$("tren2").innerHTML=G2.map(g=>g.h).join("");
 const gs=[...document.querySelectorAll(".ing .g")],TG=[...G1,...G2];
@@ -436,6 +445,7 @@ $("probar").onclick=()=>{const b=$("probar"),N=1519440;b.disabled=true;let i=0,m
   $("pn").textContent=i.toLocaleString("es-MX");$("pd").textContent=mal;$("av").style.width=i/N*100+"%";
   if(i<N)setTimeout(tanda);else{b.disabled=false;b.textContent="Comprobar otra vez";$("pt").textContent=mal?"Hay diferencias: el mecanismo no coincide con las tablas.":"Los dos motores coinciden en cada Momento, del 12 de marzo de 2026 al 12 de marzo de 2078."}})()};
 
+document.querySelector(".venado").onerror=function(){this.onerror=null;this.src=BASE+"img/venado.png"};
 $("sol").onerror=function(){this.onerror=null;this.src="https://jesueugalde-ops.github.io/ADC-Docs/img/piedra-del-sol.webp"};
 const hot=self.claude&&self.claude.hot;if(hot){hot.snapshot&&hot.snapshot(()=>({ts,vivo,HIP}));hot.ready&&hot.ready(d=>{if(d&&d.HIP)hipo(true);if(d&&d.vivo===false)ve(d.ts)})}
 pide();window.__mec={ve,modo,engranes,compara,lectura};
