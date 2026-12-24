@@ -275,6 +275,7 @@
     var elegir = function (d) {
       mandos.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.d === d)); });
       document.querySelectorAll('.como-panel').forEach(function (x) { x.classList.toggle('activa', x.dataset.p === d); });
+      document.querySelectorAll('.como .marco img').forEach(function (x) { x.classList.toggle('activa', x.dataset.f === d); });   /* la foto acompaña a la identidad */
       rombo.dataset.activa = d;
       $('dim-nombre').textContent = DIM[d][0]; $('dim-desc').textContent = DIM[d][1];
       panel.classList.remove('cambia'); void panel.offsetWidth; panel.classList.add('cambia');
@@ -293,7 +294,7 @@
     var LECTURAS = [   /* áreas publicadas en mapa.html y evaluacion-agencia.html; «|» parte la etiqueta */
       { a: ['Energía', 'Seguridad', 'Amor|propio', 'Carácter', 'Propósito', 'Vida|social', 'Inteligencia', 'Pareja', 'Profesión', 'Calidad|de vida', 'Visión|de vida', 'Finanzas'],
         m: [[4, 3, 3, 5, 4, 7, 6, 4, 7, 4, 5, 6], [5, 5, 4, 6, 6, 7, 7, 4, 7, 5, 7, 6], [7, 6, 7, 7, 7, 8, 8, 6, 8, 7, 8, 7], [8, 8, 8, 9, 8, 8, 9, 8, 9, 8, 9, 8]],
-        t: 'Cada cuatro semanas vuelves a mirarte en 12 áreas de tu vida. El radar de tu programa se hace a tu medida.' },
+        t: 'Cada cuatro sesiones vuelves a mirarte en 12 áreas de tu vida. El radar de tu programa se hace a tu medida.' },
       { a: ['Estabilidad', 'Seguridad', 'Entrega', 'Responsa-|bilidad', 'Estrategia', 'Dominio', 'Reclutamiento', 'Formación', 'Agente|novel', 'Agente|consolidado', 'Ritmo|comercial', 'Sucesión'],
         m: [[5, 6, 7, 6, 4, 7, 3, 4, 3, 6, 5, 2], [6, 6, 7, 7, 5, 7, 4, 5, 4, 6, 5, 3], [7, 7, 8, 8, 7, 8, 6, 6, 6, 7, 7, 5], [8, 8, 9, 8, 8, 8, 8, 8, 7, 8, 8, 7]],
         t: 'Seis áreas miran a quien dirige y seis a cómo opera su agencia. Lo que se mueve de un lado se refleja en el otro.', l: ['directores.html', 'Ver la página para directores'] },
