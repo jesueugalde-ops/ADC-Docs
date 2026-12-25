@@ -99,6 +99,33 @@
 #amoxtli .ej{margin-top:56px}
 .pasos .liga{color:inherit;text-decoration:underline;text-underline-offset:3px}
 </style>
+<style id="entrada">
+/* Entrada con el mismo formato que las landings: imagen grande desde arriba; en celular, primero la imagen */
+.hero{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:center;min-height:min(100dvh,980px);padding:104px 0 48px;text-align:left;overflow:hidden;background:radial-gradient(circle at 76% 46%,rgba(201,168,76,.13),transparent 46%),var(--negro-deep)}
+.hero .hero-content,.hero .ley{position:relative;z-index:1;width:min(1560px,100% - 72px);max-width:none;margin-inline:auto}
+.hero .hero-content{align-items:flex-start}.hero .hero-content>*{max-width:min(43vw,600px)}
+.hero h1{margin:0;font-size:min(clamp(44px,5vw,82px),11vh);line-height:1;letter-spacing:-.01em}
+.hero .hero-kicker{margin:0 0 18px;font-size:12px;letter-spacing:.18em}.hero .linea{display:none}
+.hero p.hero-promesa{margin:18px 0 0;font-size:clamp(22px,1.8vw,28px)}
+.hero p.hero-def{margin:12px 0 0;font-size:clamp(18px,1.4vw,21px);line-height:1.5}
+.hero .hero-cta-group{margin-top:24px;align-items:flex-start}
+.hero .ley{display:flex;flex-flow:row wrap;justify-content:flex-start;gap:10px 30px;margin-top:26px;max-width:none}.hero .ley li{padding:0;border:0}
+.hero-foto.piedra,.hero-foto.piedra:last-child{position:absolute;z-index:0;inset:auto;right:-3vw;top:calc(50% + 34px);translate:0 -50%;width:min(60vw,112vh,1060px);aspect-ratio:1/1;max-width:none;margin:0;display:block}
+.hero .hero-foto.piedra img{width:100%;height:100%;filter:brightness(.88) saturate(.9)}
+.hero-foto.piedra::before{inset:-12%}
+.hero-foto.piedra::after{content:'';position:absolute;inset:-2%;background:linear-gradient(90deg,var(--negro-deep),rgba(6,6,8,.5) 16%,transparent 36%),linear-gradient(transparent 70%,rgba(6,6,8,.75));pointer-events:none}
+@media(min-width:861px) and (max-width:1240px){.hero .hero-content>*{max-width:37vw}.hero h1{font-size:4.6vw}.hero .ley{flex-direction:column;gap:10px}.hero-foto.piedra,.hero-foto.piedra:last-child{right:-8vw}}
+@media(max-width:860px){
+ .hero{display:block;min-height:0;padding:0 0 52px}
+ .hero-foto.piedra,.hero-foto.piedra:last-child{position:relative;inset:auto;translate:none;width:100%;height:92vw;max-height:620px;aspect-ratio:auto;overflow:hidden}
+ .hero .hero-foto.piedra img{position:absolute;left:50%;top:14px;width:104%;height:auto;max-width:none;translate:-50% 0}
+ .hero-foto.piedra::after{inset:0;background:linear-gradient(transparent 52%,var(--negro-deep) 97%)}
+ .hero .hero-content,.hero .ley{width:calc(100% - 44px)}.hero .hero-content{margin-top:-30px}.hero .hero-content>*{max-width:none}
+ .hero h1{font-size:clamp(43px,12vw,70px)}.hero .hero-kicker{margin-bottom:12px;font-size:10.5px;letter-spacing:.12em}
+ .hero .hero-cta-group,.hero .hero-cta-group .cta-btn{width:100%;max-width:none}.hero .hero-cta-group{align-items:stretch}
+ .hero .ley{flex-direction:column;gap:12px}
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -124,6 +151,9 @@
 <main>
 
 <section class="hero" id="hero">
+  <figure class="hero-foto piedra">
+    <img src="img/piedra-del-sol.webp" width="800" height="800" fetchpriority="high" decoding="async" alt="Piedra del Sol, calendario azteca" onerror="this.closest('figure').remove()">
+  </figure>
   <div class="hero-content">
     <p class="hero-kicker">Tonalpohualli · correlación de Arturo Meza</p>
     <h1>Tu identidad tiene origen en el <em>tiempo</em>.</h1>
@@ -139,9 +169,6 @@
       </a>
     </div>
   </div>
-  <figure class="hero-foto piedra">
-    <img src="img/piedra-del-sol.webp" width="800" height="800" fetchpriority="high" decoding="async" alt="Piedra del Sol, calendario azteca" onerror="this.closest('figure').remove()">
-  </figure>
   <ul class="ley">
     <li><svg class="lucide-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg><span class="ley-t">Sesión en línea: <span data-promo>60 a 90</span><span data-regular>60</span>&nbsp;min</span></li>
     <li><svg class="lucide-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-circle-dollar-sign"/></svg><span class="ley-t"><span data-promo>$500&nbsp;MXN hasta el 31 de diciembre <s>$1,000</s></span><span data-regular>Ofrenda: $1,000&nbsp;MXN</span></span></li>
@@ -271,11 +298,11 @@
 </main>
 
 <footer class="foot">
-  <a class="foot-fer" href="https://jesueugalde-ops.github.io/ADC-Docs/feru.html" style="display:block;margin-bottom:22px;font:italic 300 21px/1.4 var(--serif);letter-spacing:0;text-transform:none;color:var(--oro-vivo);text-decoration:none">Este camino es parte de Fer U</a>
+  <a class="foot-fer" href="https://jesueugalde-ops.github.io/FerU/feru.html" style="display:block;margin-bottom:22px;font:italic 300 21px/1.4 var(--serif);letter-spacing:0;text-transform:none;color:var(--oro-vivo);text-decoration:none">Este camino es parte de Fer U</a>
   <img class="foot-venado" src="img/venado.png" width="437" height="525" loading="lazy" decoding="async" alt="" onerror="this.remove()">
   <div>MAZATL XAMAYARI</div>
   <p class="foot-aviso">Mazatl Xamayari ofrece acompañamiento personal. No constituye terapia ni atención médica o psicológica. Los resultados varían de una persona a otra.</p>
-  <a class="foot-link" href="https://jesueugalde-ops.github.io/ADC-Docs/aviso-de-privacidad.html" target="_blank" rel="noopener">Aviso de privacidad</a>
+  <a class="foot-link" href="https://jesueugalde-ops.github.io/FerU/aviso-de-privacidad.html" target="_blank" rel="noopener">Aviso de privacidad</a>
 </footer>
 
 <script>
