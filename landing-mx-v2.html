@@ -253,6 +253,37 @@
 }
 </style>
 <link rel="stylesheet" href="css/v2.css?v=3">
+<style id="entrada">
+/* Entrada como la de lider de negocio: foto a todo lo ancho, texto a la izquierda; en celular, foto arriba */
+.hero{position:relative;display:flex;align-items:center;min-height:min(100dvh,980px);padding:112px 0 64px;text-align:left;overflow:hidden;background:var(--negro-deep)}
+.hero-foto,.hero-foto:last-child{position:absolute;z-index:0;inset:0 0 0 38%;align-self:stretch;width:auto;max-width:none;height:auto;aspect-ratio:auto;margin:0}
+.hero-foto img{width:100%;height:100%;object-fit:cover;object-position:var(--foto,50% 40%);filter:none;-webkit-mask:linear-gradient(90deg,transparent,#000 34%);mask:linear-gradient(90deg,transparent,#000 34%)}
+.hero-foto::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 70%,var(--negro-deep))}
+.hero .hero-content{z-index:1;align-items:flex-start;width:min(1560px,100% - 72px);max-width:none;margin-inline:auto}
+.hero .hero-content>*{max-width:min(43vw,600px)}
+.hero h1{margin:0;font-size:min(clamp(46px,5.3vw,86px),11.4vh);line-height:1;letter-spacing:-.01em}
+.hero.corte h1 em{display:block}
+.hero .hero-kicker{margin:0 0 20px;font-size:12px;letter-spacing:.2em}
+.hero .linea{display:none}
+.hero .hero-intro{margin:22px 0 0;font:300 clamp(20px,1.6vw,25px)/1.5 var(--serif);color:#DCDCD6}
+.hero .cta{margin-top:30px}
+.hero .lm-link{margin:20px 0 0;text-align:left}.hero .lm-prueba{margin-top:18px}
+@media(min-width:861px) and (max-width:1240px){
+ .hero-foto,.hero-foto:last-child{left:31%}.hero-foto img{object-position:var(--foto-ipad,45% 35%);-webkit-mask:linear-gradient(90deg,transparent 4%,#000 32%);mask:linear-gradient(90deg,transparent 4%,#000 32%)}
+ .hero .hero-content>*{max-width:37vw}.hero h1{font-size:min(4.7vw,11vh)}.hero .cta-btn{padding-inline:20px;letter-spacing:.06em;white-space:nowrap}
+}
+@media(max-width:860px){
+ .hero{display:block;min-height:0;padding:0 0 56px}
+ .hero-foto,.hero-foto:last-child{position:relative;inset:auto;width:100%;aspect-ratio:var(--marco,1/1)}
+ .hero-foto img{object-position:var(--foto-cel,50% 40%);-webkit-mask:none;mask:none}
+ .hero-foto::after{background:linear-gradient(rgba(6,6,8,.35),transparent 26%,transparent 58%,var(--negro-deep) 98%)}
+ .hero .hero-content{width:calc(100% - 44px);margin-top:-26px}
+ .hero .hero-content>*{max-width:none}
+ .hero h1{font-size:clamp(44px,12.4vw,72px);line-height:.98}
+ .hero .hero-kicker{margin-bottom:14px;font-size:11px;letter-spacing:.18em}.hero-kicker .pc{display:none}
+ .hero .cta,.hero .cta-btn{width:100%}.hero .cta-btn{padding-inline:20px}
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-rombo-mark" viewBox="0 0 24 24"><path d="M12 5 19 12 12 19 5 12Z" fill="currentColor" stroke="none"/></symbol><pattern id="cuadricula" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="#C9A84C" stroke-opacity=".11" stroke-width=".6"/></pattern></defs></svg>
@@ -262,9 +293,10 @@
 </nav>
 <main>
 
-<section class="hero" id="hero">
+<section class="hero" id="hero" style="--foto:20% 35%;--foto-cel:28% 35%;--foto-ipad:24% 35%">
+  <figure class="hero-foto"><img src="img/casa-escucha.webp" width="1600" height="1068" fetchpriority="high" decoding="async" alt="Fernando Ugalde escucha de cerca a un alumno que escribe"></figure>
   <div class="hero-content">
-    <p class="hero-kicker">Innovación Humana para tu vida y tu familia</p>
+    <p class="hero-kicker"><span class="pc">Innovación Humana para</span> tu vida y tu familia</p>
     <h1>¿Sientes que vas <em>sin rumbo</em> aunque por fuera todo funcione?</h1>
     <div class="linea" aria-hidden="true"></div>
     <p class="hero-intro">Un proceso 1 a 1 para entender qué se repite, y para qué quieres cambiar esta vez.</p>
@@ -272,7 +304,6 @@
     <p class="lm-link">¿Ya lo tienes claro? <a href="https://calendly.com/fer-ugaldemx/sesion-de-mapeo-ih?utm_source=landing-mx&amp;utm_medium=web" target="_blank" rel="noopener">Agenda tu Sesión de Mapeo</a>.</p>
     <ul class="lm-prueba"><li>14 años de campo</li><li>200+ procesos 1 a 1</li><li>En línea, desde donde estés</li></ul>
   </div>
-  <figure class="hero-foto"><img src="img/casa-escucha.webp" width="1600" height="1068" fetchpriority="high" decoding="async" alt="Fernando Ugalde escucha de cerca a un alumno que escribe"></figure>
 </section>
 
 <section class="section alt" id="llegada">

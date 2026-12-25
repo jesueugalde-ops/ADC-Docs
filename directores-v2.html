@@ -248,6 +248,37 @@
 }
 </style>
 <link rel="stylesheet" href="css/v2.css?v=3">
+<style id="entrada">
+/* Entrada como la de lider de negocio: foto a todo lo ancho, texto a la izquierda; en celular, foto arriba */
+.hero{position:relative;display:flex;align-items:center;min-height:min(100dvh,980px);padding:112px 0 64px;text-align:left;overflow:hidden;background:var(--negro-deep)}
+.hero-foto,.hero-foto:last-child{position:absolute;z-index:0;inset:0 0 0 38%;align-self:stretch;width:auto;max-width:none;height:auto;aspect-ratio:auto;margin:0}
+.hero-foto img{width:100%;height:100%;object-fit:cover;object-position:var(--foto,50% 40%);filter:none;-webkit-mask:linear-gradient(90deg,transparent,#000 34%);mask:linear-gradient(90deg,transparent,#000 34%)}
+.hero-foto::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 70%,var(--negro-deep))}
+.hero .hero-content{z-index:1;align-items:flex-start;width:min(1560px,100% - 72px);max-width:none;margin-inline:auto}
+.hero .hero-content>*{max-width:min(43vw,600px)}
+.hero h1{margin:0;font-size:min(clamp(42px,4.5vw,74px),10.4vh);line-height:1;letter-spacing:-.01em}
+.hero.corte h1 em{display:block}
+.hero .hero-kicker{margin:0 0 20px;font-size:12px;letter-spacing:.2em}
+.hero .linea{display:none}
+.hero .hero-intro{margin:22px 0 0;font:300 clamp(20px,1.6vw,25px)/1.5 var(--serif);color:#DCDCD6}
+.hero .cta{margin-top:30px}
+.hero .lm-link{margin:20px 0 0;text-align:left}.hero .lm-prueba{margin-top:18px}
+@media(min-width:861px) and (max-width:1240px){
+ .hero-foto,.hero-foto:last-child{left:31%}.hero-foto img{object-position:var(--foto-ipad,45% 35%);-webkit-mask:linear-gradient(90deg,transparent 4%,#000 32%);mask:linear-gradient(90deg,transparent 4%,#000 32%)}
+ .hero .hero-content>*{max-width:37vw}.hero h1{font-size:min(4.7vw,11vh)}.hero .cta-btn{padding-inline:20px;letter-spacing:.06em;white-space:nowrap}
+}
+@media(max-width:860px){
+ .hero{display:block;min-height:0;padding:0 0 56px}
+ .hero-foto,.hero-foto:last-child{position:relative;inset:auto;width:100%;aspect-ratio:var(--marco,1/1)}
+ .hero-foto img{object-position:var(--foto-cel,50% 40%);-webkit-mask:none;mask:none}
+ .hero-foto::after{background:linear-gradient(rgba(6,6,8,.35),transparent 26%,transparent 58%,var(--negro-deep) 98%)}
+ .hero .hero-content{width:calc(100% - 44px);margin-top:-26px}
+ .hero .hero-content>*{max-width:none}
+ .hero h1{font-size:clamp(44px,12.4vw,72px);line-height:.98}
+ .hero .hero-kicker{margin-bottom:14px;font-size:11px;letter-spacing:.18em}.hero-kicker .pc{display:none}
+ .hero .cta,.hero .cta-btn{width:100%}.hero .cta-btn{padding-inline:20px}
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-rombo-mark" viewBox="0 0 24 24"><path d="M12 5 19 12 12 19 5 12Z" fill="currentColor" stroke="none"/></symbol><pattern id="cuadricula" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="#C9A84C" stroke-opacity=".11" stroke-width=".6"/></pattern></defs></svg>
@@ -257,9 +288,10 @@
 </nav>
 <main>
 
-<section class="hero" id="hero">
+<section class="hero corte" id="hero" style="--foto:42% 25%;--foto-cel:52% 25%;--foto-ipad:58% 25%">
+  <figure class="hero-foto"><img src="img/ih-mira.webp" width="1300" height="866" fetchpriority="high" decoding="async" alt="Fernando escucha con atención a un director"></figure>
   <div class="hero-content">
-    <p class="hero-kicker">Innovación Humana para directores de agencia</p>
+    <p class="hero-kicker"><span class="pc">Innovación Humana para</span> directores de agencia</p>
     <h1>Tu agencia depende de ti. <em>Eso te hace lo más importante.</em></h1>
     <div class="linea" aria-hidden="true"></div>
     <p class="hero-intro">Un proceso 1 a 1 para dejar de empujarla y volver a dirigirla.</p>
@@ -267,7 +299,6 @@
     <p class="lm-link">¿Ya lo tienes claro? <a href="https://calendly.com/fer-ugaldemx/sesion-de-mapeo-ih?utm_source=landing-directores&amp;utm_medium=web" target="_blank" rel="noopener">Agenda tu Sesión de Mapeo</a>.</p>
     <ul class="lm-prueba"><li>14 años de campo</li><li>6 años en el sector asegurador</li><li>200+ procesos 1 a 1</li></ul>
   </div>
-  <figure class="hero-foto"><img src="img/dim-comercial.webp" width="1279" height="533" fetchpriority="high" decoding="async" alt="Equipo comercial de una agencia de seguros al cierre de un programa de formación"></figure>
 </section>
 
 <section class="section alt" id="familiar">
@@ -302,7 +333,7 @@
     <div class="eyebrow"><svg class="lucide-icon icon-inline" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rombo-mark"/></svg> Lo que trabajamos</div>
     <h2 class="sec-title">Primero tú. <em>Después, tu agencia.</em></h2>
     <p class="sec-desc v2-ancho-texto">Tu agencia refleja cómo la diriges. Por eso empezamos por tu vida, seguimos con tu rol y hacemos juntos el diseño estratégico de tu agencia, para mejorar su desempeño comercial.</p>
-    <div class="v2-frentes"><article><figure class="v2-foto2"><img src="img/ih-mira.webp" width="1300" height="866" loading="lazy" decoding="async" alt="Fernando escucha con atención a un director"></figure><h3>Personal</h3><p class="dr-coach">Coaching racional emotivo</p><dl><dt>Encuentras</dt><dd>La idea que te hace cargar con todo.</dd><dt>Buscamos recuperar</dt><dd>Tu tranquilidad, y tiempo presente con tu familia.</dd></dl></article><article><figure class="v2-foto2"><img src="img/ih-mesa.webp" width="1300" height="866" loading="lazy" decoding="async" alt="Un alumno le explica una idea a Fernando en la sala de juntas"></figure><h3>Profesional</h3><p class="dr-coach">Coaching directivo</p><dl><dt>Encuentras</dt><dd>Qué te toca a ti y qué le toca a tu gente.</dd><dt>Buscamos recuperar</dt><dd>Tu liderazgo, y un equipo que aprende a dirigirse.</dd></dl></article><article><figure class="v2-foto2"><img src="img/casa-futuro.webp" width="1600" height="1066" loading="lazy" decoding="async" alt="Un alumno dibuja su futuro en el pizarrón mientras Fernando lo acompaña"></figure><h3>Comercial</h3><p class="dr-coach">Diseño Estratégico</p><dl><dt>Encuentras</dt><dd>Qué hace diferente a tu agencia, y qué perfil es compatible con ella.</dd><dt>Buscamos recuperar</dt><dd>Tus tardes y tus días festivos, con una agencia que sabe hacia dónde va.</dd></dl></article></div>
+    <div class="v2-frentes"><article><figure class="v2-foto2"><img src="img/ih-platica.webp" width="1300" height="866" loading="lazy" decoding="async" alt="Fernando conversa con un alumno en la sala"></figure><h3>Personal</h3><p class="dr-coach">Coaching racional emotivo</p><dl><dt>Encuentras</dt><dd>La idea que te hace cargar con todo.</dd><dt>Buscamos recuperar</dt><dd>Tu tranquilidad, y tiempo presente con tu familia.</dd></dl></article><article><figure class="v2-foto2"><img src="img/ih-mesa.webp" width="1300" height="866" loading="lazy" decoding="async" alt="Un alumno le explica una idea a Fernando en la sala de juntas"></figure><h3>Profesional</h3><p class="dr-coach">Coaching directivo</p><dl><dt>Encuentras</dt><dd>Qué te toca a ti y qué le toca a tu gente.</dd><dt>Buscamos recuperar</dt><dd>Tu liderazgo, y un equipo que aprende a dirigirse.</dd></dl></article><article><figure class="v2-foto2"><img src="img/casa-futuro.webp" width="1600" height="1066" loading="lazy" decoding="async" alt="Un alumno dibuja su futuro en el pizarrón mientras Fernando lo acompaña"></figure><h3>Comercial</h3><p class="dr-coach">Diseño Estratégico</p><dl><dt>Encuentras</dt><dd>Qué hace diferente a tu agencia, y qué perfil es compatible con ella.</dd><dt>Buscamos recuperar</dt><dd>Tus tardes y tus días festivos, con una agencia que sabe hacia dónde va.</dd></dl></article></div>
     <p class="lm-nota">Es una intención de trabajo, no una promesa. Depende de ti, de tu equipo y de tu mercado. Es coaching: no es psicoterapia ni la sustituye.</p>
     <div class="v2-pliegues"><details class="acordeon-item"><summary class="acordeon-header">Por qué empezamos por ti: la Ley del Espejo</summary><div class="acordeon-body"><p>La Ley del Espejo es ver que tus problemas no son las ventas, los ingresos, la pareja o el trabajo. Miramos tu parte interior, no solo lo que estás logrando o no. Por eso el origen determina el resultado, y tú eres el origen.</p></div></details></div>
   </div>
@@ -356,7 +387,7 @@
   <div class="wrap">
     <div class="v2-cab"><div><div class="eyebrow"><svg class="lucide-icon icon-inline" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rombo-mark"/></svg> Cómo trabajamos</div>
     <h2 class="sec-title">Un ciclo completo, <em>de inicio a fin</em></h2>
-    <p class="sec-desc">En línea, tú y yo. Cada paso te deja algo que puedes usar.</p></div><figure class="v2-foto2"><img src="img/ih-explica.webp" width="1300" height="866" loading="lazy" decoding="async" alt="Fernando explica una idea a un alumno frente a la computadora"></figure></div>
+    <p class="sec-desc">En línea, tú y yo. Cada paso te deja algo que puedes usar.</p></div><figure class="v2-foto2"><img src="img/dim-comercial.webp" width="1279" height="533" loading="lazy" decoding="async" alt="Equipo comercial de una agencia de seguros al cierre de un programa de formación"></figure></div>
     <div class="proceso-editorial-grid dr-4"><div class="paso-editorial"><div class="paso-num">1</div><h4>Conversación</h4><p class="dr-tiempo">15 minutos, sin costo</p><p>Me cuentas de tu agencia. Vemos si soy la persona indicada.</p><p class="dr-lleva"><b>Te llevas</b>Un siguiente paso claro, conmigo o por otro camino.</p></div><div class="paso-editorial"><div class="paso-num">2</div><h4>Sesión de Mapeo</h4><p class="dr-tiempo">60 minutos, 1 a 1</p><p>Encontramos el problema de raíz, para poder enfrentarlo. Lo que pagas se abona a tu programa.</p><p class="dr-lleva"><b>Te llevas</b>Claridad de qué frena a tu agencia, y una propuesta a tu medida.</p></div><div class="paso-editorial"><div class="paso-num">3</div><h4>Programa</h4><p class="dr-tiempo">18 o 24 sesiones de 2 horas</p><p>Primero tú, después tu rol y al final tu agencia. Solo, o con tu equipo.</p><p class="dr-lleva"><b>Te llevas</b>Los planos de tu agencia, listos para usarse.</p><p class="dr-lleva"><b>Medimos</b>Tu avance cada cuatro sesiones, y tus acuerdos cada día.</p></div><div class="paso-editorial"><div class="paso-num">4</div><h4>Graduación</h4><p class="dr-tiempo">Cuando ya caminas por tu cuenta</p><p>Comparas cómo llegaste y cómo te vas.</p><p class="dr-lleva"><b>Te llevas</b>Tu propio criterio para dirigir.</p></div></div>
     <div class="v2-pliegues"><details class="acordeon-item v2-ancho" id="equipo"><summary class="acordeon-header">Si quieres sumar a tu equipo, así trabaja cada rol</summary><div class="acordeon-body"><p>Cuando tú cambias, tu equipo lo nota. Cada rol tiene su propio trabajo. ¿A quién reconoces?</p><div class="dr-btn" id="roles" role="group" aria-label="Elegir rol"><button type="button" aria-controls="rol-0" aria-pressed="true">Reclutador</button><button type="button" aria-controls="rol-1" aria-pressed="false">Gerente de desarrollo</button><button type="button" aria-controls="rol-2" aria-pressed="false">Agente novel</button><button type="button" aria-controls="rol-3" aria-pressed="false">Agente consolidado</button></div>
     <dl class="dr-rol on" id="rol-0"><div><dt>Lo que dice</dt><dd>“Busco los mejores perfiles.”</dd></div><div><dt>Lo que suele haber detrás</dt><dd>Llega gente que busca un empleo, no un negocio propio.</dd></div><div><dt>Lo que buscamos</dt><dd>Que reclute desde la identidad de tu agencia.</dd></div></dl><dl class="dr-rol" id="rol-1"><div><dt>Lo que dice</dt><dd>“Yo les enseño lo que a mí me funcionó.”</dd></div><div><dt>Lo que suele haber detrás</dt><dd>Pasa el día detrás de los agentes y deja de abrir y cerrar negocio.</dd></div><div><dt>Lo que buscamos</dt><dd>Que desarrolle a gente compatible, con menos fricción.</dd></div></dl><dl class="dr-rol" id="rol-2"><div><dt>Lo que dice</dt><dd>“Todavía me estoy preparando.”</dd></div><div><dt>Lo que suele haber detrás</dt><dd>Se le acaba el mercado natural y promete ventas que su cliente aún no decide.</dd></div><div><dt>Lo que buscamos</dt><dd>Que prospecte con su propia marca y diga a tiempo cómo va.</dd></div></dl><dl class="dr-rol" id="rol-3"><div><dt>Lo que dice</dt><dd>“Con mi cartera me va bien.”</dd></div><div><dt>Lo que suele haber detrás</dt><dd>Dejó de cuidar su cartera y casi no pide referidos.</dd></div><div><dt>Lo que buscamos</dt><dd>Que defina su nicho y la experiencia de su cliente.</dd></div></dl></div></details></div>
