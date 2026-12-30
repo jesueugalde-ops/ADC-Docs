@@ -242,12 +242,18 @@ function calc(v){
   if(r<=1||r>=16){const g2=mod(g+(r>=16?1:-1),80);o.um=[g,g2];N.push("Tu hora cae en un umbral entre dos Momentos: los dos lados cuentan, no se fuerza un solo valor.")}}
  return o}
 const MES=L("enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre");
-const ms=g=>S[g%20]+" ("+TR[g%20]+") · "+IM[g/4|0];
+const ms=g=>S[g%20]+" ("+TR[g%20]+") · "+IM[g/4|0]+" ("+EP[IM[g/4|0]]+")";
 /* ===== Glosario de energías · todas las definiciones reunidas de los documentos de Fer U =====
    Fuentes (capa Meza + narrativas de Fer): Cosmogónica §4 acompañantes (Clase / Web+Fer) · §6 Trecenas (Libro) · §8 Veintenas (Libro) ·
    Tablas Meza, Tabla 4 (Señores de la Noche) y Tabla 5 · ejemplos de Fanny y Anarely (Estilo Narrativo §6).
    Un nombre puede tener varias definiciones: se muestran todas, separadas por «;». No se usan las capas NO-Meza. */
 const NM=L("iniciativa,dualidad,equilibrio,estabilidad,centralidad,solidez,transformación,continuidad,evolución,completud,reinicio,orden,renacimiento");
+/* ═══ Nombres en náhuatl y español (29-dic-2026, Fer U) ═══
+   Tlapohualli = la cuenta, lo contado: es el nombre del numeral (sin rayita sobre la o, como el resto de los nombres).
+   NAH: nombre náhuatl de cada concepto. Vacío = todavía sin nombre confirmado por Fer; sale solo en español. Para activarlo, se escribe aquí y cambia en pantalla y en los PDF. */
+const NAH={numeral:"Tlapohualli",signo:"Tonalli",hora:"Imantli",sdia:"Tonaltecuhtli",snoche:"Yohualtecuhtli",nombre:"",rumbo:"",momento:"",acomp:"",pareja:"",volatil:"",animal:"",trecena:""},
+ et=(k,es)=>NAH[k]?NAH[k]+" – "+es:es,
+ NUE=L("uno,dos,tres,cuatro,cinco,seis,siete,ocho,nueve,diez,once,doce,trece"),may=s=>s[0].toUpperCase()+s.slice(1);
 const ANI={"Colotl": "alacrán", "Tzinacatl": "murciélago", "Coyotl": "coyote", "Tocatl": "araña", "Tecolotl": "búho", "Coatl": "serpiente", "Itzpapalotl": "mariposa de obsidiana", "Ocelotl": "ocelote", "Petlazolcoatl": "ciempiés"};
 /* V1.9: los 9 nombres quedan CONFIRMADOS por el libro, pp.83–84 (antes: Tzinacatl, Tocatl y Petlazolcoatl venían de Científico-Sistémica, por confirmar; Ocelotl era «jaguar», el libro dice «Ocelote»). */
 const GL={Cipactonal:["con Oxomohco, la pareja primigenia (la dualidad, Ometeotl); inventaron los calendarios por orden de Quetzalcoatl; es la personificación del día y trabaja la tierra"],Oxomohco:["con Cipactonal, la pareja primigenia; hila, adivina y atiende los partos; siembra y cuida el maíz"],Metztli:["la fuerza de la Luna, que se manifiesta en función de Tezcatlipoca: activa el intelecto, la curiosidad y la sensibilidad"],
@@ -294,10 +300,10 @@ Ilamatecuhtli:["la Señora de la Dualidad","la tierra anciana: la sabiduría rec
 Mixcoatl:["a quien se consagra la caza"],
 Uiztocihuatl:["ligada a las mujeres que producen y distribuyen la sal"]};
 /* Sin definición en los documentos: solo traducción literal del náhuatl (se marca como tal). Chalmecatecuhtli: sin traducción, por confirmar. */
-const LIT={Tlaltecuhtli:"Señor de la Tierra",Ixtlilton:"el de la carita negra","Citlalin i cue":"la de la falda de estrellas",Macuilxochitl:"Cinco Flor",Mictlancihuatl:"Señora de Mictlán"};
+const LIT={}; /* desde el 29-dic-2026 los 5 nombres salen del libro y viven en EP */
 const ALIAS={"Xipe Tótec":"Xipe Totec","Chantihco":"Chantico","Ixcuina":"Ixcuinan","Cicpactonal":"Cipactonal","Oxomoco":"Oxomohco"};
-/* Frase corta (epíteto) junto al nombre: sale de tus documentos (Fanny, Anarely, Tabla 4, Cosmogónica §4, §6 y §8). Vacío = pendiente. */
-const EP={Cipactonal:"dios de los calendarios y la astrología",Oxomohco:"diosa de la adivinación, el tejido y las parteras",Ixquimilli:"",Yaotl:"el Enemigo",Tonacatecuhtli:"Señor de Nuestro Sustento",Tonacacihuatl:"la energía femenina",Quetzalcoatl:"energía vital, la voz que nutre y da vida",Tepeyolohtli:"el corazón de los montes",Huehuecoyotl:"el Coyote Viejo",Chalchiuhtlicue:"la señora de la falda de jade",Tecciztecatl:"el portador del caracol",Tlalocantecuhtli:"el señor del licor de la tierra",Tlaloc:"el señor del licor de la tierra",Mayahuel:"la fuerza de la luna",Xiuhtecuhtli:"el señor del fuego y del calor celeste",Mictlantecuhtli:"el señor del reposo y la quietud",Xochipilli:"el Hijo de las Flores",Pahtecatl:"el de las plantas curativas",Tezcatlipoca:"el espejo humeante","Tezcatlipoca Ixquimilli":"el espejo humeante",Tlazohteotl:"el generador del amor y del cariño","Xipe Totec":"el que cambia siempre de piel",Itzpapalotl:"la mariposa de obsidiana",Xolotl:"el Gemelo, perro del inframundo",Chalchiuhtotolin:"el guajolote de jade",Tonatiuh:"el que emana luz",Xochiquetzalli:"la hermosura que florece desde adentro",Centeotl:"el generador del sustento",Itztli:"Tezcatlipoca en la obsidiana obscura",Piltzintecuhtli:"el señor niño",Ixnextli:"la fuerza femenina que se proyecta",Chicomecoatl:"Siete Serpientes, esencia femenina del maíz",Itztlacoliuhqui:"el Cuchillo de Obsidiana",Ixcuinan:"la facultad de Tezcatlipoca en las señoras de edad madura",Chantico:"el calor femenino del hogar",Itztapaltotec:"con Xipe Totec, los cambios de piel de la tierra","Cuauhtli Ocelotl":"águila y ocelotl",Tlahuizcalpantecuhtli:"el señor de la casa del amanecer",Huitzilopochtli:"el colibrí zurdo",Yayauqui:"Tezcatlipoca negro, el espejo negro",Xilonen:"el maíz tierno, la madre de los jilotes",Ilamatecuhtli:"la señora de la dualidad","Teteo Inan":"la Tierra envejecida",Mixcoatl:"a quien se consagra la caza",Uiztocihuatl:"ligada a las mujeres de la sal",Uauantli:"El Rayado",Chalmecatecuhtli:""};
+/* Nombre en español junto al náhuatl: sale de tus documentos (Fanny, Anarely, Tabla 4, Cosmogónica §4, §6 y §8) y, desde el 29-dic-2026, del libro (pp.72–80) donde faltaba o había una descripción. Vacío = pendiente. */
+const EP={Cipactonal:"dios de los calendarios y la astrología",Oxomohco:"diosa de la adivinación, el tejido y las parteras",Ixquimilli:"",Yaotl:"el Enemigo",Tonacatecuhtli:"Señor de Nuestro Sustento",Tonacacihuatl:"la Señora de la energía femenina",Quetzalcoatl:"la Serpiente Hermosa",Tepeyolohtli:"el corazón de los montes",Huehuecoyotl:"el Coyote Viejo",Chalchiuhtlicue:"la señora de la falda de jade",Tecciztecatl:"el portador del caracol",Tlalocantecuhtli:"el señor del licor de la tierra",Tlaloc:"el señor del licor de la tierra",Mayahuel:"la fuerza de la Luna concentrada en los magueyes",Xiuhtecuhtli:"el señor del fuego y del calor celeste",Mictlantecuhtli:"el señor del reposo y la quietud",Xochipilli:"el Hijo de las Flores",Pahtecatl:"el de las plantas curativas",Tezcatlipoca:"el espejo humeante","Tezcatlipoca Ixquimilli":"el espejo humeante",Tlazohteotl:"el generador del amor y del cariño","Xipe Totec":"el que cambia siempre de piel",Itzpapalotl:"la mariposa de obsidiana",Xolotl:"el Gemelo, perro del inframundo",Chalchiuhtotolin:"el guajolote de jade",Tonatiuh:"el que emana luz",Xochiquetzalli:"lo hermoso en la naturaleza",Centeotl:"el generador del sustento",Itztli:"Tezcatlipoca en la obsidiana obscura",Piltzintecuhtli:"el señor niño",Ixnextli:"la del rostro cubierto con ceniza",Chicomecoatl:"Siete Serpientes, esencia femenina del maíz",Itztlacoliuhqui:"el Cuchillo de Obsidiana",Ixcuinan:"la madre que conoce por el rostro",Chantico:"la que está dentro del hogar",Itztapaltotec:"Nuestro Señor Laja","Cuauhtli Ocelotl":"águila y ocelotl",Tlahuizcalpantecuhtli:"el señor de la casa del amanecer",Huitzilopochtli:"el colibrí zurdo",Yayauqui:"Tezcatlipoca negro, el espejo negro",Xilonen:"el maíz tierno, la madre de los jilotes",Ilamatecuhtli:"la señora de la dualidad","Teteo Inan":"la madre de los elementos de la naturaleza",Mixcoatl:"la Serpiente Nebulosa",Uiztocihuatl:"la Señora de las Salinas",Uauantli:"El Rayado",Chalmecatecuhtli:"el Señor de Chalman",Metztli:"la Luna",Ehecatl:"el Viento",Tlaltecuhtli:"el señor de la Tierra",Ixtlilton:"el pequeño rostro negro","Citlalin i cue":"la de la falda de estrellas",Macuilxochitl:"Cinco Flor",Mictlancihuatl:"la Señora del lugar del reposo"};
 const RX=new RegExp([...Object.keys(GL),...Object.keys(EP),...Object.keys(LIT),...Object.keys(ALIAS)].sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|"),"g");
 function M(s){const seen=new Set(),r=[];(String(s).match(RX)||[]).forEach(k=>{const n=ALIAS[k]||k;if(!seen.has(n)){seen.add(n);r.push([k,n])}});return r}
 /* E(campo) → "Nombre, frase corta  ·  Nombre, frase corta" */
@@ -334,18 +340,19 @@ function text(v,o,man,full){
  const BK=new Set(),G=(b,sk)=>full?gl(b,sk,BK):"";
  const f=String(v.d).padStart(2,"0")+"/"+String(v.m).padStart(2,"0")+"/"+v.y+(v.min!=null?", "+((v.min/60|0)%12||12)+":"+String(v.min%60).padStart(2,"0")+(v.min<720?" am":" pm"):"");
  const l=["Yolohtl – Corazón: "+(v.nm||"—"),"Ihiyotl – Aliento: "+f+" · "+v.pl,""];
- l.push("Rumbo: "+o.rb.slice(0,4).join(", ")+(full?" — "+RBT[o.rb[0]]:""),"Tezcatlipoca – Espejo: "+E(o.rb[4])+G(o.rb[4]));
+ l.push(et("rumbo","Rumbo")+": "+o.rb.slice(0,4).join(", ")+(full?" — "+RBT[o.rb[0]]:""),"Tezcatlipoca – Espejo: "+E(o.rb[4])+G(o.rb[4]));
  l.push("");
- if(o.hasT){l.push("Momento: "+S[o.ms]+", "+TR[o.ms],"Hora: "+EB(FR[o.im][0])+(full?HG(o.im):""));if(o.um){l.push("Umbral: "+ms(o.um[0])+"  ↔  "+ms(o.um[1]));const i2=o.um[1]/4|0;if(full&&i2!=o.im)l.push("Hora del otro lado: "+EB(FR[i2][0])+HG(i2))}l.push("")}
+ if(o.hasT){l.push(et("momento","Momento")+": "+S[o.ms]+", "+TR[o.ms],et("hora","Hora")+": "+EB(FR[o.im][0])+(full?HG(o.im):""));if(o.um){l.push("Umbral: "+ms(o.um[0])+"  ↔  "+ms(o.um[1]));const i2=o.um[1]/4|0;if(full&&i2!=o.im)l.push(et("hora","Hora del otro lado")+": "+EB(FR[i2][0])+HG(i2))}l.push("")}
  const n=o.nem?o.nn:o.n,nz=o.nem?o.nzz:o.nz+1;
- l.push("Numeral del día: "+(n?n+", "+NU[n-1]+", "+NM[n-1]+(full?" — "+NUMT[n-1]:""):"pendiente de dictado"),"Signo del día: "+S[o.s]+", "+TR[o.s]+(full?" — Palabras clave: "+SIGK[o.s].join(", ")+"  ·  "+SIGT[o.s]:""),"Acompañante: "+E(AC[o.s])+G(AC[o.s]),"Pareja complementaria: "+PAR[S[o.s]]+", "+TR[S.indexOf(PAR[S[o.s]])],"");
- if(n){const d=SD[n-1];l.push("Tonalli – Día – Luz","Señor del día externo: "+E(d[0])+G(d[0]),"Animal volátil: "+VG(d[1],full),"Acompañante interno: "+E(d[2])+G(d[2]),"")}
+ if(n)l.splice(2,0,et("nombre","Nombre")+": "+NU[n-1]+" "+S[o.s]+" · "+may(NUE[n-1])+" "+TR[o.s]);
+ l.push(et("numeral","Numeral del día")+": "+(n?n+", "+NU[n-1]+", "+NUE[n-1]+", "+NM[n-1]+(full?" — "+NUMT[n-1]:""):"pendiente de dictado"),et("signo","Signo del día")+": "+S[o.s]+", "+TR[o.s]+(full?" — Palabras clave: "+SIGK[o.s].join(", ")+"  ·  "+SIGT[o.s]:""),et("acomp","Acompañante")+": "+E(AC[o.s])+G(AC[o.s]),et("pareja","Pareja complementaria")+": "+PAR[S[o.s]]+", "+TR[S.indexOf(PAR[S[o.s]])],"");
+ if(n){const d=SD[n-1];l.push("Tonalli – Día – Luz",et("sdia","Señor del día externo")+": "+E(d[0])+G(d[0]),et("volatil","Animal volátil")+": "+VG(d[1],full),et("acomp","Acompañante interno")+": "+E(d[2])+G(d[2]),"")}
  else l.push("Tonalli – Día – Luz","Señor del día: pendiente (se indexa al conocer el Numeral)","");
  l.push("Yohualli – Noche – Obscuridad");
- if(nz){const z=SN[nz-1];l.push("Señor de la noche: "+nz+", "+z[0]+", "+z[1]+G(z[0],z[1]),"Animal: "+z[2]+", "+ANI[z[2]]+(full?" — "+ANT[z[2]]:""))}else l.push("Señor de la noche: pendiente de dictado");
+ if(nz){const z=SN[nz-1];l.push(et("snoche","Señor de la noche")+": "+nz+", "+z[0]+", "+z[1]+G(z[0],z[1]),et("animal","Animal")+": "+z[2]+", "+ANI[z[2]]+(full?" — "+ANT[z[2]]:""))}else l.push("Señor de la noche: pendiente de dictado");
  l.push("");
- {const t=o.t0;if(o.nem)l.push("Trecena de días: sin definir (Nemontemi)","");else l.push("Trecena de días: Ce "+S[o.st]+", "+TR[o.st]+(full?" — "+TCT[t]+"  ·  "+TCD[t]:""),"Acompañante: "+E(TC[t])+G(TC[t]),"");if(o.nem)l.push("Cempohualli – Veintena: Nemontemi (día "+o.nd+" de 5), Completar lo que se ha vivido","Acompañante: —");else l.push("Cempohualli – Veintena: "+VE[o.v][0]+", "+VE[o.v][1]+" (veintena "+(o.v+1)+")"+(full?" — "+(nzv(VE[o.v][1])!=nzv(VTIT[o.v])?"El Libro la titula «"+VTIT[o.v]+"»  ·  ":"")+VT[o.v]:""),"Acompañante: "+E(VE[o.v][2])+G(VE[o.v][2]))}
- l.push("","Número anual: "+o.Nn+", "+NU[o.Nn-1]+", "+NM[o.Nn-1],"Xiuitl – Año: "+PO[o.P]+", "+TR[[7,12,17,2][o.P]]+(full?" — "+YRT[o.P][1]+"  ·  Resumen: "+YRT[o.P][2]:""),"Acompañante: "+E(TP[o.tb][o.row])+G(TP[o.tb][o.row]),"Acompañantes del portador (Libro): "+E(YRT[o.P][0])+G(YRT[o.P][0]),"","Tlalpilli – Atado de años: "+PO[o.tb]+", "+TR[[7,12,17,2][o.tb]]+" (Numeral 1)"+(full?" — "+(o.tb==o.P?"mismo texto del Año (arriba)":YRT[o.tb][1]+"  ·  Resumen: "+YRT[o.tb][2]):""),"Acompañante: "+E(TP[o.tb][0])+G(TP[o.tb][0]),"Acompañantes del portador (Libro): "+E(YRT[o.tb][0])+(o.tb==o.P?"":G(YRT[o.tb][0])));
+ {const t=o.t0;if(o.nem)l.push(et("trecena","Trecena de días")+": sin definir (Nemontemi)","");else l.push(et("trecena","Trecena de días")+": Ce "+S[o.st]+", Uno "+TR[o.st]+(full?" — "+TCT[t]+"  ·  "+TCD[t]:""),et("acomp","Acompañante")+": "+E(TC[t])+G(TC[t]),"");if(o.nem)l.push("Cempohualli – Veintena: Nemontemi (día "+o.nd+" de 5), Completar lo que se ha vivido",et("acomp","Acompañante")+": —");else l.push("Cempohualli – Veintena: "+VE[o.v][0]+", "+VE[o.v][1]+" (veintena "+(o.v+1)+")"+(full?" — "+(nzv(VE[o.v][1])!=nzv(VTIT[o.v])?"El Libro la titula «"+VTIT[o.v]+"»  ·  ":"")+VT[o.v]:""),et("acomp","Acompañante")+": "+E(VE[o.v][2])+G(VE[o.v][2]))}
+ l.push("",et("numeral","Número anual")+": "+o.Nn+", "+NU[o.Nn-1]+", "+NUE[o.Nn-1]+", "+NM[o.Nn-1],"Xiuitl – Año: "+PO[o.P]+", "+TR[[7,12,17,2][o.P]]+(full?" — "+YRT[o.P][1]+"  ·  Resumen: "+YRT[o.P][2]:""),et("acomp","Acompañante")+": "+E(TP[o.tb][o.row])+G(TP[o.tb][o.row]),et("acomp","Acompañantes del portador (Libro)")+": "+E(YRT[o.P][0])+G(YRT[o.P][0]),"","Tlalpilli – Atado de años: "+PO[o.tb]+", "+TR[[7,12,17,2][o.tb]]+" (Numeral 1)"+(full?" — "+(o.tb==o.P?"mismo texto del Año (arriba)":YRT[o.tb][1]+"  ·  Resumen: "+YRT[o.tb][2]):""),et("acomp","Acompañante")+": "+E(TP[o.tb][0])+G(TP[o.tb][0]),et("acomp","Acompañantes del portador (Libro)")+": "+E(YRT[o.tb][0])+(o.tb==o.P?"":G(YRT[o.tb][0])));
  if(o.notes.length){l.push("","Notas:");o.notes.forEach(x=>l.push("· "+x))}
  return l.join("\n")}
 /*UI*/
@@ -355,7 +362,7 @@ $("mm").innerHTML="<option value=''>Mes</option>"+MES.map((x,i)=>"<option value=
 let h="<option value=''>Año</option>";for(let a=new Date().getFullYear();a>=1900;a--)h+="<option>"+a+"</option>";$("yy").innerHTML=h})();
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 /* Ficha: convierte el mismo texto LT (el mismo que va al PDF) en grupos legibles. No calcula nada. */
-const GLAB=["Tezcatlipoca – Espejo","Hora","Hora del otro lado","Acompañante","Acompañante interno","Señor del día externo","Animal volátil","Señor de la noche","Animal","Numeral del día","Signo del día","Rumbo","Trecena de días","Cempohualli – Veintena","Xiuitl – Año","Tlalpilli – Atado de años","Acompañantes del portador (Libro)"];
+const GLAB=["Tezcatlipoca – Espejo",et("hora","Hora"),et("hora","Hora del otro lado"),et("acomp","Acompañante"),et("acomp","Acompañante interno"),et("sdia","Señor del día externo"),et("volatil","Animal volátil"),et("snoche","Señor de la noche"),et("animal","Animal"),et("numeral","Numeral del día"),et("signo","Signo del día"),et("rumbo","Rumbo"),et("trecena","Trecena de días"),"Cempohualli – Veintena","Xiuitl – Año","Tlalpilli – Atado de años",et("acomp","Acompañantes del portador (Libro)")];
 function dd(l,x){const i=GLAB.includes(l)?x.indexOf(" — "):-1;if(i<0)return esc(x);
  return esc(x.slice(0,i))+x.slice(i+3).split("  ·  ").map(s=>"<small class=gl>"+esc(s)+"</small>").join("")}
 function ficha(t){
@@ -373,12 +380,12 @@ function ficha(t){
 function strips(o){
  let h="";
  if(o.hasT){h+="<h2>Mapa del Ihiyotl · tu día de 24 h</h2><div class=strip>";
-  for(let i=0;i<20;i++)h+="<div class='"+(i==o.im?"on":"")+"' title='"+IM[i]+"' style='flex:1'>"+(i+1)+"</div>";
+  for(let i=0;i<20;i++)h+="<div class='"+(i==o.im?"on":"")+"' title='"+IM[i]+", "+EP[IM[i]]+"' style='flex:1'>"+(i+1)+"</div>";
   h+="</div><div class=strip>";
-  for(let j=0;j<4;j++){const g=o.im*4+j;h+="<div class='"+(g==o.g||(o.um&&g==o.um[1])?"on":"")+"' style='flex:1;padding:2px'>"+S[g%20]+"</div>"}
+  for(let j=0;j<4;j++){const g=o.im*4+j;h+="<div class='"+(g==o.g||(o.um&&g==o.um[1])?"on":"")+"' style='flex:1;padding:4px 2px'><span>"+S[g%20]+"<br>"+TR[g%20]+"</span></div>"}
   h+="</div>"}
  h+="<h2>Mapa del Ihiyotl · tu lugar en el año</h2><div class=strip>";
- for(let i=0;i<18;i++)h+="<div class='"+(!o.nem&&i==o.v?"on":"")+"' title='"+VE[i][0]+"' style='flex:20'>"+(i+1)+"</div>";
+ for(let i=0;i<18;i++)h+="<div class='"+(!o.nem&&i==o.v?"on":"")+"' title='"+VE[i][0]+", "+VE[i][1]+"' style='flex:20'>"+(i+1)+"</div>";
  return h+"<div class='"+(o.nem?"on":"")+"' title='Nemontemi' style='flex:5'>N</div></div>"}
 /* ═══ PDF · pensado para imprimir ═══
    Fondo blanco (cero tinta de relleno) · un solo tono de oro oscuro · Times estándar de jsPDF (sin fuentes incrustadas)
@@ -396,7 +403,7 @@ function buildPdf(J,txt,img){
   need=h=>{if(y+h>BOT)pg()};
 
  /* ── Parseo: mismo criterio que ficha() ── */
- const GLAB=["Tezcatlipoca – Espejo","Hora","Hora del otro lado","Acompañante","Acompañante interno","Señor del día externo","Animal volátil","Señor de la noche","Animal","Numeral del día","Signo del día","Rumbo","Trecena de días","Cempohualli – Veintena","Xiuitl – Año","Tlalpilli – Atado de años","Acompañantes del portador (Libro)"],gs=[];let g=null;
+ const gs=[];let g=null;
  String(txt).replace(/↔/g,"/").replace(/−/g,"-").split("\n").forEach(l=>{
   if(!l.trim()){g=null;return}
   if(l.startsWith("— "))return;
@@ -417,9 +424,9 @@ function buildPdf(J,txt,img){
  /* ── Identidad: nombre y aliento, centrados ── */
  const id=gs.length&&!gs[0].h?gs.shift():null;
  if(id){id.r.forEach((r,i)=>{
-   fnt("normal",7.5,ORO);trk(r[0].toUpperCase(),PW/2,y,1.4,"c");y+=LH(i?11:17)*.82;
-   if(i==0)fnt("normal",17,TINTA);else fnt("normal",11,GRIS);
-   d.splitTextToSize(r[1],X2-M).forEach(s=>{d.text(s,PW/2,y,{align:"center"});y+=LH(i?11:17)});y+=2.2});
+   fnt("normal",7.5,ORO);const no=r[0]==et("nombre","Nombre"),z=i==0?17:no?15:11;trk(r[0].toUpperCase(),PW/2,y,1.4,"c");y+=LH(z)*.82;
+   if(i==0||no)fnt("normal",z,TINTA);else fnt("normal",z,GRIS);
+   d.splitTextToSize(r[1],X2-M).forEach(s=>{d.text(s,PW/2,y,{align:"center"});y+=LH(z)});y+=2.2});
   y+=1;dc(ORO);d.setLineWidth(.2);d.line(PW/2-14,y,PW/2+14,y);y+=8}
 
  /* ── Fila: etiqueta | valor + glosa ── */
@@ -460,7 +467,7 @@ function simpleTxt(v,o){
  const l=[];
  for(const x of text(v,o,{},false).split("\n")){
   if(x=="Notas:")break;
-  if(x.startsWith("Acompañantes del portador"))continue;
+  if(x.includes("Acompañantes del portador (Libro): "))continue;
   l.push(x.replace(/ \(trad\. literal\)/g,""))}
  while(l.length&&!l[l.length-1])l.pop();
  if(o.notes.some(n=>n.startsWith("Horario de verano vigente")))l.push("","· Hora ajustada por horario de verano (1 hora menos que la del reloj).");
@@ -485,8 +492,8 @@ function buildSimple(J,txt,img){
   fnt("normal",18,TINTA);trk("TONALPOHUALLI",PW/2,y,3.2,"c");y+=5.6;
   fnt("italic",10,ORO);d.text("Mapa del Ihiyotl",PW/2,y,{align:"center"});y+=3.5;
   if(img){let w=k.sello,h=w*img.h/img.w;if(h>k.sello){h=k.sello;w=h*img.w/img.h}d.addImage(img.u,"PNG",(PW-w)/2,y,w,h);y+=h+6}else y+=4;
-  if(id)id.r.forEach((r,i)=>{fnt("normal",7,ORO);trk(r[0].toUpperCase(),PW/2,y,1.3,"c");y+=i?4.4:6;
-    fnt("normal",i?10.5:16,i?GRIS:TINTA);d.text(r[1],PW/2,y,{align:"center"});y+=i?5:5.4});
+  if(id)id.r.forEach((r,i)=>{fnt("normal",7,ORO);const no=r[0]==et("nombre","Nombre");trk(r[0].toUpperCase(),PW/2,y,1.3,"c");y+=i?no?5.4:4.4:6;
+    fnt("normal",i?no?14:10.5:16,i&&!no?GRIS:TINTA);d.text(r[1],PW/2,y,{align:"center"});y+=i?5:5.4});
   dc(ORO);d.setLineWidth(.2);d.line(PW/2-14,y,PW/2+14,y);y+=k.gap;
   gs.forEach(G=>{
    if(G.h){need(18);fnt("normal",8,ORO);trk(G.h.toUpperCase(),M,y+2.4,1.3);y+=4.4;dc(ORO);d.setLineWidth(.3);d.line(M,y,X2,y);y+=1.2}
@@ -503,7 +510,7 @@ function buildSimple(J,txt,img){
    fnt("normal",8,GRIS);d.text("Tu interpretación y tu Amoxtli completo: WhatsApp +52 56 4344 0676 · TikTok @ferugaldemx",PW/2,PH-9.8,{align:"center"})}
   return d};
  let d;
- for(const k of [{sello:34,fs:10.5,lh:1.3,pad:2.8,gap:5},{sello:30,fs:10,lh:1.25,pad:2.2,gap:3.6},{sello:24,fs:9.5,lh:1.2,pad:1.7,gap:2.6},{sello:20,fs:9,lh:1.16,pad:1.2,gap:1.8}]){d=paint(k);if(d.getNumberOfPages()==1)break}
+ for(const k of [{sello:34,fs:10.5,lh:1.3,pad:2.8,gap:5},{sello:30,fs:10,lh:1.25,pad:2.2,gap:3.6},{sello:24,fs:9.5,lh:1.2,pad:1.7,gap:2.6},{sello:32,fs:9,lh:1.16,pad:1.2,gap:1.8},{sello:26,fs:9,lh:1.16,pad:1.2,gap:1.8},{sello:20,fs:9,lh:1.16,pad:1.2,gap:1.8}]){d=paint(k);if(d.getNumberOfPages()==1)break}
  return d}
 const nomArch=(n,suf)=>"Tonalpohualli_"+(String(n||"").normalize("NFD").replace(/[̀-ͯ]/g,"").trim().replace(/[^A-Za-z0-9]+/g,"_")||"sin_nombre")+suf+".pdf";
 function pdf(sencillo){const J=window.jspdf;if(!J){alert("No se pudo cargar el generador de PDF. Revisa tu conexión.");return}
