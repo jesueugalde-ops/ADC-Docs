@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08080A">
+<title>Tonalpohualli · Mazatl Xamayari</title>
+<meta name="description" content="Reloj, mecanismo y calculadora del Tonalpohualli en una sola página, con la correlación de Arturo Meza.">
+<meta name="apple-mobile-web-app-title" content="Tonalpohualli">
+<link rel="icon" href="img/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png?v=2">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta property="og:site_name" content="Tonalpohualli · Mazatl Xamayari">
+<meta property="og:title" content="Tonalpohualli: reloj, mecanismo y calculadora">
+<meta property="og:description" content="La cuenta del tiempo en vivo y tu propio Tonalpohualli, con la correlación de Arturo Meza.">
+<meta property="og:image" content="https://jesueugalde-ops.github.io/ADC-Docs/img/og-tonalpohualli.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ═══ TOKENS ═══ */
+:root{
+  color-scheme:dark;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --abismo:#030304;--negro-deep:#060608;--negro:#08080A;--negro-suave:#0D0D10;
+  --oro:#C9A84C;--oro-vivo:#E8C97A;--oro-puro:#FFE08A;
+  --oro-borde:rgba(201,168,76,.18);--oro-borde-med:rgba(201,168,76,.38);
+  --blanco:#F6F6F2;--gris-cl:#BBBBBB;--gris:#8E8E8A;--riesgo:#D96666;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Montserrat',system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);--t-fast:.3s var(--ease);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);font-size:16px}
+[hidden]{display:none!important}
+body{background:var(--negro);color:var(--blanco);font-family:var(--sans);font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums;position:relative;overflow-x:hidden;overflow-x:clip}
+/* Aura dorada continua */
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle at 50% 0%,rgba(201,168,76,.07) 0%,transparent 70%);pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:940px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-right,0px)) 40px max(18px,env(safe-area-inset-left,0px))}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--negro-deep)}::-webkit-scrollbar-thumb{background:var(--oro-borde);border-radius:4px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--oro-puro);outline-offset:3px}
+
+/* Línea de progreso dorada */
+.progreso{position:fixed;top:0;left:0;right:0;height:2px;z-index:1000;pointer-events:none;
+  background:linear-gradient(90deg,var(--oro),var(--oro-vivo) 70%,var(--oro-puro));
+  box-shadow:0 0 10px rgba(232,201,122,.45);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+
+/* ═══ PIE ═══ */
+.foot{position:relative;margin-top:clamp(64px,9vw,96px);padding:44px 0 12px;text-align:center}
+.foot::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--oro-borde-med),transparent)}
+.foot::after{content:'';position:absolute;top:-4px;left:50%;width:8px;height:8px;transform:translateX(-50%) rotate(45deg);background:var(--negro-deep);border:1px solid var(--oro)}
+.venado{display:block;margin:0 auto 18px;height:120px;width:auto;filter:drop-shadow(0 0 22px rgba(201,168,76,.2))}
+.sig{font-family:var(--serif);font-style:italic;font-weight:400;font-size:24px;line-height:1.2;color:var(--oro-vivo)}
+
+
+/* ═══ UNIÓN DE LAS TRES PARTES ═══ */
+.t-base{max-width:716px;margin:0 auto}
+.parte{position:relative;scroll-margin-top:env(safe-area-inset-top,0px)}
+.parte+.parte{margin-top:clamp(64px,9vw,110px)}
+.parte+.parte::before{content:'';position:absolute;top:0;left:50%;width:min(100vw - 36px,904px);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--oro-borde-med),transparent)}
+.parte+.parte::after{content:'';position:absolute;top:-4px;left:50%;width:8px;height:8px;transform:translateX(-50%) rotate(45deg);background:var(--negro-deep);border:1px solid var(--oro)}
+.ir{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 26px;margin-top:22px}
+.ir a{display:inline-flex;align-items:center;min-height:44px;font:italic 400 20px/1.2 var(--serif);color:var(--oro-vivo);text-decoration:underline;text-decoration-color:var(--oro-borde-med);text-underline-offset:6px;transition:color var(--t-fast)}
+.ir a:hover{color:var(--blanco)}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@keyframes dibuja{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
+@keyframes aparece{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes latido{0%{transform:scale(2);opacity:1}100%{transform:scale(1);opacity:.85}}
+@keyframes pop{0%{transform:scale(.25);opacity:0}60%{opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes respira{0%,100%{stroke-opacity:.55}50%{stroke-opacity:1}}
+@keyframes cambia{0%{opacity:0;transform:scale(.88) rotate(-2deg);filter:brightness(1.7)}100%{opacity:1;transform:none;filter:none}}
+/* ═══ RELOJ Y CALCULADORA (.t-base) ═══ */
+.t-base .hero{text-align:center;padding:clamp(44px,8vw,84px) 0 clamp(36px,6vw,56px)}
+.t-base .cal{display:block;margin:0 auto 30px;width:min(190px,48%);filter:drop-shadow(0 0 28px rgba(201,168,76,.28))}
+.t-base .eyebrow{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(18px,1.2vw + 12px,21px);line-height:1;letter-spacing:.2px;color:var(--oro);margin-bottom:20px;display:flex;align-items:center;justify-content:center;gap:12px}
+.t-base .eyebrow::before,.t-base .eyebrow::after{content:'';width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--oro))}
+.t-base .eyebrow::after{transform:scaleX(-1)}
+.t-base .h1{font-family:var(--serif);font-weight:300;font-size:clamp(40px,7.4vw,66px);line-height:1.05;letter-spacing:-.5px;margin-bottom:28px;text-wrap:balance}
+.t-base .h1 em{font-style:italic;font-weight:400;color:var(--oro-vivo)}
+.t-base .linea{width:min(220px,50%);height:1px;margin:0 auto 28px;background:linear-gradient(90deg,transparent,var(--oro-vivo),transparent);box-shadow:0 0 14px rgba(232,201,122,.5);transform-origin:center;animation:dibuja 1.4s .3s var(--ease) both}
+.t-base .promesa{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(21px,1.6vw + 14px,25px);line-height:1.35;color:var(--oro-vivo);max-width:540px;margin:0 auto;text-wrap:balance}
+.t-base .intro{font-family:var(--serif);font-weight:300;font-size:clamp(19px,1vw + 14px,21px);line-height:1.7;color:var(--gris-cl);max-width:620px;margin:18px auto 0;text-wrap:pretty}
+.t-base .card{position:relative;background:linear-gradient(180deg,rgba(232,201,122,.05),rgba(20,20,25,.5) 45%);border:1px solid rgba(201,168,76,.16);border-radius:16px;padding:clamp(24px,4.5vw,44px);backdrop-filter:blur(16px)}
+.t-base .card::before{content:'';position:absolute;top:0;left:clamp(24px,4.5vw,44px);width:120px;height:1px;background:linear-gradient(90deg,var(--oro-vivo),transparent)}
+.t-base .card+.card{margin-top:16px}
+.t-base .g{display:grid;grid-template-columns:1fr 1fr;gap:26px 20px}
+.t-base .full{grid-column:1/-1}
+.t-base label{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:19px;line-height:1.25;color:var(--oro);margin-bottom:9px}
+.t-base input,.t-base select{font:300 16px/1.4 var(--sans);width:100%;min-height:50px;padding:12px 16px;background:rgba(3,3,4,.55);color:var(--blanco);border:1px solid var(--oro-borde);border-radius:10px;transition:border-color var(--t-fast),background var(--t-fast)}
+.t-base input::placeholder{color:var(--gris);opacity:1}
+.t-base input:hover,.t-base select:hover{border-color:var(--oro-borde-med)}
+.t-base input:focus,.t-base select:focus{border-color:var(--oro-vivo);background:rgba(3,3,4,.8)}
+.t-base select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:42px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23C9A84C' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 16px center}
+.t-base option{background:var(--negro-suave);color:var(--blanco)}
+.t-base .fecha{display:grid;grid-template-columns:1fr 1.6fr 1.2fr;gap:10px}
+.t-base .fecha select{padding-left:14px;padding-right:34px;background-position:right 12px center}
+.t-base select{text-overflow:ellipsis}
+.t-base .chk{display:flex;gap:12px;align-items:flex-start}
+.t-base .chk input{width:18px;min-height:0;height:18px;margin-top:4px;flex:none;accent-color:var(--oro)}
+.t-base .chk label{font-family:var(--sans);font-style:normal;font-weight:300;font-size:14.5px;line-height:1.6;color:var(--gris-cl);margin:0;cursor:pointer}
+.t-base .acciones{display:flex;justify-content:center;margin-top:6px}
+.t-base .cta-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:18px 44px;background:linear-gradient(135deg,var(--oro-vivo) 0%,var(--oro) 100%);color:#0A0806;font:600 12px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-align:center;text-decoration:none;border-radius:999px;box-shadow:0 10px 30px rgba(201,168,76,.22);transition:transform var(--t-fast),box-shadow var(--t-fast);cursor:pointer;border:none}
+.t-base .cta-btn:hover{transform:translateY(-3px);box-shadow:0 16px 44px rgba(201,168,76,.38)}
+.t-base .btn-secundario{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;background:transparent;color:var(--oro-vivo);border:1px solid var(--oro-borde-med);padding:13px 28px;font:500 11px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-align:center;text-decoration:none;border-radius:999px;cursor:pointer;transition:background var(--t-fast),border-color var(--t-fast),color var(--t-fast)}
+.t-base .btn-secundario:hover{background:rgba(201,168,76,.10);border-color:var(--oro);color:var(--blanco)}
+.t-base .salida{margin-top:clamp(52px,8vw,88px)}
+.t-base .salida.nuevo>*{animation:aparece .55s var(--ease) both}
+.t-base .salida>h2.tit{display:block;text-align:center;font-family:var(--serif);font-style:normal;font-weight:300;font-size:clamp(38px,6vw,54px);line-height:1.05;letter-spacing:-.5px;color:var(--blanco);margin:0 0 36px}
+.t-base .salida>h2.tit::before{display:none}
+.t-base .salida>h2.tit::after{content:'';display:block;width:96px;height:1px;margin:20px auto 0;background:linear-gradient(90deg,transparent,var(--oro-vivo),transparent)}
+.t-base h2{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(20px,1.2vw + 14px,23px);line-height:1.2;color:var(--oro);margin:52px 0 14px}
+.t-base h2::before{content:'';flex:none;width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--oro))}
+.t-base .tonal{display:block;margin:6px auto 44px;width:min(300px,80%);height:auto;border:1px solid var(--oro-borde-med);border-radius:10px;outline:1px solid var(--oro-borde);outline-offset:8px}
+.t-base .grupo+.grupo{margin-top:34px}
+.t-base .grupo h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:23px;line-height:1.2;color:var(--oro-vivo);margin-bottom:4px}
+.t-base .fila{display:grid;grid-template-columns:minmax(150px,.62fr) 1.5fr;column-gap:28px;align-items:baseline;padding:15px 0;background:linear-gradient(90deg,rgba(201,168,76,.22),transparent 75%) bottom/100% 1px no-repeat}
+.t-base .fila dt{font:400 13.5px/1.5 var(--sans);letter-spacing:.02em;color:var(--gris)}
+.t-base .fila dd{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.4;color:var(--blanco);overflow-wrap:anywhere;font-variant-numeric:lining-nums}
+.t-base .grupo.uno .fila dd{font-size:24px}
+.t-base .fila dd .gl{display:block;margin-top:6px;font:300 14.5px/1.55 var(--sans);color:var(--gris-cl)}
+.t-base .fila dd .gl+.gl{margin-top:4px}
+.t-base .nota-lista{list-style:none;margin-top:6px}
+.t-base .nota-lista li{position:relative;padding:14px 0 14px 28px;font:300 14.5px/1.7 var(--sans);color:var(--gris-cl);background:linear-gradient(90deg,rgba(201,168,76,.2),transparent 80%) bottom/100% 1px no-repeat}
+.t-base .nota-lista li::before{content:'';position:absolute;left:4px;top:24px;width:6px;height:6px;transform:rotate(45deg);background:var(--oro)}
+.t-base .strip{display:flex;gap:3px;margin:6px 0}
+.t-base .strip div{flex:1;min-width:0;background:rgba(201,168,76,.05);border:1px solid var(--oro-borde);border-radius:4px;min-height:36px;font:500 10.5px/1.15 var(--sans);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--gris-cl);overflow:hidden;overflow-wrap:anywhere}
+.t-base .strip div[title=Nemontemi]{flex:none;min-width:26px}
+.t-base .strip .on{background:linear-gradient(135deg,var(--oro-vivo),var(--oro));border-color:var(--oro-vivo);color:#0A0806;font-weight:600;box-shadow:0 0 14px rgba(232,201,122,.35)}
+.t-base .btns{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:52px}
+.t-base .btns>*{width:100%;max-width:440px}
+.t-base .nota{font:300 12.5px/1.7 var(--sans);color:var(--gris);text-align:center;max-width:52ch;margin:22px auto 0}
+.t-base .warn{font-family:var(--serif);font-style:italic;font-weight:400;font-size:20px;line-height:1.45;color:var(--riesgo);text-align:center;margin-top:24px}
+.t-base .card .warn{margin-top:0}
+@media(max-width:560px){
+.t-base .g{grid-template-columns:1fr;gap:24px}
+.t-base .fecha{grid-template-columns:1fr 1.5fr 1.2fr;gap:8px}
+.t-base input,.t-base select{padding-left:13px}
+.t-base .fecha select{padding-left:12px;padding-right:30px;background-position:right 10px center}
+.t-base .fila{grid-template-columns:1fr;row-gap:2px;padding:14px 0}
+.t-base .grupo.uno .fila dd{font-size:22px}
+.t-base .cta-btn{width:100%;padding:16px 22px;font-size:11px;letter-spacing:.14em}
+.t-base .acciones .cta-btn{max-width:none}
+.t-base .strip div{font-size:9.5px;min-height:34px}
+}
+@media(prefers-reduced-motion:reduce){
+.t-base *,.t-base *::before,.t-base *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+.t-base .card.cr{padding:clamp(10px,2.5vw,32px) clamp(6px,2.5vw,32px) clamp(24px,4.5vw,44px)}
+.t-base .reloj{position:relative;max-width:600px;margin:0 auto;container-type:inline-size}
+.t-base .reloj svg{display:block;width:100%;height:auto;overflow:visible}
+.t-base .im{fill:rgba(201,168,76,.07);stroke:var(--oro-borde);stroke-width:1;transition:fill .6s var(--ease),stroke .6s var(--ease)}
+.t-base .im.on{fill:var(--oro-vivo);stroke:var(--oro-puro)}
+.t-base .mo{fill:rgba(201,168,76,.14);cursor:pointer;transition:fill .5s var(--ease)}
+.t-base .mo:hover{fill:rgba(255,224,138,.38)}
+.t-base .mo.on{fill:rgba(255,224,138,.5)}
+.t-base .mo.pv{fill:rgba(255,224,138,.6);stroke:var(--oro-puro);stroke-width:1.2}
+.t-base .mi{pointer-events:none;opacity:.88}
+.t-base .mo.on+.mi{opacity:0}
+.t-base .imn{font:500 12px var(--sans);fill:var(--gris-cl);text-anchor:middle;dominant-baseline:central;transition:fill .6s var(--ease)}
+.t-base .imn.on{fill:#0A0806;font-weight:600}
+.t-base .imt{pointer-events:none}
+.t-base .imp{fill:rgba(6,5,4,.8);stroke:var(--oro-borde-med);stroke-width:.8;transition:stroke .6s var(--ease),fill .6s var(--ease)}
+.t-base .imp.on{stroke:#0A0806;stroke-width:1.4;fill:rgba(6,5,4,.92)}
+.t-base .tk{stroke:var(--oro-borde-med);stroke-width:1}
+.t-base .hl{font:italic 500 21px var(--serif);fill:var(--oro-vivo);text-anchor:middle;dominant-baseline:central}
+.t-base .ancla{fill:var(--oro-puro)}
+.t-base .aguja{stroke:var(--oro-puro);stroke-width:2.5;stroke-linecap:round;filter:drop-shadow(0 0 5px rgba(255,224,138,.8))}
+.t-base .pivote{fill:var(--oro-puro)}
+.t-base .pista{fill:none;stroke:var(--oro-borde);stroke-width:1.5}
+.t-base .carga{fill:none;stroke:var(--oro-vivo);stroke-width:2;stroke-linecap:round;opacity:.75;filter:drop-shadow(0 0 4px rgba(232,201,122,.6))}
+.t-base .chp{fill:var(--oro-puro);filter:drop-shadow(0 0 5px rgba(255,224,138,.9));transform-box:fill-box;transform-origin:center;animation:latido 1s ease-out infinite}
+.t-base #lente{pointer-events:none}
+.t-base #lente .halo{fill:none;stroke:var(--oro-puro);stroke-width:2;filter:drop-shadow(0 0 8px rgba(255,224,138,.85));animation:respira 3.2s ease-in-out infinite}
+.t-base #lente .fondo{fill:var(--negro-deep)}
+.t-base #lente .cuerpo{transform-box:fill-box;transform-origin:center}
+.t-base #lente.pop .cuerpo{animation:pop .75s cubic-bezier(.3,1.5,.5,1) both}
+.t-base .centro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 17%;pointer-events:none}
+.t-base .cpar{display:flex;align-items:center;justify-content:center;gap:2.6cqw;margin-bottom:2.2cqw}
+.t-base .cpar .cimg{margin-bottom:0}
+.t-base .cimg{position:relative;width:18cqw;height:18cqw;width:min(18cqw,110px);height:min(18cqw,110px);flex:none;display:flex;align-items:center;justify-content:center;margin-bottom:2.2cqw;border:1px solid var(--oro-borde-med);border-radius:10px;outline:1px solid var(--oro-borde);outline-offset:4px;background:rgba(3,3,4,.55);overflow:hidden;box-shadow:0 0 26px rgba(201,168,76,.16)}
+.t-base .cimg img{display:block;width:100%;height:100%;object-fit:contain}
+.t-base .cimg img[hidden]{display:none}
+.t-base .cimg.imi{width:23cqw;height:18cqw;width:min(23cqw,138px);height:min(18cqw,110px)}
+.t-base .cimg .cn{font:300 clamp(28px,9cqw,52px)/1 var(--serif);color:var(--oro);opacity:.8}
+.t-base .cimg.cambia{animation:cambia .7s var(--ease) both}
+.t-base .hora{font:300 clamp(24px,7.4cqw,46px)/1 var(--serif);letter-spacing:.5px;font-variant-numeric:tabular-nums lining-nums;color:var(--blanco)}
+.t-base .centro .k{font:400 clamp(9.5px,1.9cqw,11.5px)/1.3 var(--sans);color:var(--gris);margin-top:2.2cqw}
+.t-base .centro .v{font:400 clamp(14px,3.8cqw,23px)/1.15 var(--serif);color:var(--oro-vivo);text-wrap:balance}
+.t-base .centro .es{display:block;font:italic 400 clamp(11.5px,2.7cqw,16px)/1.2 var(--serif);color:var(--gris-cl);margin-top:2px}
+.t-base .centro .pvw{color:var(--oro-puro)}
+.t-base .reloj-nota{font:300 12.5px/1.7 var(--sans);color:var(--gris);text-align:center;max-width:56ch;margin:18px auto 0}
+@container (max-width:420px){
+.t-base .centro{padding:0 14%}
+.t-base .centro .k{display:none}
+.t-base .centro.pv #cmk{display:block;margin-top:0;margin-bottom:2px}
+.t-base .cpar{margin-bottom:1.8cqw;gap:2cqw}
+.t-base .cimg{outline:none}
+.t-base .centro .v{font-size:clamp(12.5px,3.9cqw,16px)}
+.t-base .centro .v+.v{margin-top:2px}
+}
+.t-base path.im{fill:#06525F;stroke:#19D3E6}
+.t-base path.im:nth-of-type(2n){fill:#7E1710;stroke:#FF6A1B}
+.t-base path.mo{fill:#B45309}
+.t-base path.mo:nth-of-type(2n){fill:#7A4E00}
+.t-base path.im.on{fill:#FFD83D;stroke:#FFF6C2;filter:drop-shadow(0 0 10px #FFC21A)}
+.t-base path.mo.on,.t-base path.mo.pv{fill:#FFF0A8}
+.t-base .pista{stroke:#FF6A1B;stroke-width:3;filter:drop-shadow(0 0 6px #FF6A1B)}
+.t-base .aguja{stroke:#FFF0A8;stroke-width:3.5;filter:drop-shadow(0 0 8px #FFC21A)}
+.t-base .carga{stroke:#19D3E6;opacity:1;stroke-width:3.5;filter:drop-shadow(0 0 8px #19D3E6)}
+.t-base .chp{fill:#BFF8FF;filter:drop-shadow(0 0 9px #19D3E6)}
+.t-base #lente .halo{stroke:#FFD83D;stroke-width:3;filter:drop-shadow(0 0 11px #FF8A1E)}
+.t-base .tk{stroke:#FFC21A;stroke-width:2}
+.t-base .hl{fill:#FFD83D}
+.t-base path.im.on{fill:#3EE6F5;stroke:#D8FBFF;filter:drop-shadow(0 0 10px #19D3E6)}
+.t-base path.mo.on,.t-base path.mo.pv{fill:#D8FBFF}
+.t-base .pista{stroke:#3EE6F5;opacity:.45;filter:drop-shadow(0 0 6px #19D3E6)}
+.t-base .aguja{stroke:#D8FBFF;filter:drop-shadow(0 0 8px #19D3E6)}
+.t-base #mano .pivote{fill:#3EE6F5}
+.t-base .carga{stroke:#3EE6F5;filter:drop-shadow(0 0 8px #19D3E6)}
+.t-base .chp{fill:#D8FBFF;filter:drop-shadow(0 0 9px #19D3E6)}
+.t-base #lente .halo{stroke:#3EE6F5;filter:drop-shadow(0 0 11px #19D3E6)}
+.t-base .ancla{fill:#3EE6F5;filter:drop-shadow(0 0 6px #19D3E6)}
+/* ═══ MECANISMO (.t-mec) ═══ */
+.t-mec *,.t-mec *::before,.t-mec *::after{margin:0;padding:0;box-sizing:border-box;min-width:0}
+.t-mec [hidden]{display:none!important}
+.t-mec *{font-variant-numeric:lining-nums!important}
+.t-mec #lee em,.t-mec #cuando{font-variant-numeric:lining-nums tabular-nums!important}
+.t-mec a{color:var(--oro-vivo)}
+.t-mec :focus-visible{outline:2px solid var(--oro-puro);outline-offset:3px}
+.t-mec .hero{text-align:center;padding:clamp(40px,7vw,76px) 0 clamp(28px,5vw,46px)}
+.t-mec .eyebrow{font:italic 400 clamp(18px,1.2vw + 12px,21px)/1 var(--serif);letter-spacing:.2px;color:var(--oro);margin-bottom:20px;display:flex;align-items:center;justify-content:center;gap:12px}
+.t-mec .eyebrow::before,.t-mec .eyebrow::after{content:'';width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--oro))}
+.t-mec .eyebrow::after{transform:scaleX(-1)}
+.t-mec .h1{font:300 clamp(38px,7vw,66px)/1.05 var(--serif);letter-spacing:-.5px;text-wrap:balance}
+.t-mec .h1 em{font-style:italic;font-weight:400;color:var(--oro-vivo)}
+.t-mec .sub{font:300 clamp(21px,1.6vw + 15px,28px)/1.3 var(--serif);color:var(--gris-cl);margin-top:12px}
+.t-mec .linea{width:min(220px,50%);height:1px;margin:26px auto 24px;background:linear-gradient(90deg,transparent,var(--oro-vivo),transparent);box-shadow:0 0 14px rgba(232,201,122,.5)}
+.t-mec .promesa{font:italic 400 clamp(20px,1.6vw + 13px,25px)/1.35 var(--serif);color:var(--oro-vivo);text-wrap:balance}
+.t-mec .card{position:relative;background:linear-gradient(180deg,rgba(232,201,122,.05),rgba(20,20,25,.5) 45%);border:1px solid rgba(201,168,76,.16);border-radius:16px;padding:clamp(12px,2.6vw,30px) clamp(8px,2.6vw,30px) clamp(24px,4vw,36px)}
+.t-mec .card::before{content:'';position:absolute;top:0;left:clamp(24px,4.5vw,44px);width:120px;height:1px;background:linear-gradient(90deg,var(--oro-vivo),transparent)}
+.t-mec .fila{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.t-mec button{font:500 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;min-height:46px;padding:12px 22px;color:var(--oro-vivo);background:transparent;border:1px solid var(--oro-borde-med);border-radius:999px;cursor:pointer;transition:background var(--t-fast),border-color var(--t-fast),color var(--t-fast)}
+.t-mec button:hover{background:rgba(201,168,76,.10);border-color:var(--oro);color:var(--blanco)}
+.t-mec button:disabled{opacity:.45;cursor:default}
+.t-mec button.cta,.t-mec button[aria-pressed=true]:not(.l){background:linear-gradient(135deg,var(--oro-vivo),var(--oro));color:#0A0806;border-color:transparent;font-weight:600}
+.t-mec label{display:block;font:italic 400 19px/1.25 var(--serif);color:var(--oro)}
+.t-mec input,.t-mec select{display:block;margin-top:8px;font:300 16px/1.4 var(--sans);width:100%;min-height:50px;padding:12px 16px;background:rgba(3,3,4,.55);color:var(--blanco);border:1px solid var(--oro-borde);border-radius:10px}
+.t-mec input:hover,.t-mec select:hover{border-color:var(--oro-borde-med)}
+.t-mec option{background:#0D0D10}
+.t-mec .nota{font-size:14px;color:var(--gris)}
+@media (prefers-reduced-motion:reduce){
+.t-mec *,.t-mec *::before,.t-mec *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+.t-mec .marco{max-width:min(100%,86vh);margin:0 auto}
+.t-mec .marco.cerca{max-width:none;height:min(82vh,900px);overflow:auto;border:1px solid var(--oro-borde);border-radius:12px;background:var(--negro-deep);cursor:grab;scrollbar-width:thin;scrollbar-color:var(--oro) transparent}
+.t-mec .marco.jala{cursor:grabbing;user-select:none}
+.t-mec #piedra{display:block;width:100%;height:auto}
+.t-mec .cerca #piedra{max-width:none;margin:0 auto}
+.t-mec #piedra text{font-family:var(--serif);font-weight:600;fill:#E4DCC8;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.t-mec #piedra .rueda{cursor:pointer;transition:opacity .35s}
+.t-mec .cerca #piedra .rueda{cursor:inherit}
+.t-mec #piedra .c{stroke:rgba(201,168,76,.26);stroke-width:1}
+.t-mec #piedra .on .c{fill:var(--oro-vivo);stroke:var(--oro-puro)}
+.t-mec #piedra .on text{fill:#0A0806;font-weight:700}
+.t-mec #piedra .on .pt{fill:#0A0806}
+.t-mec #piedra .pt{fill:var(--oro-vivo);pointer-events:none}
+.t-mec #piedra.foco .rueda{opacity:.25}
+.t-mec #piedra.foco .rueda.sel{opacity:1}
+.t-mec #piedra .veloz{opacity:.34}
+.t-mec #piedra .hr text{font:italic 500 16px var(--serif);fill:var(--oro-vivo)}
+.t-mec #piedra .ci text{display:none}
+.t-mec #Rsigno .ci text{display:inline!important}
+.t-mec #piedra image{pointer-events:none}
+.t-mec .pie{text-align:center;min-height:62px;margin:14px auto 16px;padding:0 10px}
+.t-mec .pie b{display:block;font:400 clamp(21px,3vw,26px)/1.25 var(--serif);color:var(--oro-vivo)}
+.t-mec .pie span{font-size:14px;color:var(--gris)}
+.t-mec #tiempo{margin-top:22px;padding:22px clamp(8px,2vw,20px) 4px;border-top:1px solid var(--oro-borde)}
+.t-mec #tiempo .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;max-width:680px;margin:20px auto 14px}
+.t-mec .paso{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:end}
+.t-mec .paso button{min-height:50px;padding:0 20px;font-size:20px;letter-spacing:0}
+.t-mec #tiempo .nota{text-align:center}
+.t-mec .secs{display:grid;gap:12px;margin-top:clamp(28px,5vw,44px)}
+.t-mec summary{list-style:none;cursor:pointer}
+.t-mec summary::-webkit-details-marker{display:none}
+.t-mec .sec{border:1px solid var(--oro-borde-med);border-radius:30px;transition:border-color var(--t-fast),background var(--t-fast)}
+.t-mec .sec:hover{border-color:var(--oro)}
+.t-mec .sec[open]{border-radius:16px;background:linear-gradient(180deg,rgba(232,201,122,.05),rgba(20,20,25,.5) 45%)}
+.t-mec .sec>summary{position:relative;min-height:58px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px 54px;font:400 clamp(20px,2.4vw,24px)/1.2 var(--serif);color:var(--oro-vivo);border-radius:30px}
+.t-mec .sec>summary::after,.t-mec .h>summary::after{content:'';position:absolute;right:26px;top:50%;width:9px;height:9px;margin-top:-7px;border:solid var(--oro);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform var(--t-fast)}
+.t-mec [open]>summary::after{transform:translateY(4px) rotate(225deg)}
+.t-mec .cu{padding:6px clamp(14px,3.4vw,38px) 34px}
+.t-mec .cu>p{max-width:62ch;margin:0 auto 20px;text-align:center;color:var(--gris-cl)}
+.t-mec .cu .fila{margin:4px 0 22px}
+.t-mec #lee{border-top:1px solid var(--oro-borde)}
+.t-mec #lee button{display:grid;grid-template-columns:minmax(92px,140px) minmax(0,1fr) auto;gap:2px 14px;align-items:baseline;width:100%;text-align:left;padding:12px 6px;border:0;border-bottom:1px solid var(--oro-borde);border-radius:0;font:300 16px/1.4 var(--sans);letter-spacing:0;text-transform:none;color:var(--blanco)}
+.t-mec #lee button[aria-pressed=true]{background:rgba(201,168,76,.12)}
+.t-mec #lee i{font-style:normal;font-size:13.5px;color:var(--gris)}
+.t-mec #lee b{font:400 23px/1.2 var(--serif)}
+.t-mec #lee small{grid-column:2/4;font-size:14px;color:var(--gris-cl)}
+.t-mec #lee em{font-style:normal;font-size:13.5px;color:var(--gris);white-space:nowrap}
+.t-mec #lee i{grid-row:1/3}
+@media(max-width:560px){
+.t-mec #lee button{grid-template-columns:minmax(0,1fr) auto}
+.t-mec #lee i{grid-area:1/1}
+.t-mec #lee em{grid-area:1/2}
+.t-mec #lee b{grid-area:2/1/3/3}
+.t-mec #lee small{grid-area:3/1/4/3}
+}
+.t-mec .lt{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--gris);padding:0 6px 8px}
+.t-mec .par{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){
+.t-mec .par{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+}
+.t-mec .ing svg{display:block;width:100%;height:auto}
+.t-mec .ing svg text{font-family:var(--serif);font-weight:600;text-anchor:middle;dominant-baseline:central;fill:#E4DCC8}
+.t-mec .ing .on text{fill:var(--oro-puro);font-weight:700}
+.t-mec .ing figcaption{margin-top:10px;font-size:15px;text-align:center;color:var(--gris-cl)}
+.t-mec .ing figcaption b{color:var(--oro-puro);font-weight:500}
+.t-mec .hall{display:grid;gap:34px 44px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));text-align:center;margin-top:8px}
+.t-mec .hall big{display:block;font:300 clamp(31px,3.6vw,38px)/1.1 var(--serif);color:var(--oro-vivo)}
+.t-mec .hall h3{font:italic 400 21px/1.25 var(--serif);color:var(--oro);margin:6px 0}
+.t-mec .hall p{font-size:15px;color:var(--gris-cl)}
+.t-mec .res{display:grid;gap:16px 24px;grid-template-columns:repeat(2,minmax(0,1fr));text-align:center;margin-top:20px}
+.t-mec .res b{display:block;font:300 clamp(38px,5vw,52px)/1.1 var(--serif);color:var(--oro-vivo)}
+.t-mec .res .nota{grid-column:1/-1;max-width:60ch;margin:0 auto}
+.t-mec .barra{height:2px;background:var(--oro-borde)}
+.t-mec .barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--oro),var(--oro-puro));box-shadow:0 0 10px rgba(232,201,122,.45)}
+.t-mec table{width:100%;border-collapse:collapse;margin:30px 0 16px;font-size:14.5px}
+.t-mec th{font-weight:400;text-align:left;color:var(--gris);font-size:13.5px}
+.t-mec th,.t-mec td{padding:10px 14px 10px 0;border-bottom:1px solid var(--oro-borde);vertical-align:top}
+.t-mec td:first-child{font:400 20px/1.2 var(--serif);color:var(--oro-vivo)}
+.t-mec code{font:500 13.5px/1.6 ui-monospace,Menlo,Consolas,monospace;color:var(--oro-vivo);overflow-wrap:anywhere}
+@media(max-width:700px){
+.t-mec thead{display:none}
+.t-mec tr{display:grid;padding:10px 0;border-bottom:1px solid var(--oro-borde)}
+.t-mec td{border:0;padding:2px 0}
+.t-mec td[data-l]::before{content:attr(data-l) ': ';color:var(--gris);font-size:13px}
+}
+.t-mec .h{border-bottom:1px solid var(--oro-borde)}
+.t-mec .h>summary{position:relative;padding:16px 48px;text-align:center}
+.t-mec .h b{display:block;font:400 23px/1.2 var(--serif);color:var(--blanco)}
+.t-mec .h[open] b{color:var(--oro-vivo)}
+.t-mec .h small{font-size:13.5px;color:var(--gris)}
+.t-mec .tx{max-width:66ch;margin:0 auto;padding:2px 0 24px;font-size:15.5px;color:var(--gris-cl)}
+.t-mec .tx p+p,.t-mec .gua+p{margin-top:12px}
+.t-mec .gua{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px 0}
+.t-mec .gua i{font:500 18px/36px var(--serif);min-width:38px;height:38px;border-radius:19px;text-align:center;border:1px solid var(--oro-borde-med);color:var(--oro-vivo)}
+.t-mec .gua .jun{padding:0 16px;background:linear-gradient(135deg,var(--oro-vivo),var(--oro));color:#0A0806}
+.t-mec .sol{position:relative;max-width:400px;margin:4px auto 26px}
+.t-mec .sol img{display:block;width:100%;height:auto;border-radius:50%}
+.t-mec .sol svg{position:absolute;inset:0;width:100%;height:100%}
+.t-mec .cu ul{list-style:none;max-width:66ch;margin:0 auto;font-size:15.5px;color:var(--gris-cl)}
+.t-mec .cu li{position:relative;padding:12px 0 12px 26px;border-bottom:1px solid var(--oro-borde)}
+.t-mec .cu li::before{content:'';position:absolute;left:4px;top:23px;width:6px;height:6px;transform:rotate(45deg);background:var(--oro)}
+.t-mec .cu li b{color:var(--oro-vivo);font-weight:500}
+.t-mec .cu .nota{max-width:66ch;margin:16px auto 0}
+.t-mec #Rrumbo .k .c{fill:#7E1710;stroke:#FFB02E}
+.t-mec #Rrumbo .k:nth-of-type(2n) .c{fill:#7E1710}
+.t-mec #Rmomento .k .c{fill:#06525F;stroke:#FFB02E}
+.t-mec #Rmomento .k:nth-of-type(2n) .c{fill:#083F49}
+.t-mec #Rimantli .k .c{fill:#7E1710;stroke:#FFB02E}
+.t-mec #Rimantli .k:nth-of-type(2n) .c{fill:#5F100B}
+.t-mec #Rnumeral .k .c{fill:#8E3906;stroke:#FFB02E}
+.t-mec #Rnumeral .k:nth-of-type(2n) .c{fill:#6E2C04}
+.t-mec #Rsigno .k .c{fill:#754900;stroke:#FFB02E}
+.t-mec #Rsigno .k:nth-of-type(2n) .c{fill:#5C3900}
+.t-mec #Rnoche .k .c{fill:#122F63;stroke:#FFB02E}
+.t-mec #Rnoche .k:nth-of-type(2n) .c{fill:#0C2249}
+.t-mec #Rtrecena .k .c{fill:#1E5416;stroke:#FFB02E}
+.t-mec #Rtrecena .k:nth-of-type(2n) .c{fill:#163F10}
+.t-mec #Rveintena .k .c{fill:#8E3906;stroke:#FFB02E}
+.t-mec #Rveintena .k:nth-of-type(2n) .c{fill:#7E1710}
+.t-mec #Rano .k .c{fill:#06525F;stroke:#FFB02E}
+.t-mec #Rano .k:nth-of-type(2n) .c{fill:#122F63}
+.t-mec #Rtlal .k .c{fill:#7E1710;stroke:#FFB02E}
+.t-mec #Rtlal .k:nth-of-type(2n) .c{fill:#8E3906}
+.t-mec #piedra .rueda .k.on .c{fill:#FFD83D;stroke:#FFF6C2;stroke-width:2;filter:drop-shadow(0 0 8px #FFC21A)}
+.t-mec #piedra text{fill:#FFF6E0}
+.t-mec #piedra .on text{fill:#0A0806}
+.t-mec #piedra>path[fill='#E8C97A']{fill:#FFD83D;filter:drop-shadow(0 0 10px #FF8A1E)}
+.t-mec #piedra>circle[r='94']{stroke:#19D3E6;stroke-width:5;filter:drop-shadow(0 0 10px #19D3E6)}
+.t-mec #piedra>circle[r='556']{stroke:#FF6A1B;stroke-width:5;filter:drop-shadow(0 0 12px #FF6A1B)}
+.t-mec #piedra>circle[fill='#E8C97A']{fill:#FFD83D;filter:drop-shadow(0 0 8px #FFC21A)}
+.t-mec #piedra>circle[fill='#8C7535']{fill:#19D3E6}
+.t-mec #piedra>circle[fill='#4A3F20']{fill:#E8321F}
+.t-mec #piedra .rueda .k.on .c{fill:#3EE6F5;stroke:#D8FBFF;filter:drop-shadow(0 0 8px #19D3E6)}
+.t-mec #piedra>path[fill='#E8C97A']{fill:#3EE6F5;stroke:#D8FBFF;filter:drop-shadow(0 0 10px #19D3E6)}
+.t-mec #piedra>circle[r='94']{stroke:#3EE6F5;filter:drop-shadow(0 0 10px #19D3E6)}
+.t-mec #piedra>circle[r='556']{stroke:#3EE6F5;filter:drop-shadow(0 0 12px #19D3E6)}
+.t-mec #piedra>circle[fill='#E8C97A']{fill:#3EE6F5;filter:drop-shadow(0 0 8px #19D3E6)}
+.t-mec #piedra>circle[fill='#8C7535']{fill:#FFD83D}
+</style></head><body>
+<span class="progreso" aria-hidden="true"></span>
+<main>
+
+<!-- ═══════════ 1 · RELOJ ═══════════ -->
+<section class="parte t-base" id="reloj">
+<header class="hero">
+<p class="eyebrow">Correlación Arturo Meza</p>
+<h1 class="h1">El Tonalpohualli <em>de ahora</em></h1>
+<div class="linea"></div>
+<p class="promesa" id="fechaReloj">&nbsp;</p>
+<nav class="ir" aria-label="Partes de la página"><a href="#mecanismo">Mecanismo</a><a href="#calculadora">Calculadora</a></nav>
+</header>
+
+<div class="card cr">
+<div class="reloj">
+<svg id="rj" viewBox="-10 -10 640 640" role="img" aria-label="Reloj de 24 horas del Tonalpohualli"></svg>
+<div class="centro">
+<div class="cpar"><div class="cimg" id="cimg" title="Momento"><img id="cim" alt="" hidden><span class="cn" id="cnum"></span></div><div class="cimg imi" id="cimg2" title="Imantli"><img id="cim2" alt="" hidden><span class="cn" id="cnum2"></span></div></div>
+<div class="hora" id="hh">--:--:--</div>
+<div class="k" id="cmk">Momento</div><div class="v" id="cm">—</div>
+<div class="k" id="ck">Imantli – Hora</div><div class="v" id="ci">—</div></div>
+</div>
+
+<dl class="grupo uno" style="margin:34px clamp(10px,3vw,0px) 0">
+<div class="fila"><dt>Próximo Momento</dt><dd id="px">—</dd></div>
+<div class="fila"><dt>Próximo Imantli</dt><dd id="cd">—</dd></div></dl>
+</div>
+
+<div class="acciones" style="margin-top:clamp(28px,5vw,44px)"><button id="goDia" class="cta-btn" type="button">Generar el Tonalpohualli de este día</button></div>
+
+<div id="outDia" class="salida" aria-live="polite"></div>
+</section>
+
+<!-- ═══════════ 2 · MECANISMO ═══════════ -->
+<section class="parte t-mec" id="mecanismo">
+<header class="hero">
+<p class="h1" role="heading" aria-level="2">Mecanismo del <em>Cauhpohualli</em></p>
+<p class="sub">La cuenta del tiempo</p>
+<div class="linea"></div>
+<p class="promesa" id="cuando">&nbsp;</p>
+</header>
+
+<div class="card" id="tarjetaMec">
+<div class="marco" id="marco"><svg id="piedra" viewBox="-600 -600 1200 1200" role="img" aria-label="Mecanismo de aros del Cauhpohualli"></svg></div>
+<p class="pie" id="pie" aria-live="polite"><b></b><span></span></p>
+<div class="fila"><button id="zoom" type="button">Acercar</button><button id="aleja" type="button" hidden>Alejar</button><button id="bt" type="button" aria-expanded="false" aria-controls="tiempo">Acelerar el tiempo</button><button id="ahora" class="cta" type="button" hidden>Volver a ahora</button><button id="hipoff" type="button" hidden>Apagar hipótesis</button></div>
+<div id="tiempo" hidden>
+<div class="fila"><button id="corre" type="button">Dar cuerda</button></div>
+<div class="g"><label>Velocidad<select id="vel"><option value="18">1 Momento por segundo</option><option value="1440" selected>1 día por segundo</option><option value="18720">1 trecena por segundo</option><option value="28800">1 veintena por segundo</option><option value="525960">1 año por segundo</option></select></label>
+<div class="paso"><button id="menos" type="button" aria-label="Un paso atrás">−</button><label>Paso<select id="paso"><option value="18">1 Momento (18 min)</option><option value="72">1 Imantli (72 min)</option><option value="1440" selected>1 día</option><option value="18720">13 días</option><option value="28800">20 días</option><option value="525960">1 año</option><option value="6837480">13 años</option><option value="27349920">52 años</option></select></label><button id="mas" type="button" aria-label="Un paso adelante">+</button></div>
+<label>Fecha<input type="date" id="fechaMec" min="1900-03-13" max="2099-12-31"></label><label>Hora<input type="time" id="hora"></label></div>
+<p class="nota" id="aviso">Hora de Tenochtitlan. Si la fecha tuvo horario de verano, réstale 1 hora al reloj.</p>
+</div>
+</div>
+
+<div class="secs">
+<details class="sec" id="lectura"><summary>Lectura de este momento</summary><div class="cu"><div class="lt"><span>Del centro hacia afuera. Toca una línea para ver su aro.</span><span>cambia en</span></div><div id="lee"></div></div></details>
+<details class="sec" id="engranes"><summary>Los engranes</summary><div class="cu"><p>El mismo empujón mueve todas las ruedas del día. Como tienen distinto número de lugares, tardan en volver a encontrarse, y de ese desfase nace la cuenta.</p>
+<div class="fila"><button type="button" data-paso="1440">+1 día</button><button type="button" data-paso="18720">+13 días</button><button type="button" data-paso="525960">+1 año</button><button type="button" id="ahora2">Ahora</button></div>
+<div class="par ing"><figure><svg id="tren1" viewBox="0 0 640 300" role="img" aria-label="Engranes del día: numeral de 13, signo de 20, noche de 9"></svg><figcaption id="cap1"></figcaption></figure>
+<figure><svg id="tren2" viewBox="0 0 430 300" role="img" aria-label="Engranes del año: numeral de 13 y portador de 4"></svg><figcaption id="cap2"></figcaption></figure></div></div></details>
+<details class="sec" id="numero"><summary>Todo en un solo número</summary><div class="cu"><p>Cuenta los Momentos de 18 minutos desde el 12 de marzo de 2026 a las 06:43, cuando empezó el año 1-Tochtli. Ese número basta: cada aro es solo lo que sobra al dividirlo.</p><div class="hall">
+<div><big>80 Momentos = 1 día</big><h3>La hora mueve al día</h3><p>Los 20 signos dan una vuelta cada 6 horas, cuatro vueltas por día. De cuatro en cuatro forman los 20 Imantli.</p></div>
+<div><big>365 días + 6 horas</big><h3>El cuarto de día es una vuelta entera</h3><p>Las 6 horas que sobran al cerrar el año son exactamente 20 Momentos. Por eso cada año arranca seis horas después que el anterior (amanecer, mediodía, atardecer, medianoche) y siempre en Momento Cipactli: esa rueda nunca se corta.</p></div>
+<div><big>72 + 1 = 73</big><h3>Los Nemontemi son un Tonalpohualli escondido</h3><p>En 52 años, los días de veintena suman 72 Tonalpohualli completos. Los 5 Nemontemi de cada año, juntos, forman uno más: los 260 pares de numeral y signo, cada uno una sola vez. 73 × 260 = 52 × 365.</p></div>
+<div><big>4 × 13, dos veces</big><h3>Los rumbos y los años tienen la misma forma</h3><p>Cuatro trecenas de días recorren los 4 rumbos en 52 días. Cuatro trecenas de años recorren los 4 Tlalpilli en 52 años.</p></div>
+<div><big>52 × 6 h = 13 días</big><h3>Lo que sobra también es una trecena</h3><p>Los cuartos de día de una vuelta de 52 años suman 13 días exactos. La vuelta completa mide 18,993 días: 73 Tonalpohualli más una trecena de días.</p></div>
+<div><big>1,519,440</big><h3>La vuelta completa, en Momentos</h3><p>A los 52 años todos los aros regresan juntos a su primer lugar. La vuelta actual empezó en 2026 y termina el 12 de marzo de 2078 a las 06:43.</p></div>
+</div></div></details>
+<details class="sec" id="prueba"><summary>La prueba de los 52 años</summary><div class="cu"><p>Dos motores que no se conocen. Uno busca la fecha en las tablas del libro, como la calculadora. El otro solo gira engranes y no sabe qué es un calendario gregoriano. Deben decir lo mismo en cada Momento.</p>
+<div class="fila"><button id="probar" class="cta" type="button">Comprobar los 52 años</button></div><div class="barra"><i id="av"></i></div>
+<div class="res" aria-live="polite"><div><b id="pn">0</b>Momentos comparados</div><div><b id="pd">0</b>diferencias</div><p class="nota" id="pt">Compara año, Tlalpilli, veintena, trecena, rumbo, signo, numeral, señor de la noche, Imantli y Momento.</p></div>
+<table><thead><tr><th>Aro</th><th>Lugares</th><th>Avanza cada</th><th>Da la vuelta en</th><th>Cómo se calcula</th></tr></thead><tbody id="tabla"></tbody></table><p class="nota"><b>M</b> = Momentos desde el arranque · <b>a</b> = año dentro de la vuelta (0 a 51) · <b>d</b> = día del año (0 a 364) · <b>k</b> = 360a + d en días de veintena, o 5a + (d − 360) en Nemontemi · «mod» = lo que sobra al dividir.</p></div></details>
+<details class="sec" id="huecos"><summary>Los huecos y su aritmética</summary><div class="cu"><p>El libro no nombra todas las horas. Esto da la cuenta cuando se le deja seguir sobre las mismas ruedas. Con las hipótesis encendidas, ninguno de los 1,519,440 Momentos de la vuelta queda sin tonal ni trecena.</p><div class="fila"><button id="hip" type="button" aria-pressed="false">Encender hipótesis</button><button type="button" data-ir="2027-03-12T09:30:00Z">Cuarto de día, 2027</button><button type="button" data-ir="2027-03-09T12:00:00Z">Nemontemi, 2027</button><button type="button" data-ir="2078-03-11T21:00:00Z">Dos señores, 2078</button></div><details class="h"><summary><b>Cuarto de día</b><small>Hipótesis en estudio, no del libro</small></summary><div class="tx">
+<p>Las 6 horas de cierre caen en un momento distinto cada año: en Tochtli de 06:43 a 12:43, en Acatl hasta las 18:43, en Tekpatl hasta las 00:43 y en Calli hasta las 06:43. Las cuatro juntas arman un día completo, de amanecer a amanecer.</p>
+<p>En 52 años arman 13 días. En el libro la cuenta de cada año abre en Cipactli; si esta también, los cuartos forman la trecena Ce Cipactli, de 1-Cipactli a 13-Acatl, toda en Tlahuiztlanpa, el lugar del amanecer.</p>
+<p><code>a = año en la vuelta, de 0 a 51 · c = parte entera de a / 4 · numeral y signo: c + 1 · señor de la noche: (c mod 9) + 1</code></p>
+<p>Hay un paralelo en la investigación mexicana. <a href="https://nahuatl.historicas.unam.mx/index.php/ecn/article/download/77995/69108/230607">Araceli Rojas (UNAM, 2022)</a> recoge entre los ayöök de Oaxaca que cada año empieza un cuarto de día después, y propone que el Códice Fejérváry-Mayer lo muestra así: Caña a mediodía, Pedernal al atardecer, Casa a medianoche y Conejo al amanecer. Son los mismos momentos de esta cuenta. Qué tonal llevan esas horas no lo dice; eso lo propone esta aritmética.</p></div></details>
+<details class="h"><summary><b>Trecena de los Nemontemi</b><small>Hipótesis en estudio, por verificar con Arturo Meza</small></summary><div class="tx">
+<p>Los 260 Nemontemi de una vuelta forman un Tonalpohualli. Contados de 13 en 13 dan sus 20 trecenas, y en los 260 casos el rumbo de esa trecena es el que ya tiene el día. Sus días no van seguidos: cada trecena se reparte entre 3 o 4 años.</p>
+<p><code>trecena = Ce + el signo número ((signo − numeral) mod 20) + 1</code></p></div></details>
+<details class="h"><summary><b>Cambio de cuenta</b><small>Resuelto con aritmética</small></summary><div class="tx">
+<p>Al entrar los Nemontemi, los aros del día saltan a otro lugar y al empezar el año regresan. No es una falla: son tres cuentas sobre las mismas ruedas. Veintenas, 18,720 días; Nemontemi, 260; cuartos, 13. Suman 18,993, la vuelta exacta de 52 años.</p></div></details>
+<details class="h"><summary><b>Señor de la noche</b><small>Hipótesis en estudio, con respaldo en el Tonalámatl de Aubin</small></summary><div class="tx">
+<p>Imagina 9 guardianes que cuidan la noche por turnos: el 1, el 2, y así hasta el 9. Luego vuelve el 1. En los días de veintena, los 52 años les alcanzan justo: 2,080 rondas completas.</p>
+<p>Los Nemontemi son otra lista, de solo 260 noches. Alcanzan para 28 rondas y sobran 8 noches: al 9 no le toca. Si la última noche la cuidan juntos el 8 y el 9, son 29 rondas exactas y la vuelta siguiente abre otra vez con el 1, como en la tabla del libro.</p>
+<div class="gua" role="img" aria-label="Última ronda: los guardianes 1 a 7 cuidan una noche cada uno; el 8 y el 9 cuidan juntos la última"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i class="jun">8 y 9</i></div>
+<p>Así lo pinta la página 20 del Tonalámatl de Aubin: el último día, 13-Xochitl, lleva a Tepeyolohtli y, detrás de su cabeza, a Tlaloc (<a href="https://archivos.juridicas.unam.mx/www/bjv/libros/14/6541/12.pdf">Ron van Meer, UNAM, 2021</a>). Son el 8 y el 9 de esta cuenta, y es el mismo día que cierra los Nemontemi de la vuelta. Hay otra lectura: que el noveno solo se omite al final (<a href="https://www.iifilologicas.unam.mx/estmesoam/uploads/Vol%C3%BAmenes/Volumen%208/villase%C3%B1or-tonalamatl.pdf">nota sobre el Códice Borbónico, UNAM</a>).</p>
+<p>El libro de Meza anota solo al 8 en esa noche. Pasa una vez cada 52 años: la última fue el 11 de marzo de 2026 y la próxima será el 11 de marzo de 2078.</p></div></details>
+<details class="h"><summary><b>Fechas lejanas</b><small>Hipótesis en estudio, no del libro</small></summary><div class="tx">
+<p>La rueda cuenta días, no fechas. El año 2100 no lleva 29 de febrero: si la cuenta no se rompe, a partir de ahí el año nuevo pasa del 12 al 13 de marzo. Por lo mismo, antes de marzo de 1900 caía el 11. Entre 1900 y 2100 las tablas y la rueda coinciden.</p></div></details>
+</div></details>
+<details class="sec" id="piedra-del-sol"><summary>La Piedra del Sol</summary><div class="cu"><div class="sol"><img id="sol" src="img/piedra-del-sol.webp" width="800" height="800" alt="Piedra del Sol a color, con los veinte signos en el aro interior"><svg viewBox="0 0 800 800" aria-hidden="true"><g fill="none" stroke="#08080A" stroke-width="13"><path id="fl1" d="M400 34V205"/><path d="M345 214A200 200 0 0 0 214 345"/></g><g fill="none" stroke="#FFE08A" stroke-width="6"><path d="M400 34V205"/><path d="M345 214A200 200 0 0 0 214 345M206 318l8 30 25-18"/></g></svg></div>
+<ul><li><b>Los aros con un mismo centro.</b> Cada ciclo es un aro y todos comparten eje.</li>
+<li><b>El sentido de los signos.</b> En la Piedra, los veinte signos empiezan arriba y corren contra las manecillas. Aquí también; por eso los aros giran a favor de ellas y el siguiente lugar entra por la izquierda.</li>
+<li><b>El eje de arriba.</b> El rayo superior de la Piedra apunta a su fecha labrada, <a href="https://www.inah.gob.mx/foto-del-dia/piedra-del-sol">13-Acatl (INAH)</a>. Aquí ese rayo es la línea de lectura: lo que queda debajo es lo que está vivo.</li></ul>
+<p class="nota" style="margin-top:14px">La Piedra labrada no gira, y el arqueólogo Eduardo Matos Moctezuma la presenta como <a href="https://arqueologiamexicana.mx/mexico-antiguo/de-la-piedra-del-sol">«mal llamada Calendario Azteca»</a>. Los aros van del tiempo más corto al más largo, con el rumbo junto al centro. Ese acomodo y los colores son diseño de este mecanismo, no una lectura arqueológica.</p></div></details>
+<details class="sec" id="fuentes"><summary>De dónde sale cada cosa</summary><div class="cu">
+<ul><li><b>Del libro de Arturo Meza:</b> los inicios de año, el orden de signos y veintenas, los numerales, los señores, los Nemontemi, los Imantli y los años.</li>
+<li><b>De las láminas del Códice Borgia, con la regla de Fer U:</b> el rumbo de los días de Nemontemi.</li>
+<li><b>Del Tonalámatl de Aubin, p. 20:</b> la noche con dos señores. Que toque en los Nemontemi es propuesta de este mecanismo.</li>
+<li><b>Aritmética de este mecanismo, no del libro:</b> el número único, el 72 + 1, la vuelta de 6 horas, la trecena que sobra y las hipótesis de arriba.</li>
+<li><b>La diferencia con otras cuentas:</b> en otras lecturas, como la de <a href="https://journals.unam.mx/index.php/ecn/article/download/17673/16852/24784">Ana Díaz (UNAM)</a>, la rueda de 260 días sigue corriendo durante los Nemontemi. En esta correlación se detiene, y los Nemontemi llevan su propia cuenta. Los dos caminos suman 73 Tonalpohualli en 52 años.</li></ul>
+</div></details>
+</div>
+</section>
+
+<!-- ═══════════ 3 · CALCULADORA ═══════════ -->
+<section class="parte t-base" id="calculadora">
+<header class="hero">
+<p class="h1" role="heading" aria-level="2">Calculadora del <em>Tonalpohualli</em></p>
+<div class="linea"></div>
+<p class="promesa">Mapa del Ihiyotl (el primer aliento)</p>
+<p class="intro">Escribe el nombre, fecha, y lugar de nacimiento; si no sabes la hora, déjala vacía.</p>
+</header>
+
+<div class="card"><div class="g">
+<div class="full"><label for="nm">Yolohtl – Corazón (nombre)</label><input id="nm" placeholder="Nombre" autocomplete="name"></div>
+<div class="full"><label for="dd">Fecha de nacimiento (día / mes / año)</label><div class="fecha"><select id="dd" aria-label="Día"></select><select id="mm" aria-label="Mes"></select><select id="yy" aria-label="Año"></select></div></div>
+<div><label for="tm">Hora de nacimiento (opcional)</label><input id="tm" type="time"></div>
+<div><label for="pl">Lugar de nacimiento</label><input id="pl" placeholder="Ciudad, estado o país"></div>
+<div class="full"><label for="rg">Región de nacimiento</label><select id="rg">
+<option value="c">Centro de México (CDMX, Edo. Méx. y la mayor parte del país)</option>
+<option value="b">Baja California (Tijuana)</option>
+<option value="o">Otro lugar de México (Sonora, Chihuahua, frontera, Q. Roo…)</option>
+<option value="f">Fuera de México</option></select></div>
+<div class="full chk" id="mw" hidden><input id="mn" type="checkbox"><label for="mn">Ese día había horario de verano en ese lugar (se resta 1 hora)</label></div>
+<div class="full acciones"><button id="go" class="cta-btn" type="button">Calcular</button></div></div></div>
+
+<div id="out" class="salida" aria-live="polite"></div>
+</section>
+
+<footer class="foot">
+<img class="venado" src="img/venado.png" alt="Venado, Mazatl Xamayari" width="437" height="525" onerror="respaldo(this)">
+<p class="sig">Mazatl Xamayari</p>
+<!-- NOTA INTERNA (oculta al publico desde el 11-dic-2026, Fer U). Motor y version:
+Mismo motor que la calculadora (skill tonalpohualli-arturo-meza, sincronizado al 9-dic-2026). Glosario ampliado con el libro de Meza: volátiles, fracciones, acompañantes, signos, numerales y animales de la noche (6-dic-2026). Hora de Tenochtitlan, sin horario de verano.
+-->
+</footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+/* ═══ MOTOR ÚNICO: lo usan el reloj, el mecanismo y la calculadora. Un cambio aquí vale para los tres. ═══ */
+const MS=864e5,mod=(a,n)=>((a%n)+n)%n,L=s=>s.split(",");
+const S=L("Cipactli,Ehecatl,Calli,Cuetzpalli,Coatl,Miquiztli,Mazatl,Tochtli,Atl,Itzcuintli,Ozomahtli,Malinalli,Acatl,Ocelotl,Cuauhtli,Cozcacuauhtli,Ollin,Tekpatl,Quiahuitl,Xochitl"),
+TR=L("Cocodrilo,Viento,Casa,Lagartija,Serpiente,Muerte,Venado,Conejo,Agua,Perro,Mono,Hierba torcida,Carrizo,Jaguar,Águila,Zopilote,Movimiento,Pedernal,Lluvia,Flor"),
+AC=L("Tonacatecuhtli,Quetzalcoatl,Tepeyolohtli,Huehuecoyotl,Chalchiuhtlicue,Tecciztecatl,Tlalocantecuhtli,Mayahuel,Xiuhtecuhtli,Mictlantecuhtli,Xochipilli,Pahtecatl,Tezcatlipoca Ixquimilli,Tlazohteotl,Xipe Totec,Itzpapalotl,Xolotl,Chalchiuhtotolin,Tonatiuh,Xochiquetzalli"),
+NU=L("Ce,Ome,Yei,Nahui,Macuilli,Chicuace,Chicome,Chicueyi,Chicnahui,Matlactli,Matlactli huan ce,Matlactli huan ome,Matlactli huan yei"),
+PO=L("Tochtli,Acatl,Tekpatl,Calli"),ANC=[403,763,1123,43],TEKLIB=true,
+TC=["Tonacatecuhtli y Tonacacihuatl", "Quetzalcoatl", "Tepeyolohtli", "Huehuecoyotl e Ixnextli", "Chalchiuhtlicue y Tlazohteotl", "Tonatiuh, Tecciztecatl y Metztli", "Tlaloc, Chicomecoatl, Chalchiuhtlicue y Tlazohteotl", "Mayahuel, Centeotl y Tezcatlipoca", "Xiuhtecuhtli y Tlahuizcalpantecuhtli", "Tonatiuh y Mictlantecuhtli", "Pahtecatl y Tlazohteotl", "Tezcatlipoca como Itztlacoliuhqui", "Tlazohteotl como Ixcuina o Ixcuina y Tezcatlipoca", "Xipe Totec", "Itzpapalotl", "Xolotl con Tlaloc y Tonatiuh", "Chalchiuhtotolin", "Chantihco", "Xochiquetzalli y Tezcatlipoca", "Xiuhtecuhtli e Itztapaltotec con Xipe Totec"],
+RB=[["Tlahuiztlanpa","Lugar del amanecer","Oriente","Amarillo","Quetzalcoatl"],["Huitztlanpa","Lugar de las espinas","Sur","Azul","Huitzilopochtli"],["Cihuatlanpa","Lugar de la esencia femenina","Poniente","Rojo","Xipe Tótec"],["Mictlanpa","Lugar de la transformación / Transmutación","Norte","Blanco/Negro","Yayauqui"]],
+SD=[["Xiuhtecuhtli","Xiuhuitzitzilli — Colibrí azul turquesa","Tlahuizcalpantecuhtli"],["Tlaltecuhtli","Quetzalhuitzitzilli — Colibrí verde jade","Ixtlilton"],["Chalchiuhtlicue","Tohtli — Halcón","Xochipilli"],["Tonatiuh","Zollin — Codorniz","Xipe Totec"],["Tlazohteotl","Cacalotl — Cuervo","Yaotl"],["Mictlantecuhtli","Chicuauhtli — Lechuza","Uauantli, El Rayado"],["Xiuhtecuhtli y Centeotl","Tizapapalotl — Mariposa obscura","Xochipilli y Centeotl"],["Tlaloc","Cuauhtli — Águila","Tlaloc"],["Quetzalcoatl","Huexolotl — Guajolote","Tlaloc"],["Tezcatlipoca","Tecolotl — Búho","Tezcatlipoca"],["Mictlantecuhtli y Chalmecatecuhtli","Alotl — Guacamaya colorida","Xochipilli"],["Tlahuizcalpantecuhtli","Quetzaltototl — Quetzal","Centeotl"],["Citlalin i cue","Cochotl — Loro","Xochiquetzalli"]],
+SN=[["Xiuhtecuhtli","El señor del calor celeste","Colotl"],["Itztli","Tezcatlipoca en la obsidiana obscura","Tzinacatl"],["Piltzintecuhtli","El señor niño","Coyotl"],["Centeotl","El generador del sustento","Tocatl"],["Mictlantecuhtli","El señor del lugar del reposo y la quietud","Tecolotl"],["Chalchiuhtlicue","La señora de la falda adornada de jades","Coatl"],["Tlazohteotl","La señora que genera por medio del amor","Itzpapalotl"],["Tepeyolohtli","El corazón de los montes","Ocelotl"],["Tlalocantecuhtli","El señor del lugar de la lluvia","Petlazolcoatl"]],
+VE=[["Atlacahualo","Lo que dejaron las aguas","Tlaloc"],["Tlacaxipehualiztli","El cambio en las personas","Xipe Totec"],["Tozoztontli","La vigilia pequeña","Tlaloc"],["Ueitozoztli","La vigilia grande","Centeotl"],["Toxcatl","La fiesta de Tezcatlipoca y Huitzilopochtli","Tezcatlipoca y Huitzilopochtli"],["Etzalcualiztli","Comer Etzalli","Tlaloc"],["Tecuilhuitontli","La fiesta pequeña de los Principales","Uiztocihuatl"],["Ueitecuilhuitl","La fiesta grande de los Principales","Xilonen"],["Tlaxochimaco","Ofrendando las flores","Huitzilopochtli"],["Xocotl Uetzi","Los frutos caen","Xiuhtecuhtli"],["Ochpaniztli","Se barren los caminos","Teteo Inan"],["Teotleco","La presencia de generadores de la naturaleza","Huitzilopochtli"],["Tepeilhuitl","La fiesta de los cerros","Chalchiuhtlicue"],["Quecholli","Las aves de cuello de hule","Mixcoatl"],["Panquetzaliztli","Se levantan los estandartes","Huitzilopochtli"],["Atemoztli","El descenso de las aguas","Tlaloc"],["Titit","Encogimiento","Ilamatecuhtli"],["Izcalli","Resurgimiento","Xiuhtecuhtli"]],
+IM=L("Centeotl,Pahtecatl,Mictlantecuhtli,Quetzalcoatl,Xochipilli,Xochiquetzalli,Tlaloc,Mictlantecuhtli,Tlahuizcalpantecuhtli,Mixcoatl,Xochipilli,Tonatiuh,Tezcatlipoca,Xipe Totec,Macuilxochitl,Mayahuel,Tlazohteotl,Mictlancihuatl,Chalchiuhtlicue,Xochiquetzalli"),
+TP=[L("Mictlantecuhtli,Piltzintecuhtli,Tlalocantecuhtli,Tlazohteotl,Centeotl,Xiuhtecuhtli,Tepeyolohtli,Mictlantecuhtli,Piltzintecuhtli,Tlalocantecuhtli,Chalchiuhtlicue,Centeotl,Xiuhtecuhtli"),L("Tepeyolohtli,Mictlantecuhtli,Piltzintecuhtli,Tlalocantecuhtli,Chalchiuhtlicue,Centeotl,Xiuhtecuhtli,Tepeyolohtli,Mictlantecuhtli,Itztli,Tlalocantecuhtli,Chalchiuhtlicue,Centeotl"),L("Xiuhtecuhtli,Tlazohteotl,Mictlantecuhtli,Itztli,Tlalocantecuhtli,Chalchiuhtlicue,Piltzintecuhtli,Xiuhtecuhtli,Tlazohteotl,Mictlantecuhtli,Itztli,Tepeyolohtli,Chalchiuhtlicue"),L("Piltzintecuhtli,Xiuhtecuhtli,Tlazohteotl,Centeotl,Itztli,Tepeyolohtli,Chalchiuhtlicue,Piltzintecuhtli,Tlalocantecuhtli,Tlazohteotl,Centeotl,Itztli,Tepeyolohtli")],
+PAR={};"Cipactli-Ozomahtli,Ocelotl-Cuetzpalli,Mazatl-Ollin,Xochitl-Itzcuintli,Acatl-Calli,Miquiztli-Cozcacuauhtli,Quiahuitl-Atl,Malinalli-Ehecatl,Coatl-Cuauhtli,Tekpatl-Tochtli".split(",").forEach(p=>{const[a,b]=p.split("-");PAR[a]=b;PAR[b]=a});
+const D=(y,m,d)=>Date.UTC(y,m-1,d),
+sun=(y,m,n)=>{if(n>0){const o=(7-new Date(D(y,m,1)).getUTCDay())%7;return 1+o+7*(n-1)}const e=new Date(D(y,m+1,0));return e.getUTCDate()-e.getUTCDay()};
+function dstR(r,y){
+ if(r=="c"){if(y<1996||y>2022)return null;return y==2001?[D(y,5,sun(y,5,1)),D(y,9,sun(y,9,-1))]:[D(y,4,sun(y,4,1)),D(y,10,sun(y,10,-1))]}
+ if(r=="b"){if(y<1965)return null;if(y==1974)return[D(y,1,6),D(y,10,27)];if(y==1975)return[D(y,2,23),D(y,10,26)];
+  if(y<=1986)return[D(y,4,sun(y,4,-1)),D(y,10,sun(y,10,-1))];if(y<=2009)return[D(y,4,sun(y,4,1)),D(y,10,sun(y,10,-1))];return[D(y,3,sun(y,3,2)),D(y,11,sun(y,11,1))]}
+ return null}
+function calc(v){
+ const N=[],o={notes:N};let min=v.min,ts=D(v.y,v.m,v.d)+(min||0)*6e4,dst=false;
+ const dm=D(v.y,v.m,v.d),rg=dstR(v.reg,v.y);
+ if(min!=null){
+  if(rg){dst=(dm>rg[0]&&dm<rg[1])||(dm==rg[0]&&min>=180)||(dm==rg[1]&&min<120);
+   if((dm==rg[0]||dm==rg[1])&&min>=60&&min<180)N.push("Nació en la hora del cambio de horario de verano (umbral): confirma con la persona cuál hora marcó el reloj.")}
+  else if(v.man)dst=true}
+ if(dst){ts-=36e5;N.push("Horario de verano vigente: hora usada = hora del reloj − 1 h.")}
+ const c=new Date(ts),G=c.getUTCFullYear(),cm=min==null?null:c.getUTCHours()*60+c.getUTCMinutes(),cd=D(G,c.getUTCMonth()+1,c.getUTCDate());
+ /* TEKLIB (V1.13 · 6-dic-2026 noche): true = lectura del libro (Meza pp.20-27), DECIDIDA por Fer U tras el análisis de las tablas de los 4 años. Los inicios de año forman una cadena exacta de 365 d 6 h (Tochtli 06:43 · Acatl 12:43 · Tekpatl 18:43 · Calli 00:43). En años Tekpatl el primer Cipactli empieza el 11-mar a las 18:43 y se rotula 12-mar; cada día rotulado D va de D-1 18:43 a D 18:43 (fecha-rótulo = fecha de término). En Tochtli, Acatl y Calli el día rotulado D empieza D a su hora ancla. false = regla anterior del motor (retirada: dejaba un hueco de 24 h entre Acatl y Tekpatl y volvía a Tekpatl un año de 364 d 6 h). */
+ const lab=Y=>{const a=ANC[mod(Y-1610,4)];return TEKLIB&&mod(Y-1610,4)==2?cd+(cm!=null&&cm>=a?MS:0):cd-(cm!=null&&cm<a?MS:0)};
+ let Y=G;if(lab(G)<D(G,3,12))Y=G-1;
+ const P=mod(Y-1610,4),idx=Math.round((lab(Y)-D(Y,3,12))/MS);
+ Object.assign(o,{Y,P,idx,cm,hasT:cm!=null,pd:c,dst});
+ if(Y<1610||Y>2051)N.push("Año fuera del rango verificado de la Tabla 7 (1610–2051).");
+ if(v.reg=="f")N.push("Nota: el lugar de nacimiento queda fuera de la zona que Meza señala para este sistema (recuerdo de Fer U, pendiente de confirmar contra el libro). El cálculo es mecánicamente válido; la interpretación se toma con esa reserva.");
+ if(idx>=365){o.reinicio=true;return o}
+ o.Nn=mod(Y-1610,13)+1;const p=mod(Y-1610,52);o.tb=p/13|0;o.row=p%13;
+ o.nem=idx>=360;
+ if(o.nem){o.s=5*P+(idx-360);o.nd=idx-360+1;const dn=5*p+(idx-360);o.nn=dn%13+1;o.nzz=dn%9+1;o.st=mod(o.s-(o.nn-1),20);o.t0=mod(o.st*17,20);o.rb=RB[o.t0%4];N.push("Día de Nemontemi: el Numeral del día y el Señor de la Noche salen de la tabla del libro (p.35): los 5 días de los 52 años forman una rueda continua de 260 (Numeral = d mod 13 + 1, Señor de la Noche = d mod 9 + 1, con d = 5 × lugar del año en el ciclo + día − 1). Rumbo y Espejo: el par Numeral–Signo del día cae en un solo rumbo de las láminas del Códice Borgia (correlación de Arturo Meza); el Espejo es el Tezcatlipoca de ese rumbo. La Trecena de los días de Nemontemi no está definida sistemáticamente: solo se entrega si Fer U la dicta.")}
+ else{o.v=idx/20|0;o.s=idx%20;o.n=mod((o.Nn-1)*9+(o.s+1)+o.v*7,13)||13;
+  const st=mod(o.s-(o.n-1),20);o.t0=mod(st*17,20);o.st=st;o.rb=RB[o.t0%4];o.nz=(o.s+2*o.v)%9}
+ if(cm!=null){const m=mod(cm-ANC[P],1440),g=m/18|0,r=m%18;o.m=m;o.g=g;o.im=g/4|0;o.ms=g%20;
+  if(r<=1||r>=16){const g2=mod(g+(r>=16?1:-1),80);o.um=[g,g2];N.push("Tu hora cae en un umbral entre dos Momentos: los dos lados cuentan, no se fuerza un solo valor.")}}
+ return o}
+const MES=L("enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre");
+const ms=g=>S[g%20]+" ("+TR[g%20]+") · "+IM[g/4|0]+" ("+EP[IM[g/4|0]]+")";
+/* ===== Glosario de energías · todas las definiciones reunidas de los documentos de Fer U =====
+   Fuentes (capa Meza + narrativas de Fer): Cosmogónica §4 acompañantes (Clase / Web+Fer) · §6 Trecenas (Libro) · §8 Veintenas (Libro) ·
+   Tablas Meza, Tabla 4 (Señores de la Noche) y Tabla 5 · ejemplos de Fanny y Anarely (Estilo Narrativo §6).
+   Un nombre puede tener varias definiciones: se muestran todas, separadas por «;». No se usan las capas NO-Meza. */
+const NM=L("iniciativa,dualidad,equilibrio,estabilidad,centralidad,solidez,transformación,continuidad,evolución,completud,reinicio,orden,renacimiento");
+/* ═══ Nombres en náhuatl y español (29-dic-2026, Fer U) ═══
+   Tlapohualli = la cuenta, lo contado: es el nombre del numeral (sin rayita sobre la o, como el resto de los nombres).
+   NAH: nombre náhuatl de cada concepto. Vacío = todavía sin nombre confirmado por Fer; sale solo en español. Para activarlo, se escribe aquí y cambia en pantalla y en los PDF. */
+const NAH={numeral:"Tlapohualli",signo:"Tonalli",hora:"Imantli",sdia:"Tonaltecuhtli",snoche:"Yohualtecuhtli",nombre:"",rumbo:"",momento:"",acomp:"",pareja:"",volatil:"",animal:"",trecena:""},
+ et=(k,es)=>NAH[k]?NAH[k]+" – "+es:es,
+ NUE=L("uno,dos,tres,cuatro,cinco,seis,siete,ocho,nueve,diez,once,doce,trece"),may=s=>s[0].toUpperCase()+s.slice(1);
+const ANI={"Colotl": "alacrán", "Tzinacatl": "murciélago", "Coyotl": "coyote", "Tocatl": "araña", "Tecolotl": "búho", "Coatl": "serpiente", "Itzpapalotl": "mariposa de obsidiana", "Ocelotl": "ocelote", "Petlazolcoatl": "ciempiés"};
+/* V1.9: los 9 nombres quedan CONFIRMADOS por el libro, pp.83–84 (antes: Tzinacatl, Tocatl y Petlazolcoatl venían de Científico-Sistémica, por confirmar; Ocelotl era «jaguar», el libro dice «Ocelote»). */
+const GL={Cipactonal:["con Oxomohco, la pareja primigenia (la dualidad, Ometeotl); inventaron los calendarios por orden de Quetzalcoatl; es la personificación del día y trabaja la tierra"],Oxomohco:["con Cipactonal, la pareja primigenia; hila, adivina y atiende los partos; siembra y cuida el maíz"],Metztli:["la fuerza de la Luna, que se manifiesta en función de Tezcatlipoca: activa el intelecto, la curiosidad y la sensibilidad"],
+Tonacatecuhtli:["Señor de Nuestro Sustento, dios creador y de la fertilidad","energía masculina: metas firmes y objetivos definidos"],
+Tonacacihuatl:["energía femenina, junto con Tonacatecuhtli: carácter enérgico, amable, centrado y de mando"],
+Quetzalcoatl:["energía vital, la voz que nutre y da vida","fértil creatividad que busca lo trascendente; espíritu de servicio","sabiduría al servicio"],
+Tepeyolohtli:["Corazón del monte: la fuerza de las cuevas, el silencio y la oscuridad donde nos conocemos","autoevaluación constante, introspección y control de las emociones"],
+Huehuecoyotl:["el Coyote Viejo: la sabiduría después del doloroso aprendizaje","agilidad, danza, ritmo y musicalidad"],
+Chalchiuhtlicue:["la señora de la falda de jade","fluidez, tenacidad y constancia del agua; amoldarse a las circunstancias"],
+Tecciztecatl:["dios lunar, señor del caracol y del ciclo de la vida","creatividad y regulación de los ciclos"],
+Tlalocantecuhtli:["señor del licor de la tierra: ímpetu, tenacidad, moldeamiento","señor del lugar de la lluvia"],
+Tlaloc:["señor del licor de la tierra: ímpetu, tenacidad, moldeamiento","fuerza de la tormenta: empuje y acometividad","recolector de aprendizajes de vida"],
+Mayahuel:["el maguey: generosa, madre de los humildes, abundante y nutriente","esencia femenina del maguey y del aguamiel: unión, evolución y despertar de los sentidos","la fuerza de la luna"],
+Xiuhtecuhtli:["señor del fuego: calor en el frío, luz en la oscuridad, intención y responsabilidad","el señor del calor celeste","centralidad, justicia, rectitud y honestidad"],
+Mictlantecuhtli:["señor de Mictlán: el reposo, la quietud, el pasado y el linaje","todo lo transforma y renueva; la muerte como paso a otros planos"],
+Xochipilli:["el Hijo de las Flores: florecimiento interior, autoconocimiento y autosanación","creatividad y juventud: cauce de las emociones y los sentimientos","inclinación por la herbolaria medicinal y la botánica de ornato; contiene también el conocimiento de las plantas psicotrópicas"],
+Pahtecatl:["señor de la medicina y la herbolaria; el cuidado a los demás","el de las plantas curativas"],
+Tezcatlipoca:["su humear del espejo: verte en tus memorias, lo que somos y queremos ser, el inconsciente, nuestra programación mental"],
+"Tezcatlipoca Ixquimilli":["su humear del espejo: verte en tus memorias, lo que somos y queremos ser, el inconsciente, nuestra programación mental"],
+Tlazohteotl:["tierra amorosa y protectora: recicla, hace composta, crea con lo que otros desechan","la señora que genera por medio del amor","calor de la Tierra: cariño, amor y protección"],
+"Xipe Totec":["cambia siempre de piel: actitudes, identidad, ideologías; transformación continua","depuración constante de actitudes para reacomodar y ordenar la vida"],
+Itzpapalotl:["mariposa de obsidiana: guerrera que acompaña a otros en sus infiernos","energía femenina de la noche: intuición, sensibilidad y fuerza interna"],
+Xolotl:["el Gemelo: guía a las almas al inframundo; guardián de la compañía incondicional","el compañero ideal: participativo, servicial y desprendido","el Lucero de la Tarde: resguarda al Sol alumbrando la noche, gemelo del Lucero de la Mañana","el complemento que ayuda a salir de las situaciones de riesgo: luminosidad llena de madurez"],
+Yaotl:["el Enemigo: parte importante de Tezcatlipoca Yayauhqui, el Humear del Espejo Obscuro","la capacidad de evaluar las actitudes extrañas para evitar conflictos posteriores"],
+Chalchiuhtotolin:["guajolote de jade, nahual de Tezcatlipoca: el ego inflado y su limpieza","disciplina y servicio: la hermosura interna del jade"],
+Tonatiuh:["portador de los tona: la luz que nutre y guía, luz en la oscuridad","calor, resplandor y fuerza; carácter cálido y confiable"],
+Xochiquetzalli:["floreciendo desde adentro: belleza humana, las artes y los talentos","la hermosura en todo lo existente, con depuración constante","lo Hermoso en la Naturaleza: la belleza circundante —flores, colores y paisajes— y todo lo que da placer visual y eleva la esencia espiritual","personas bellas física y espiritualmente, ligadas a las expresiones artísticas; logran lo que se proponen con tenacidad y fuerza de voluntad, y dominan el colorido, la danza y la creatividad"],
+Centeotl:["el generador del sustento","principio generador de los sustentos: el maíz y las plantas alimenticias"],
+Itztli:["Tezcatlipoca en la obsidiana obscura","la obsidiana: el filo para separarte de lo que ya no es tuyo"],
+Piltzintecuhtli:["el señor niño","lo que apenas empieza: asombro y comenzar de nuevo"],
+Ixnextli:["cualidades psíquicas ligadas al estado de ánimo, sobre todo en la juventud"],
+Chicomecoatl:["Siete Serpientes: los siete nutrientes del maíz, esencia femenina","fertilidad y sustento"],
+Itztlacoliuhqui:["el Cuchillo de Obsidiana, Tezcatlipoca oscuro: frialdad, dureza y depuración de lo que vale la pena conservar"],
+Ixcuinan:["facultad de Tezcatlipoca en las señoras de edad madura","ave augural: predecir y calcular sucesos a futuro"],
+Chantico:["calor femenino del hogar: cariño que cohesiona la unidad familiar","calidez en el trato diario y seguridad para los seres cercanos"],
+Itztapaltotec:["con Xipe Totec: los cambios de piel de la tierra y el orden en cada ser humano"],
+"Cuauhtli Ocelotl":["águila y ocelotl: procurar ser ambos en la vida cotidiana"],
+Tlahuizcalpantecuhtli:["el señor de la casa del amanecer","luminosidad que guía para no perderse en los caminos de la vida"],
+Huitzilopochtli:["el colibrí zurdo, el Colibrí del lado izquierdo","la voluntad a toda prueba"],
+Yayauqui:["Tezcatlipoca negro, el espejo negro","el despertar de la conciencia y del ser interno"],
+Xilonen:["la madre de los jilotes: el maíz tierno","honrar lo que apenas empieza, sin exigirle que ya esté terminado"],
+Ilamatecuhtli:["la Señora de la Dualidad","la tierra anciana: la sabiduría recogida durante el año"],
+"Teteo Inan":["la Tierra envejecida, madre de piel arrugada que ya dio sus frutos"],
+Mixcoatl:["a quien se consagra la caza"],
+Uiztocihuatl:["ligada a las mujeres que producen y distribuyen la sal"]};
+/* Sin definición en los documentos: solo traducción literal del náhuatl (se marca como tal). Chalmecatecuhtli: sin traducción, por confirmar. */
+const LIT={}; /* desde el 29-dic-2026 los 5 nombres salen del libro y viven en EP */
+const ALIAS={"Xipe Tótec":"Xipe Totec","Chantihco":"Chantico","Ixcuina":"Ixcuinan","Cicpactonal":"Cipactonal","Oxomoco":"Oxomohco"};
+/* Nombre en español junto al náhuatl: sale de tus documentos (Fanny, Anarely, Tabla 4, Cosmogónica §4, §6 y §8) y, desde el 29-dic-2026, del libro (pp.72–80) donde faltaba o había una descripción. Vacío = pendiente. */
+const EP={Cipactonal:"dios de los calendarios y la astrología",Oxomohco:"diosa de la adivinación, el tejido y las parteras",Ixquimilli:"",Yaotl:"el Enemigo",Tonacatecuhtli:"Señor de Nuestro Sustento",Tonacacihuatl:"la Señora de la energía femenina",Quetzalcoatl:"la Serpiente Hermosa",Tepeyolohtli:"el corazón de los montes",Huehuecoyotl:"el Coyote Viejo",Chalchiuhtlicue:"la señora de la falda de jade",Tecciztecatl:"el portador del caracol",Tlalocantecuhtli:"el señor del licor de la tierra",Tlaloc:"el señor del licor de la tierra",Mayahuel:"la fuerza de la Luna concentrada en los magueyes",Xiuhtecuhtli:"el señor del fuego y del calor celeste",Mictlantecuhtli:"el señor del reposo y la quietud",Xochipilli:"el Hijo de las Flores",Pahtecatl:"el de las plantas curativas",Tezcatlipoca:"el espejo humeante","Tezcatlipoca Ixquimilli":"el espejo humeante",Tlazohteotl:"el generador del amor y del cariño","Xipe Totec":"el que cambia siempre de piel",Itzpapalotl:"la mariposa de obsidiana",Xolotl:"el Gemelo, perro del inframundo",Chalchiuhtotolin:"el guajolote de jade",Tonatiuh:"el que emana luz",Xochiquetzalli:"lo hermoso en la naturaleza",Centeotl:"el generador del sustento",Itztli:"Tezcatlipoca en la obsidiana obscura",Piltzintecuhtli:"el señor niño",Ixnextli:"la del rostro cubierto con ceniza",Chicomecoatl:"Siete Serpientes, esencia femenina del maíz",Itztlacoliuhqui:"el Cuchillo de Obsidiana",Ixcuinan:"la madre que conoce por el rostro",Chantico:"la que está dentro del hogar",Itztapaltotec:"Nuestro Señor Laja","Cuauhtli Ocelotl":"águila y ocelotl",Tlahuizcalpantecuhtli:"el señor de la casa del amanecer",Huitzilopochtli:"el colibrí zurdo",Yayauqui:"Tezcatlipoca negro, el espejo negro",Xilonen:"el maíz tierno, la madre de los jilotes",Ilamatecuhtli:"la señora de la dualidad","Teteo Inan":"la madre de los elementos de la naturaleza",Mixcoatl:"la Serpiente Nebulosa",Uiztocihuatl:"la Señora de las Salinas",Uauantli:"El Rayado",Chalmecatecuhtli:"el Señor de Chalman",Metztli:"la Luna",Ehecatl:"el Viento",Tlaltecuhtli:"el señor de la Tierra",Ixtlilton:"el pequeño rostro negro","Citlalin i cue":"la de la falda de estrellas",Macuilxochitl:"Cinco Flor",Mictlancihuatl:"la Señora del lugar del reposo"};
+const RX=new RegExp([...Object.keys(GL),...Object.keys(EP),...Object.keys(LIT),...Object.keys(ALIAS)].sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|"),"g");
+function M(s){const seen=new Set(),r=[];(String(s).match(RX)||[]).forEach(k=>{const n=ALIAS[k]||k;if(!seen.has(n)){seen.add(n);r.push([k,n])}});return r}
+/* E(campo) → "Nombre, frase corta  ·  Nombre, frase corta" */
+function E(s){const m=M(s);return m.length?m.map(([k,n])=>k+(EP[n]?", "+EP[n]:LIT[n]?", "+LIT[n]+" (trad. literal)":"")).join("  ·  "):String(s)}
+/* gl(campo[, definición a omitir]) → " — descripciones completas" o "" */
+function gl(s,skip,bk){const m=M(s),r=m.map(([k,n])=>{const q=t=>t.toLowerCase().replace(/^(el|la|los|las) /,""),ep=q(EP[n]||"");return[k,(GL[n]||[]).concat(bk&&LIB[n]&&!bk.has(n)?(bk.add(n),[LIB[n]]):[]).map(x=>{const t=x.replace(/^(el|la|los|las) /i,"");return ep&&(t.toLowerCase().startsWith(ep+": ")||t.toLowerCase().startsWith(ep+", "))?t.slice(ep.length+2):x}).filter(x=>q(x)!=ep&&(!skip||q(x)!=q(skip))).join("; ")]}),e=r.filter(x=>x[1]);
+ return e.length?" — "+e.map(x=>(m.length>1?x[0]+": ":"")+x[1]).join("  ·  "):""}
+
+/* ===== V1.8 · 6-dic-2026 · del Libro (Meza/Cauzard): Volátiles pp.81–82 · 20 Fracciones pp.85–88 · Yaotl = «El Enemigo» (acompañantes, lista alfabética).
+   Fracciones: se omite en pantalla/PDF la frase de cierre fija del libro («Las cualidades se combinan con las características de cada cuarto»); queda íntegra en la Cosmogónica V1.8.
+   Erratas de imprenta evidentes corregidas aquí («medicial», «conducat hamana»); en la Cosmogónica V1.8 se conservan como [sic]. ===== */
+const VOL={"Alotl": "Es la ligereza en las actitudes, colorido en el vestir, representa la variedad de las emociones y estados anímicos, pero muy introvertido en lo que concierne a su persona.", "Cacalotl": "Son personas orgullosas de lo que poseen. Son muy vanidosos y celosos con todo lo que les concierne, pero muy fieles en sus relaciones. Viven en grupo. Les gustan todo lo que brilla, lo llamativo, atesoran, ahorran.", "Chicuauhtli": "Representa la constante evaluación serena e imperturbable. Son personas que nunca actúan por impulso, son reflexivas, pacientes y centradas. La intuición y el intelecto se activan desde las primeras horas de la noche.", "Cuauhtli": "Esplendoroso, con decisión, impetuosidad y fuerza en los objetivos, el águila busca siempre la libertad de acción y toma rápidamente sus decisiones dando en sus objetivos con precisión.", "Cochotl": "Es alegría en la vida, tienen belleza física, facilidad de expresión y atracción por el colorido. Aprender a repetir las cosas, tienen una gran memoria.", "Huexolotl": "Para ser un Quetzalcoatl hay que dominar los egos exaltados y la importancia personal transformando las actitudes en obras transparentes y hermosas como los reflejos de jade. Representa el equilibrio del ego, es centrado, es trabajo. Son seres serviciales.", "Quetzalhuitzitzilli": "Son personas muy activas, de presencia hermosa, que interiormente buscan la forma de elevar su espiritualidad por medio de la aplicación en la vida cotidiana de sus valores internos.", "Quetzaltototl": "Representa a quienes se elevan de su condición a través de la deducción y el entendimiento para alcanzar la luminosidad interna en esencia y espiritualidad. Se salen de la normalidad con cuidado, con belleza, se elevan de la condición humana.", "Tecolotl": "Es sabiduría, capacidad de reflexión, paciencia, meditación y concentración. Aprovechamiento de las fuerzas que se activan durante la noche.", "Tizapapalotl": "Representa la energía solar que nutre e inspira la libertad y la volatilidad del pensamiento. Centralidad, intelecto y creatividad. No es ave, reina en el centro.", "Tohtli": "Impulsividad, juventud y arrojo. Les gustan volar muy alto, son ágiles en sus movimientos y de apariencia agradable. A pesar de su sensibilidad, son tenaces hasta alcanzar sus objetivos.", "Xiuhuitzitzilli": "La fuerza de voluntad a toda prueba para la actividad, la constante movilidad, su presencia es hermosa, son personas agradables y apreciadas.", "Zollin": "Representa el calor del Sol. En las personas se traduce como afecto, calidez humana, confianza que irradian con luminosidad interna. Son realistas con los pies en la Tierra. Su trato es agradable pero enérgico."};
+const FR=[["Centeotl-Xochipilli", "La primera de las fracciones, al pertenecer al mismo contexto solar y el principio generador de los sustentos y la botánica, otorga a las personas características de creatividad y florecimiento del intelecto y de la intuición como sustento del ser interno."], ["Pahtecatl-Cipactonal", "La segunda de las fracciones, otorga a las personas un Tonalli, energía de luz y de calor, muy fuerte con las cualidades de activar el conocimiento de las formas de curar, sobre todo con plantas medicinales."], ["Mictlantecuhtli-Mictlancihuatl", "La tercera de las fracciones otorga a las personas la cualidad de una constante evolución sin derecho a estancarse; y el impulso a un cambio en todas las personas que nos rodean con un alto sentido de reflexión, utilizando siempre la sugerencia sutil."], ["Ehecatl-Quetzalcoatl", "La cuarta de las fracciones, como energía vital y principio de la vida, otorga a las personas el trabajo constante de mantenerse en el centro de sus cualidades, para que sea siempre positiva la labor de ser el impulsor y portador de todo aquello que nos es amable en la vida."], ["Xochipilli-Tecciztecatl", "La quinta de las fracciones otorga a las personas la inclinación por el conocimiento de la herbolaria medicinal, la botánica de ornato y el conocimiento de las plantas psicotrópicas; además el conocimiento de los ciclos lunares y el despertar de la conciencia y de los sentidos en los seres humanos, en una constante evolución."], ["Xochiquetzalli-Xochipilli-Macuilxochitl-Centeotl", "La sexta de las fracciones otorga a las personas, al pertenecer al mismo contexto solar, otorgan a los hombres y a las mujeres las cualidades de la creatividad."], ["Tlalocantecuhtli-Tlaloc", "La séptima de las fracciones otorga a las personas una fuerza imponente que todo lo arrasa o que apenas moja que debe aprender a situarse en el centro de sus emociones sin pasar en segundos de un extremo al otro."], ["Mictlantecuhtli-Mictlancihuatl", "La octava de las fracciones otorga a las personas las cualidades del reposo, la transmutación, el cambio y el constante renacimiento."], ["Tlahuizcalpantecuhtli", "La novena de las fracciones otorga a las personas las cualidades del Lucero de la Mañana, él que anuncia la llegada del Sol naciente cuando va delante de él. Es el flechador del Sol, cuando, armado con el haz de flechas, cruza por el disco solar."], ["Mixcoatl", "La décima de las fracciones otorga a las personas las cualidades relacionadas con los cambios de piel de la Tierra y la depuración cíclica de la conducta humana; además de limpieza y purificación, y una gran capacidad de decisión y fuerza de voluntad para emprender objetivos con una definida finalidad."], ["Xochipilli-Macuilxochitl", "La décima primera de las fracciones otorga a las personas los dones de la expresión artística por medio de la creatividad, para que las cualidades también se manifiesten en la parte oscura del día."], ["Tonatiuh", "La décima segunda de las fracciones otorga a las personas las cualidades de la actividad con toda la fuerza de la actividad solar, la luminosidad y el calor humano."], ["Tezcatlipoca-Ixquimilli", "La décima tercera de las fracciones otorga a las personas la cualidad de la introversión y del conocimiento de nuestro ser interno y la cualidad de ver lo que ha pasado, lo que está pasando en el presente y lo que puede pasar en el futuro por medio de los recuerdos."], ["Xipe Totec", "La décima cuarta de las fracciones otorga a las personas las cualidades de una depuración cíclica a nivel físico y en actitudes con suma responsabilidad."], ["Macuilxochitl-Centeotl-Itztlacoliuhqui", "La décima quinta de las fracciones otorga a las personas cualidades creativas que le dan destreza en los deportes, los juegos, la danza, la retórica, el canto y la poesía y las actividades del intelecto para conseguir un florecimiento interno."], ["Mayahuel", "La décima sexta de las fracciones otorga a las personas las cualidades del trabajo comunitario, de la unión y de la lucha por el bien común, sin apartarse del origen y el principio y el respeto a todos los seres que son los hijos de la tierra."], ["Tlazohteotl", "La décima séptima de las fracciones otorga a las personas las cualidades de cariño, serenidad, protección, actividad y transformación."], ["Mictlantecuhtli-Mictlancihuatl", "La décima octava de las fracciones otorga a las personas las cualidades del reposo, la transmutación, el cambio y el constante renacimiento."], ["Chalchiuhtlicue", "La décima novena de las fracciones otorga a las personas las cualidades del agua horizontal que corre en las venas de la Tierra, es decir, la fluidez; con los riesgos de su extremosidad."], ["Xochiquetzalli", "La vigésima de las fracciones otorga a las personas las cualidades de todo lo bello de la Naturaleza que existe en el mundo y una grata presencia física."]];
+const VG=(s,full)=>{const k=s.split(" — "),m=k[0]+", "+k.slice(1).join(" — ");return full&&VOL[k[0]]?m+" — "+VOL[k[0]]:m};
+const HG=i=>{const g=gl(FR[i][0]),f=FR[i];return " — Fracción "+(i+1)+" · "+f[0]+": "+f[1]+(g?"  ·  "+g.slice(3):"")};
+
+/* ===== V1.9 · 6-dic-2026 · 2.ª tanda del Libro (Meza/Cauzard) · fuente Libro (máxima confianza)
+   · Animales de la noche pp.83–84 (los 9; coinciden con la Tabla 4) · Acompañantes pp.72–80 · 20 Signos pp.53–57 + tabla de palabras clave p.57 · 13 Numerales pp.58–60.
+   Los glosarios cortos de Fer U (Clase / Web+Fer) se conservan; el texto del libro se AGREGA al final como una definición más (una sola vez por ficha).
+   El cálculo no cambia: SD, TC y AC no se tocan (las diferencias con los corchetes del libro se declaran en la Cosmogónica V1.9).
+   Erratas de imprenta evidentes corregidas aquí; en la Cosmogónica V1.9 constan como [sic]. ===== */
+const LIB={"Oxomohco": "Es la parte femenina de la tierra, donde los ancestros trazaron con sus pies las veredas. Representa para nosotros los caminos de la vida que cotidianamente recorremos.", "Centeotl": "La leyenda dice que es hijo de Piltzintecuhtli, El Señor Niño, y Xochiquetzalli, La Flor Preciosa, y de su cuerpo nacieron el ichcatl, el huauhtzontli, el huauhtli, la chian, el camohtli, el maíz, y las frutas y los frutos de la Tierra. Representa en las personas la capacidad de proveer con actitudes positivas el apoyo necesario a quienes lo necesiten. Además de manifestar creatividad en todo lo que se emprende. Es creatividad, sustento y sensibilidad.", "Cuauhtli Ocelotl": "Conjunto de cualidades que significan, el ser audaz y mesurado, osado y cauteloso, y toda la gama de atributos que las órdenes de los guerreros Cuauhtli y Ocelotl debían desarrollar.", "Chalchiuhtlicue": "Simboliza a los ríos, arroyos, lagos y lagunas. Es el agua que corre en las arterias de la tierra. Sus características son similares a las del signo Atl, El Agua: transparencia, amoldamiento, fluidez. Son muy sensibles, pero con mucha fuerza de voluntad, se amoldan a cualquier situación; en su forma de ser actúan siempre con transparencia. Representa fluidez, tenacidad, constancia, amoldamiento a las circunstancias, transparencia y limpieza espiritual.", "Chalchiuhtotolin": "Representa el vencimiento del ego inflado de las personas que se creen más importantes que las demás. Son apreciados, llenos de hermosura interna y espiritual. Fluidez, perseverancia, amoldamiento a las circunstancias y transparencia en las acciones cotidianas emanan de la transformación.", "Chalmecatecuhtli": "Representa la cualidad centrada en el poder de la reflexión. Es una cualidad especial que permite comprender plenamente lo que es la vida y lo que realmente es la muerte, como un proceso de constante transformación.", "Chantico": "Representa al calor femenino de las mujeres que habitan en cada morada que recibe al varón envolviéndolo en un velo de cariño. Dentro del hogar, se junta el calor que viene del cielo y el calor que brota de las entrañas de la tierra: Xiuhtecuhtli y Huehueteotl. Representa también la calidez en el trato diario, cariño y fuerza que infunde seguridad en sus seres cercanos.", "Chicomecoatl": "Que nutren a cada grano de maíz. Son personas que aman la Tierra y el trabajo que representa la siembra, el cuidado y la cosecha y pueden manifestar su cariño con expresiones de creatividad.", "Citlalin i cue": "El cielo estrellado es un símbolo del espacio abierto que el espíritu necesita para deshacer bloqueos. Significa libertad y cada estrella es un logro que necesitamos alcanzar. Es la esencia femenina de las estrellas, que se convierte en nuestra mente en una visión profunda para el trabajo con madurez y con los pies bien cimentados en la Tierra.", "Huehuecoyotl": "Está vinculado con la danza y con la sexualidad. Es agilidad, danza, ejercicio, ritmo y musicalidad. Significa, por la palabra huehue, edad madura, y representa la forma de activar la sexualidad en las personas mayores por medio de la danza. Está vinculado con la danza y con la sexualidad.", "Huitzilopochtli": "Representa la capacidad de decisión y de la fuerza de la voluntad. Son personas muy activas y saben el momento justo de actuar.", "Ilamatecuhtli": "Llena de sabiduría y experiencias femeninas que condensan todos los pasos de la vida adquiridos por una mujer desde la niñez hasta lograr un estado respetable de ser Ilama.", "Itzpapalotl": "Esencia femenina que se activa solamente durante el período cotidiano de obscuridad, desde que el Sol se oculta hasta que vuelve a salir al otro día. Son personas con una visión profunda para escudriñar el alma humana. Es intuición, sensibilidad y fuerza interna.", "Itztapaltotec": "Es la parte importante de los ordenadores que significa orden en todas las cosas y sucesos que vivimos. Literalmente es el Señor de las Lajas veteadas de colores.", "Itztlacoliuhqui": "Representa la fecundidad intelectual, creativa, muy realista, y la sexualidad que se manifiesta en todos los aspectos de la vida. Significa frialdad y dureza; es parte del despertar del ser interno en una constante depuración de lo que vale la pena conservar.", "Itztli": "Asociada con el Tezcatlipoca Obscuro, es la cualidad que nos permite penetrar y conocer aquello que está en el fondo de nuestro pensamiento. Acceder al humo extenso de nuestra memoria con la agudeza de una navaja de obsidiana, para así comprender el origen de nuestras necesidades, actitudes y comportamientos.", "Ixcuinan": "Es una facultad de Tezcatlipoca que se manifiesta en las personas de edad madura. Representa la capacidad de las mujeres de experiencia de mirar el rostro de las personas y conocer las dolencias de la gente y dar siempre solución y buen ejemplo. Son sensibles y sabias.", "Ixnextli": "Es la juventud se despierta en las mujeres al máximo los sentidos. Cuando es muy agudo ese despertar, el temor a la reacción de quien convive con ellas hace que lo disimulen. El nombre es el resultado de la metáfora, de cubrir el rostro con cenizas. Son cualidades psíquicas que no tienen ninguna relación con el mundo material puesto que se manifiestan según se presenten estados de ánimo en cada persona, principalmente en la juventud emanadas de una fuerza femenina que se proyecta.", "Ixtlilton": "Espíritu juvenil, con sensibilidad para conocer lo que les sucede a las personas con las que se convive, con voluntad de apoyo para quien necesite realmente una ayuda.", "Macuilxochitl": "Representa la expresión corporal por medio de los deportes, juegos, danza, teatro, oratoria, poesía, canto, etc. Son personas de físico agradable y con un cuerpo sano.", "Mayahuel": "Es una esencia femenina que nos une con las fuerzas de la Tierra y con la influencia lunar. Se aprovecha la fecundidad de la Tierra y las fases lunares para desarrollar la sensibilidad, Mayahuel existe dentro del maguey como esencia femenina de la planta y del aguamiel, es símbolo de unión, evolución y despertar de los sentidos a otros niveles de conciencia. Son personas muy creativas y con gran sensibilidad. Es símbolo de unión, evolución y despertar de los sentidos a otros niveles de consciencia.", "Mictlantecuhtli": "Representa las cualidades que el ser posee para reflexionar, transmutar y renovar, ya sean éstas de pensamientos, emociones, biológicas o bioenergéticas. Son personas que no hablan de sí mismas pero que son capaces de transformar su entorno y no dejan que nadie se estanque.", "Mictlancihuatl": "Representa las cualidades que el ser posee para reflexionar, transmutar y renovar, ya sean éstas de pensamientos, emociones, biológicas o bioenergéticas. Son personas que no hablan de sí mismas pero que son capaces de transformar su entorno y no dejan que nadie se estanque.", "Mixcoatl": "Pertenece al contexto de los elementos ordenadores del universo. Vista desde la tierra marca los momentos de siembra y cosecha según su posición en el cielo. En las personas es la cualidad de mantener un orden cíclico en la vida y en su entorno.", "Pahtecatl": "Representa a quienes se dedicaban a curar los males por medio de las plantas curativas. Actualmente son las personas que tienen la cualidad de interesarse o relacionarse en la práctica de la salud desde la medicina tradicional, que pueden curar con la palabra, con sus manos o que tienen una estrecha relación con la herbolaria medicinal.", "Piltzintecuhtli": "Es la luz que hace que apreciemos el colorido circundante. En las personas es la cualidad de la juventud constante aún en la madurez. Para los seres humanos significa juventud, luminosidad percepción y creatividad. Con una marcada tendencia a expresarse con el arte que tenga relación con el colorido de la naturaleza.", "Quetzalcoatl": "Representa al conjunto de elementos que originan la vida. Representa la fértil creatividad que conlleva a buscar la espiritualidad. En los seres humanos es uno de los grados máximos de sabiduría equiparándose en importancia con Tezcatlipoca. Un Quetzalcoatl conjuga el conocimiento global de toda la ciencia con la espiritualidad. Representa a quienes se elevan de su condición humana para alcanzar la hermosura interna en esencia y en espíritu.", "Tecciztecatl": "El linaje de quienes conocen los secretos simbólicos de la espiral. Representa a las fuerzas de Metztli, La Luna, que activan a las mareas y la fecundidad de los seres humanos y de la naturaleza; que regula los líquidos, como la sabia de las plantas, el flujo sanguíneo y el nivel de los mares y las lagunas. Son personas que les gusta evolucionar.", "Tepeyolohtli": "Representa aquello que se resguarda en las profundidades de nuestro ser interno. Constituye los estados profundos de la conciencia humana. Significa autoevaluación constante, introspección, control de las emociones y fuerza interna que hay que aprender a equilibrar.", "Teteo Inan": "Produce múltiples hijos, semillas y frutos que son cosechados.", "Tezcatlipoca": "Es la gran conciencia universal y el desarrollo interno de los seres humanos. Es el conocimiento de nuestro ser interno y de la esencia de todas las cosas. Son personas intuitivas y sensibles que alcanzan otros niveles de conciencia. Es aprender a integrarse a la noche para aprovechar las condiciones que se activan con la oscuridad. Es también una cualidad de poder predecir y calcular sucesos a futuro por medio de una mentalidad despierta hacia ese tipo de ejercicios.", "Tlaloc": "Se produce al evaporar el calor del Sol el agua de mares, lagunas y ríos. Al convertirla en vapor, se convierte en nubes que descargan su lluvia y humedad fertilizando los campos. En los seres humanos, Tlaloc se convierte en actitudes con el riesgo de convertirse en una tormenta desastrosa o una llovizna que apenas moja. También son las actitudes que refrescan las situaciones si se está en el centro de sus cualidades entre los extremos de destrucción y de pasividad. Es la fuerza de la tormenta, empuje y acometividad. Es la lluvia que fertiliza los campos.", "Tlahuizcalpantecuhtli": "Es luminosidad que sirve de guía para no perderse en los caminos de la vida. Luminosidad propia, confianza. Se presenta nuevamente la cualidad de ser ejemplos a seguir, son la luz que sirve para alumbrar el sendero de otras personas.", "Tlalocantecuhtli": "Aporta las cualidades en el ser humano que nos permiten no sólo apreciar los extremos sino aprender a moldearlos y alcanzar centralidad, fuerza y suavidad en las formas en que tomemos nuestras decisiones o nos comportemos hacia los demás.", "Tlaltecuhtli": "Es la vinculación del ser humano con todo lo que hay en la superficie de la Tierra, in Tlalticpac; representa al carácter firme y los criterios sólidos dirigidos al trabajo comunitario.", "Tlazohteotl": "Representa el calor de la Tierra, las cualidades internas que nos permiten comprender la vida y la existencia, así como sus subsecuentes enseñanzas para que podamos hilarlas al eje de nuestros razonamientos, sentimientos, emociones e instintos y poder generar actitudes sanas de cariño, resguardo, comprensión y ayuda hacia nuestro entorno. Es cariño, protección y responsabilidad con las personas cercanas. Son personas muy amorosas y protectoras.", "Tonacatecuhtli": "Como acompañantes del día Cipactli y de la primera trecena del Tonalpohualli, Ce Cipactli representan la objetividad de las acciones y de los propósitos, así como la luminosidad que irradia responsabilidad, confianza, calidez y seguridad. Representan carácter enérgico, amable, centrado y con cualidades de mando.", "Tonatiuh": "Es el Sol, el que porta el calor y la luz. En las personas se traduce como afecto, calidez humana, confianza que irradian con luminosidad interna; su trato es amable pero enérgico. Significa calor, resplandor, luz, carácter cálido y confiable que irradia hacia las personas y los seres con los que se convive. Es uno de los grados que son siempre centro de atención.", "Uauantli": "Con la pintura corporal de rayas rojas, representa el trabajo de la Tierra, y en sí mismo es gradualmente transformarse internamente buscando un orden en el subconsciente, estructurando con cuidado las ideas y actitudes para poderlas proyectar.", "Uiztocihuatl": "Representa a la esencia femenina del agua que corre sobre la tierra. Estudiaban y realizaban los procesos de extracción e industrialización de este importante producto. Cualidades de laboriosidad y dedicación a sus labores con tenacidad y firmeza.", "Xilonen": "Lo representa una joven madre con esencia femenina que irradia frescura y vigor juvenil. Son personas muy críticas, sutiles y de físico agradable.", "Xipe Totec": "Representa en la naturaleza las etapas de cambio de piel de la tierra en una depuración necesaria. Como concepto cíclico de cambio en la Naturaleza, así también se manifiesta en las personas en una constante depuración de actitudes tanto internas como externas que sirven para reacomodar y ordenar nuestra vida. Significa transmutación evolutiva en forma constante.", "Xiuhtecuhtli": "Cualidades que representa en los seres humanos: la rectitud, la centralidad, la justicia y la honestidad. Centralidad, don de justicia, honorabilidad y rectitud. Son personas en quienes se puede confiar plenamente. Por su gran responsabilidad son un buen ejemplo para que otros los sigan. Es quien está colocado en el centro de nuestro universo personal con la mariposa de turquesa en el pecho. Como concepto cíclico de cambio en la naturaleza, así también se manifiesta en las personas; en una constante depuración de actitudes tanto internas como externas que sirven para reacomodar y ordenar nuestra vida."};
+const SIGT=["Son personas con principios firmes, con iniciativa, tenacidad y enérgicas. Son conscientes de su gran responsabilidad en cualquier asunto en que se involucren. Tienen cualidades para dirigir y guiar. Como líder se les tiene plena confianza. No deben abusar de esas cualidades.", "Son personas con facilidad para la comunicación. Se les llama los sembradores porque portan las semillas de las ideas de un lado al otro. Tienen cualidades para infundir aliento en situaciones muy comprometidas. La parte negativa de Ehecatl es lo extremoso en sus actitudes, pues pasan de un estado pasivo a un estado sin control aparente.", "Son personas muy protectoras. Les sobra amor para compartirlo con sus seres queridos. Están al pendiente de las necesidades de los demás. Como aspectos negativos está el sobreproteger a sus seres amados convirtiéndolos en personas inútiles que no sepan valerse por sí mismas o negarse a sí mismos lo que necesitan para darlo a los demás llegando a inútiles actitudes de sacrificar bienestar por otras personas.", "El potencial de la sexualidad se puede aprovechar para acrecentar otras posibilidades sensoriales, además de las habituales, generando la fuerza interna necesaria para emprender con decisión las tareas. Un aspecto negativo sería practicar la sexualidad sin el control adecuado, convirtiendo el placer en algo excesivo, en uno de los vicios que los seres humanos tenemos como riesgos en la vida.", "Son personas muy sensibles, desprendidas, que no les gusta atesorar nada. Les gusta cambiar con frecuencia su aspecto personal o el aspecto de su casa. Tienen la facilidad de comunicarse con el pensamiento con quienes vibran en su misma frecuencia. Pueden con facilidad acrecentar sus pensamientos, concentrándose hasta lograr influir en otras personas. La sensibilidad de su piel les sirve en para percibir los cambios atmosféricos. Son de una inteligencia muy despierta, tanto que Coatl se ha tomado como un símbolo de sabiduría.", "La cualidad principal es la reflexión. Son personas que saben valorar sus anhelos y las cualidades ajenas susceptibles de transformación. Después de una profunda valoración, son temerarios hasta conseguir sus objetivos. No les gusta hablar de ellos mismos, y se dice que son introvertidos, muy encerrados dentro de sí mismos.", "Son personas que siempre están atentos a lo que sucede a su alrededor. Tienen buen oído. Viven con la atención despierta al máximo. Son sensibles a los cambios del clima, como el calor y la lluvia. Les agradan los espacios abiertos la libertad y prefieren vivir en el campo pues en las ciudades se sienten aprisionados. Lo negativo sería que son nerviosos e inquietos, muy afectivos llegando incluso al sacrificio por los que aman.", "Son personas muy fecundas en cuanto a la creatividad se refiere. Viven en constante contacto con las influencias de los cambios de las fases lunares. Tienen muy despierto el sentido del gusto, lo cual les proporciona la cualidad de lograr apreciar todo lo placentero de la vida. Un aspecto negativo sería que las principales cualidades los lleven a los extremos del placer y entonces se conviertan en vicios.", "Son personas que tienen en sí la dualidad de la fuerza y la paciencia, como el agua que perfora una roca o la fuerza devastadora de un torrente. Tienen la facilidad para adaptarse a las diferentes circunstancias de la vida. Procuran ser transparentes en sus pensamientos y acciones pues tienen la transparencia del agua. Aprovechan para penetrar en la mente de los demás sugiriendo con sutileza y enseñando lo valioso para el ser humano, así como el agua es absorbida por los materiales afines. Un aspecto negativo sería que al no tener definida la centralidad, se disparen hacia los extremos.", "El Itzcuintli representa la fidelidad, la lealtad hacia quienes ama. Tiene en algún momento de su vida, la pasión por conocer tierras extrañas sin desvincularse del terruño propio pues regresa siempre a su lugar de origen. La parte negativa se centra en convertir la lealtad y la fidelidad en una posesión enfermiza que se manifieste en expresión por medio de los celos hacia las personas queridas.", "Son personas muy alegres y divertidas, de presencia muy agradable, siendo el foco de atracción en cualquier reunión. Emanan sensualidad y atracción hacia el sexo opuesto. La parte negativa se manifiesta cuando su gracia se convierte en superficialidad que no les permite ver todo lo trascendente que tenemos a nuestro alrededor.", "Son personas con inclinación natural por conocer y estudiar las plantas medicinales que sirven para sanar a los seres humanos. Les gusta renovarse continuamente por medio de una autoevaluación de la conducta y de la autocrítica. La renovación como cualidad los lleva a elevarse desde su ser interno despertando atributos diferentes que los hace ser centro en movimiento evolutivo y en constante transformación, como resultado del propio conocimiento interno.", "Son personas fuertes, derechas, con una inteligencia muy despierta. Objetivamente, analizan a fondo todo lo que les interesa; todo lo observan y analizan sin pasión. Nunca pierden sus objetivos pues son personas centradas y poco emocionales. Son muy francos en su trato, irradian confianza aunque son poco afectivos. La parte negativa es la frialdad con que tratan a las demás personas sin demostrar calidez en sus afectos.", "Son personas de hermosa presencia que siempre llaman la atención sin poder evitarlo. Cautos en sus proyectos, son tenaces y decididos en su realización. Calculan con cuidado las probabilidades de triunfo, sus alcances y limitaciones, cuando ya están completamente seguros, entonces actúan. Son personas en las que se puede confiar, son agradables y cariñosas. Tienen don de mando y capacidad para guiar a otras personas. Son sumamente responsables y notables. La parte negativa estriba en que no se les suban a la cabeza todas las cualidades al sobresalir y tener el don de mando.", "Son personas con presencia imponente, y mirada que taladra al ver fijamente. Fuertes y ágiles al mismo tiempo, alcanzan fácilmente las grandes alturas. Su vista es aguda y por extensión se dice que tienen una profunda visión para lograr sus objetivos. Les agrada sobresalir en sus oficios y profesiones pues les gustan los altos vuelos. Como su visión desde las alturas es más extensa, se dice de las personas águila que sus puntos de vista abarcan mejor los pros y los contras de sus propósitos. Aman la libertad de acción pues son dueños de los espacios ilimitados. Su expresión es de esplendencia y seriedad, son inteligentes y decididos. La parte negativa es que abusen de su presencia y porte, influyendo en otras personas para su provecho personal.", "Son personas llenas de habilidades prácticas. Saben aprovechar al máximo lo que otros ya han desechado. Su experiencia les otorga seriedad y confianza en sus opiniones. Viven más años que los demás. Lo negativo es que en la mayoría de edad, como viven más tiempo, conviven con otras generaciones que no los entienden y se vuelven taciturnos y malhumorados.", "Son personas sumamente activos e inquietos. Suelen estar involucrados en diferentes casas y logran salir adelante con todo. Constantemente están emprendiendo algo o llevando a cabo tareas que contengan gran actividad en forma incansable. Son muy creativos y excelentes compañeros y de ellos se logra apoyo de cualquier tipo. Generalmente destacan porque resplandecen con su propia luminosidad interna la cual trasciende a su exterior haciendo que la gente los acepte con confianza. La parte negativa es que les gusta que los demás realicen lo que a ellos se les ocurre.", "Son personas con el sentido de la curiosidad muy despierto y sumamente activo, con un equilibrio formidable entre lo intuitivo y lo razonado. Les atrae llegar al origen de las cosas y de las situaciones, examinando detalle por detalle como si fueran cortando capa por capa hasta llegar al núcleo central de lo que están examinando. Su intelecto les permite escudriñar en las situaciones más difíciles y prever los resultados. La parte negativa es que son muy fríos en sus relaciones porque todo lo someten a evaluaciones y críticas exhaustivas.", "Son personas sumamente imaginativas, creativas y fértiles en obras que deseen llevar a cabo. La fuerza de la lluvia les proporciona decisión y tenacidad para lograr los objetivos. Son suaves y amorosos cuando su espíritu está en paz. Es necesario mantenerlos justo en el centro de los dos extremos porque pueden pasar de un estado dulce y apacible a un extremo furibundo y destructor.", "Son personas que llevan a buen término todas sus las metas propuestas con objetivos claros y definidos. Tienen la sensibilidad que da origen a la creatividad artística. Tienen la facilidad de poder expresar y compartir los sentimientos del espíritu por medio de la poesía, el canto, la música, la danza, la pintura y en general todo lo que se refiera al arte aglutinado en la frase, in xochitl in cuicatl, la flor y el canto."];
+const SIGK=[["Primacía", "Inicio", "Liderazgo", "Responsabilidades"], ["Aliento vital", "Inspiración", "Comunicación", "Volubilidad"], ["El recinto", "Protección", "Cariño", "Exceso de control"], ["Sexualidad", "Cautela", "Rapidez", "Objetividad"], ["Sensibilidad", "Cálculo", "Sabiduría", "Matemática"], ["Trasmutación", "Introversión", "Reflexión", "Reposo"], ["Agilidad", "Sensibilidad", "Atención", "Inquietud"], ["Fecundidad", "Ingenio", "Placer", "Exceso"], ["Fluidez", "Fuerza", "Pasividad", "Moldeabilidad"], ["Lealtad", "Compañerismo", "Tendencia a viajar"], ["Gracia", "Superficialidad", "Sensualidad", "Carisma"], ["Renovación", "Evolución", "Desarrollo", "Transformación"], ["Intelecto", "Curiosidad", "Inteligencia", "Dureza"], ["Responsabilidad", "Magnificencia", "Cautela", "Objetividad"], ["Libertad", "Visión aguda", "Impetuosidad", "Magnificencia"], ["Practicidad", "Aprovechamiento", "Longevidad"], ["Hiperactividad", "Creatividad", "Impulsivos", "Compañerismo"], ["Intuición", "Inteligencia", "Curiosidad"], ["Fuerza", "Pasividad", "Renovación", "Obstinación"], ["Belleza", "Arte", "Sensibilidad", "Tenacidad"]];
+const NUMT=["Ce ejemplifica la unidad, significa el principio y el origen que todo debe tener. Representa la individualidad del ser humano con todo su conjunto de actitudes, pensamientos y emociones.", "Ome nos habla de la dualidad a través de todo lo que es simétrico partiendo de dos elementos que a pesar de ser opuestos son complementarios. Está representado en nuestro cuerpo con nuestros brazos y manos, así como con nuestros dos hemisferios cerebrales. Es el principio de unión, complemento, formación y ambivalencia.", "Yei está asociado al agua y a nuestra sangre que son los líquidos vitales de nuestro cuerpo. Representa la fluidez, la fuerza, la decisión y la flexibilidad. También nos hace referencia al hijo como producto de la dualidad creadora, el complemento de la tríada.", "Nahui es uno de los principales factores de la calendárica con el que se involucran la mayoría de los ritmos de la Naturaleza. Las personas se nutren del Tonalli que reciben de los cuatro rumbos del universo, dando fuerza vivificante a su cuerpo y a su espíritu.", "Macuilli se asocia a las habilidades manuales heredadas de nuestros abuelos Toltecah ya que se asocia con el trabajo de las manos. Igualmente nos lleva a pensar en la unión que se da en nuestra mano con sus cinco dedos. Por eso es que este cinco también nos habla del contacto con el mundo exterior y la capacidad de manejarlo.", "Chicuace se refiere al equilibrio de las actitudes impulsivas buscando estados de espiritualidad por medio de la influencia que ejerce Mictlantecuhtli, El Señor del Lugar del Reposo. Es búsqueda constante de la espiritualidad en nosotros.", "Chicome representa las cuatro fases lunares que pasan por un periodo de siete días cada uno, es este el motivo por el cual este numeral se asocia con la influencia de la Luna sobre nuestros pensamientos y emociones. Esta misma actividad lunar afecta a todos los líquidos del planeta, incluyendo nuestros líquidos corporales.", "Chicueyi representa la influencia que proviene de las cuatro direcciones cósmicas del planeta. En el primer conjunto de cuatro se manifiestan las influencias del Cosmos y en las restantes cuatro las influencias de la Tierra sobre todos los seres vivos. Esta conexión entre el Cosmos y la Tierra es lo que nos da el aprendizaje de quienes somos en realidad.", "Chicnahui manifiesta los procesos evolutivos ya que está relacionado íntimamente con Quetzalcoatl que es de quien recibimos sabiduría. Este numeral representa el centro y el principio de la etapa de las experiencias. Quienes nacen en este numeral suelen ser personas centradas y creativas.", "Matlactli se representa uniendo las dos manos, por lo que simboliza lograr la mitad de la realización de los veinte signos que forman la cuenta de los días. En el diez está la dualidad de nuestras manos pues se une la habilidad de una con el equilibrio de la otra. En resumen, es dualidad, reflejo de nuestro espejo y despertar de los sentidos.", "Matlactli ihuan ce es el símbolo de descanso en el proceso de transformación para proseguir después en la espiral de la evolución. Este remanso se expresa en ligereza, facilidad de expresión, ocio y diversión como proceso necesario para completar la siguiente etapa de crecimiento.", "Matlactli ihuan ome proporciona hermosura y luminosidad interior manifestada en un espíritu limpio como la luz del Sol. En el doce se concluye la etapa de las experiencias con evolución de nuestro ser interior que da a las personas un carácter transparente, sereno y confiable.", "Matlactli ihuan yei es una cifra fundamental para conocer los ciclos de los astros como los ciclos de gestación de los seres vivos. Es florecimiento después de haber logrado completarnos. Quien posee el número trece es aquel que después de haber florecido, está en condiciones de poder dar frutos."];
+const ANT={"Coatl": "Son personas muy sensibles, desprendidas, que no les gusta atesorar nada. Les gusta cambiar con frecuencia su aspecto personal o el aspecto de su casa. Tienen la facilidad de comunicarse con el pensamiento con quienes vibran en su misma frecuencia. Pueden con facilidad acrecentar sus pensamientos, concentrándose hasta lograr influir en otras personas. La sensibilidad de su piel les sirve en para percibir los cambios atmosféricos. Son de una inteligencia muy despierta, tanto que Coatl se ha tomado como un símbolo de sabiduría.", "Colotl": "Representan la fuerza complementaria de la centralidad.", "Coyotl": "No se les nota la vejez. Aullan, los ecos, sonidos fantasmas. Libertad, sabiduría, aprendizaje constante, amoldamiento a las circunstancias, apego hacia la noche, las Estrellas y la Luna.", "Itzpapalotl": "Sensibilidad, intuición, capacidad de escudriñar o conocer a las personas desde su interior, gran fuerza interna que debe aprenderse a controlar. Trabajo neuronal en la noche, reflexionar, preparar, ver más allá de las apariencias.", "Ocelotl": "Son personas de hermosa presencia que siempre llaman la atención sin poder evitarlo. Cautos en sus proyectos, son tenaces y decididos en su realización. Calculan con cuidado las probabilidades de triunfo, sus alcances y limitaciones, cuando ya están completamente seguros, entonces actúan. Son personas en las que se puede confiar, son agradables y cariñosas. Tienen don de mando y capacidad para guiar a otras personas. Son sumamente responsables y notables. La parte negativa estriba en que no se les suban a la cabeza todas las cualidades al sobresalir y tener el don de mando.", "Petlazolcoatl": "Se traduce literalmente como Serpiente entrelazado con la humedad. El ciémpies aporta un fuerte arraigo a la Tierra, una sensibilidad hacia todo lo que produce, una valoración de todo lo que la rodea y una capacidad para pasar desapercibido en ciertas situaciones.", "Tecolotl": "Representa la reflexión, la meditación y la concentración.", "Tocatl": "La araña está asociada a la acción de tejer y por extensión se relaciona con los tejidos y con el mecatl, el mecate, la cuerda; representa simbólicamente la acción de bajar, como el Sol que se metía en el poniente para iluminar el mundo obscuro de los sueños, del dormir, el inconsciente.", "Tzinacatl": "Es un animal nocturno, un mamífero volador; tiene una vista relativamente corta pero cuenta con una audición muy desarrollada, es veloz y ágil aún en la obscuridad ya que es capaz de ubicarse por medio del sonido. Representa la capacidad de desarrollar nuestros sentidos por encima de un nivel normal aunque muchas veces no notamos que podemos hacerlo. En una persona representa sensibilidad, fuerza, velocidad, así como una buena capacidad de desarrollar la percepción de su entorno por medio del oído."};
+/* ===== V1.10 · 6-dic-2026 · 3.ª tanda del Libro: trecenas (acompañantes del libro + frase de cualidades), Años/Tlalpilli p.52, Rumbos pp.40-46 ===== */
+const TCT=["Las cualidades de esta trecena son las mismas que tiene como día el signo Cipactli, las cuales son: principios firmes, iniciativa, responsabilidad, don de mando y tenacidad.", "Las cualidades de esta trecena son las mismas que tiene como día el signo Ocelotl, como ser cautelosos, calculadores, meticulosos, seguros, de porte espléndido.", "Las cualidades de esta trecena son las mismas que tiene como día el signo Mazatl, como ser inquietos, sensitivos, atentos a lo que sucede, les gusta estar en libertad.", "Las cualidades de esta trecena son las mismas que tiene como día el signo Xochitl, como tener hermosura y presencia física, arte y creatividad, agilidad, propósitos positivos que hacen que se culmine todo lo que se comienza.", "Las cualidades de esta trecena son las mismas que tiene como día el signo Acatl, como ser inteligentes, analíticos, duros en sus apreciaciones, centrados y poco emocionales.", "Las características de esta trecena son: Reposo, renovación constante, transformación, reflexión y temeridad.", "Las cualidades de esta trecena son: impulsivos y tenaces cuando se proponen conseguir una meta. Son pasivos cuando creen que no vale la pena luchar.", "Las personas nacidas en esta trecena son evolutivas, cambiantes y autocríticas.", "Las personas nacidas en esta trecena son sensibles, desprendidos, su apariencia se renueva cíclicamente, influyen mentalmente en otras personas.", "Las personas nacidas en esta trecena tienen seguridad, dureza, curiosidad, intuición, intelecto activo.", "Las personas nacidas en esta trecena tienen sensualidad, presencia agradable y festiva, facilidad de expresión.", "Las personas nacidas en esta trecena tienen una gran fecundidad intelectual, creativa y realista y una sexualidad que se manifiesta en todos los aspectos de la vida.", "Las personas nacidas en esta trecena tienen la cualidad de ver el rostro y conocer lo que les pasa a las personas y dar siempre solución y buen ejemplo.", "Las personas nacidas en esta trecena tienen fidelidad en su máxima expresión, son curiosos, viajeros y leales a su gente y a su lugar de origen.", "Las personas nacidas en esta trecena representan perseverancia, protección, sustento.", "Las personas nacidas en esta trecena son prácticas, oportunas, tranquilas, calculadoras, saben aprovechar al máximo, materiales y situaciones.", "En esta trecena resaltan la disciplina y el espíritu de servicio, para lograr tener la hermosura interna del jade.", "Las cualidades de esta trecena se sintetizan en que las personas son comunicadores, como una de las características del viento, sembradores, y como defecto el ser de carácter variable hasta los extremos.", "Las personas nacidas en esta trecena tienen osadía, precisión, prestancia; vuelan muy alto que hace destacar y tener esplendidez en las actitudes.", "Las cualidades de esta trecena se originan con el signo Tochtli, quien otorga a estos trece días la fecundidad y el intelecto activo moldeado por las fases lunares."],YRT=[["Cipactonal y Oxomohco", "Los años Tochtli, Conejo, tanto en sus ciclos mayores de 13 años como en los menores de un año, integran las experiencias de lo vivido para generar con creatividad los nuevos proyectos, metas y pensamientos, siempre necesarios para solucionar cualquier situación de manera armónica y fecunda.", "Fuerza creativa; mentalidad inventiva; fecundidad integradora de las experiencias."], ["Quetzalcoatl y Tezcatlipoca", "Los años Acatl, Carrizo, alcanzan las cualidades de firmeza y flexibilidad que representa el carácter y el discernimiento justo; de la misma forma, el fundamento y la toma de decisiones cruciales en la vida de todo ser humano toman su intensidad concentrada durante los ciclos menores y mayores con la cualidad de Acatl.", "Decisiones cruciales; dirección en la vida; calor y fuerza combinada con justicia."], ["Quetzalcoatl y Tezcatlipoca", "Los años Tecpatl, Pedernal, se caracterizan por influir de manera directa en la actividad, ya sea interna o externa, en forma de trabajo, responsabilidades y servicio. Poseedores de la agudeza que nos permite comprender las metas que se alcanzan y el origen que generó dichos objetivos y decisiones que se tomaron en los años anteriores a Tecpatl, guiando así a los seres humanos con la luminosidad que genera la consciencia y el entendimiento.", "Luminosidad y calor en las acciones; trabajo interno y externo; entendimiento profundo de la dirección en la vida."], ["Cipactonal y Oxomohco", "Los años Calli, Casa, son los años ideales para comenzar la planificación y la edificación de proyectos a largo plazo; siendo los años Calli los que nos permiten congregar con disciplina, estructura y estudio, las bases firmes que toda construcción requiere para mantenerse en pie durante generaciones si es necesario y de esta manera brindar resguardo, seguridad y paz interior.", "Estudio; fundamentos firmes y profundos; estructura y disciplina; resguardo."]],RBT={"Tlahuiztlanpa": "Representa el lugar de donde se genera la claridad proveniente de Tonatiuh. Activando la comprensión, la convicción y la amabilidad en las actitudes que, conectadas a las acciones y las conductas, liberan la seguridad en las personas que constantemente buscan el entendimiento a través de las experiencias de la vida. La consciencia y la luminosidad son las consecuencias de saber utilizar y estar siempre alertas con los sentidos despiertos para aprovechar así la enseñanza y el mensaje que cada situación nos otorga en la vida.", "Huitztlanpa": "Las espinas son el símbolo de las disciplinas que, por medio del flujo y la concentración activa, permiten que nuestras capacidades se amplifiquen superando nuestras limitaciones y fortaleciendo nuestro carácter, paciencia y conocimiento de sí mismos. Gracias a estas disciplinas y desarrollo personal, seremos capaces y dignos de tomar las responsabilidades del servicio hacia aquellos que nos rodean y que confían y dependen de nuestra entereza al efectuar nuestra labor y misión con constancia y maestría.", "Cihuatlanpa": "Representa tanto en mujeres como en hombres, las percepciones que no están directamente conectadas con los órganos sensoriales de relación externa. Es decir, la esencia femenina en nuestro entorno es todo aquello que no se puede percibir con los sentidos sino a través de la intuición y la sensibilidad de los órganos internos, como el hígado, los pulmones, el estómago, etc. Son aquellos que nos integran a la vida y nos mantienen conectados a ella en formas que no podemos apreciar con nuestros ojos, nariz, oídos, piel y gusto.", "Mictlanpa": "El lugar del reposo y de la quietud. Para el organismo y la salud de todo ser vivo, es de vital importancia contar con momentos de reposo y renovación para ser capaces de crecer y transformarnos en aquello que nos permitirá cumplir con nuestra función principal en Tlalticpac, La Tierra. El Lugar de los ancestros. Representa la memoria ancestral, el subconsciente y su capacidad de comunicarse a través de los símbolos proyectados en el humo que envuelve a nuestro espejo dentro de los sueños y actitudes del inconsciente."};
+/* ===== V1.12 · 6-dic-2026 noche · Libro pp.61-70: veintenas y trecenas a detalle ===== */
+const VT=["Fiesta en honor a las primeras lluvias, con muchos niños y niñas vestidos de aves y otros animales. Se sacaba del lecho de los ríos y la orilla de las lagunas la tierra fértil con que abonaban los campos que eran sembrados en esta veintena.", "Ceremonia alusiva al rejuvenecimiento y a la fecundación de la Tierra. Las personas también se transfiguran al sentir que una energía vivificadora y fecundante les desprende metafóricamente la piel y que nuevas células los cubren de vigor y juventud.", "La ceremonia es en honor a la lluvia que refresca y fertiliza los campos de cultivo, también se dedicaba a los montes que detienen las nubes para que dejen caer su carga de vida y humedad. Antes de la ceremonia debían tener la velación o vigilia como preparación anímica para el acto de purificación.", "Antes de la fiesta principal en honor a Centeotl, El principio generador de los sustentos, se llevaban a cabo las disciplinas de vigilia y ayuno de cuatro días antes de la ceremonia, para tener las condiciones adecuadas para participar en ella e integrarse plenamente a la Naturaleza. En cada sementera se colocaban cuatro matas tiernas de maíz adornadas con flores ofrendas a las cuatro direcciones del mundo. El motivo principal de esta ceremonia era seleccionar la semilla para las siembras del año siguiente. Centeotl es Chicomecoatl, Siete Serpientes, siete nutrientes del maíz, esencia femenina; y Xochipilli, El Hijo de las Flores, la vinculación con las plantas alimenticias.", "En este mes, el calor se hace más intenso, pues ya se acerca el Solsticio de Verano, y las siembras están en pleno proceso de maduración. En esta fiesta, se representaba a Tezcatlipoca Yayauhqui, como despertar de la conciencia y del ser interno y a Huitzilopochtli, como la capacidad de decisión y una gran fuerza de voluntad a toda prueba.", "En esta fiesta se celebraban las lluvias de verano antes del Solsticio de Verano, cuando el Sol hacia el norte en el horizonte matinal. La ceremonia comenzaba con el ayuno y la purificación del cuerpo durante cuatro días. Se celebraba a Tlaloc con caracoles, flautas y teponaztli, además de una comida a base de maíz y frijoles.", "Ceremonia dedicada a las mujeres encargadas de la producción y la distribución de la sal. Por otra parte, en esta veintena ocurre el segundo paso del Sol por el cenit de Tenochtitlan, siempre en un día de signo Ollin, momento astronómico muy importante, pues en 1323, en un momento astronómico así fue fundada la ciudad de Mexico Tenochtitlan.", "Cuatro días antes, los principales convidaban a todos los moradores de sus Calpultin a los festejos de esta importante ceremonia, en donde la figura más importante era Xilonen, La madre de los jilotes.", "Esta ceremonia era dedicada a los niños muertos, repartiendo los veinte días según la forma en que habían muerto: por enfermedad, por accidente, ahogados en los ríos, en los estanques o en los apantles.", "En este mes continuaban las ofrendas en recuerdo de los muertos adultos que ya habían vuelto al seno de la madre Tierra. También los campos de cultivo ya tenían en esta época del año las mazorcas maduras de color dorado y la gente se preparaba para llevar a cabo la cosecha de frutos y de granos que les servirán de sustento.", "Es la época cuando se acerca ya el Equinoccio de Otoño y la Tierra comienza a mudar nuevamente la piel que adquirió con Xipe. Ahora ella es la madre envejecida de piel arrugada, que cumplió una etapa más en su labor de proporcionar los frutos para que los seres humanos tengan el sustento necesario. Así como Ehecatl barre los campos y los caminos, también la gente debe iniciar un ritual de limpieza, las calles de los poblados y los patios ceremoniales deben mantenerse limpios y en ese ritual participan todos los moradores.", "Esta es la época en que los árboles tienen la apariencia de sabios ancianos. La Tierra anciana descansa, y a su regazo llegan las fuerzas de la naturaleza acumulándose durante este largo reposo que apenas se inicia, para que al principio del próximo ciclo en la primavera, todo vuelva a entrar en actividad fecunda y generadora. Ahora son los jóvenes los que preparan la fiesta.", "La ceremonia principal se llevaba a cabo en los montes en honor de las últimas lluvias del otoño. La fiesta del gran heno, como en la veintena anterior, recuerda a los seres humanos que todos envejecen como los bosques que cada año toman esa apariencia y vuelven a rejuvenecer en la primavera.", "Este mes era dedicado a Mixcoatl y a la caza. Llegaban los flamingos a la gran laguna, y se adornaban las lanzas, las flechas y los atavíos de quienes iban a participar en la gran cacería. De esta forma se abastecían de carne para pasar el invierno.", "En este mes se celebraba el nacimiento de Huitzilopochtli en el Solsticio de Invierno, por lo que el acompañante de la veintena es El Colibrí de su lado izquierdo. En este mes se mostraba el agradecimiento a los árboles y plantas por haber proporcionado frutos, frescura, protección, madera y leña; la gente mostraba su agradecimiento adornándolos con banderas y bandas de papel de colores.", "En este mes se hacía una representación de las últimas lluvias del año. Con masa y papel se hacían las figuras de los Tlaloques y se colocaban sobre unas maquetas de los volcanes más conocidos como el Popocatepetl, el Iztacihuatl y la Matlalcueye.", "En este mes, una mujer representaba a la tierra anciana con las cualidades para los seres humanos de ser personas llenas de la sabiduría recogida durante todo el año.", "Es la última veintena del calendario, antes de los días especiales llamados Nemontemi. Su nombre significa resurgimiento, que es lo mismo que un renacimiento cíclico. Del cielo va llegando el calor que hará resurgir la nueva vida del seno de la Tierra, que después del largo descanso invernal, ha rejuvenecido."],VTIT=["Lo que deja el Agua", "El Cambio en las Personas", "La Vigilia Pequeña", "La Vigilia Grande", "La Fiesta de Tezcatlipoca y de Huitzilopochtli", "Comer Etzalli", "La Fiesta Pequeña de los Principales", "La Fiesta Grande de los Principales", "Las Ofrendas de Flores", "Caen los Frutos", "Barrer los Caminos", "La Presencia de los Generadores de la Naturaleza", "Las Ceremonias de los Cerros", "Las Aves de Cuello de Hule", "Levantar los Estandartes", "El Descenso del Agua", "Cuando todo Encoge", "Resurgimiento"],TCD=["Tonacatecuhtli y Tonacacihuatl representan la energía masculina y la energía femenina. Los carrizos, tona acatl, son flechas de bioenergía que simbolizan las metas firmes y los objetivos definidos. Personalizando las expresiones de tecuh y cihua, varón y mujer, representan carácter enérgico, amable, centrado y con cualidades de mando.", "Quetzalcoatl representa todos los elementos que producen la vida sobre la Tierra. Representa a la fértil creatividad que conlleva a buscar la espiritualidad. Es la energía hermosa que se convierte en un espíritu de servicio lleno de bondades. Es la inquietud por buscar lo verdaderamente trascendente que nos eleva de la condición humana. Es el nombre de una de las dos principales ramas del conocimiento ancestral.", "Tepeyolohtli, El Corazón del monte, significa auto evaluación constante, introspección, control de las emociones y fuerza interna que hay que aprender a equilibrar.", "Huehuecoyotl e Ixnextli. Por Huehuecoyotl es agilidad, danza, ejercicio, ritmo y musicalidad, en este acompañante está integrada la capacidad en la edad madura de manifestar plenamente la sexualidad por medio de la fuerza que se adquiere en la práctica de la danza. Y por Ixnextli, son cualidades psíquicas que no tienen ninguna relación con el mundo material puesto que se manifiestan según se presenten estados de ánimo en cada persona, principalmente en la juventud emanadas de una fuerza femenina que se proyecta.", "Chalchihuitl icue y Tlazohteotl. Chalchihuitl icue, La que tiene su falda de jade, posee en sus cualidades la fluidez del agua, la tenacidad y la constancia. Otorga a las personas la transparencia del agua, y enseña a lograr amoldarse a las circunstancias. Tlazohteotl, representa el calor de la Tierra, el cariño con que todo provee a sus hijos, lo cual se traduce en una manifestación constante de amor y protección hacia los seres cercanos.", "Tonatiuh, Tecciztecatl y Metztli. Tonatiuh es calor, resplandor, luz, fuerza, carácter cálido y confiable. Como parte importante de Quetzalcoatl, Tonatiuh, El Sol, es equilibrado por la fuerza de la Luna, la cual se manifiesta en una función de Tezcatlipoca activando el intelecto, la curiosidad y la sensibilidad por medio de la función de Metztli y por Tecciztecatl en la vertiente de los Quetzalcoatl activando la creatividad y la regulación de los ciclos para generar nuevas vidas o para manifestar sensibilidad creativa y habilidades prácticas que tengan afinidad con invenciones que sirvan para hacer del trabajo algo atractivo y fácil de realizar.", "Tlaloc, Chicomecoatl, Chalchiuhtlicue y Tlazohteotl. Tlaloc simboliza con la fuerza de la tormenta, empuje y acometividad. Por Chalchiuhtlicue, tiene las mismas cualidades del agua corrediza que son fluidez, transparencia y tenacidad. Por Chicomecoatl, fertilidad y sustento. Por Tlazohteotl, la capacidad de otorgar cariño con amor, entrega y protección.", "Mayahuel, Centeotl y Tezcatlipoca. Por Mayahuel, se aprovecha la fecundidad de la Tierra y las fases lunares para desarrollar la sensibilidad, Mayahuel existe dentro del maguey como esencia femenina de la planta y del aguamiel, es símbolo de unión, evolución y despertar de los sentidos a otros niveles de conciencia. Centeotl en su otra faceta relacionada con las plantas es Xochipilli, aquí se integra con el joven Tezcatlipoca para dar cauce a la manifestación de las emociones y sentimientos por medio de la creatividad y la apariencia de juventud aún en la edad madura.", "Xiuhtecuhtli y Tlahuizcalpantecuhtli. Xiuhtecuhtli representa en los seres humanos la centralidad, la justicia, la rectitud y la honestidad. Tlahuizcalpantecuhtli es luminosidad que sirve de guía para no perderse en los caminos de la vida. Coatl es vibración. Con la ondulación de las serpientes se representa la vibración, ondulante también, de la fuerza que se desprende de la tierra y que se manifiesta absolutamente en todo lo que existe sobre ella.", "Tonatiuh y Mictlantecuhtli. Tonatiuh es calor, resplandor, luz, fuerza, carácter cálido y confiable; la parte negativa se muestra cuando el calor es agobiante. Este grupo de trece días está acompañado de Mictlantecuhtli, quien todo lo transforma y renueva; la muerte es un paso inevitable a otros planos de nuestra existencia en el todo y como seres vivos no debemos estatizarnos, muchos de los mensajes que recibimos en toda esta simbología llevan implícito el sentido de la transmutación constante.", "Pahtecatl y Tlazohteotl. Pahtecatl, El de las plantas curativas, representa a todas las personas que tienen la cualidad de interesarse o relacionarse en la práctica de la salud desde la medicina natural, que a su vez está vinculada con Tlazohteotl, la Tierra, que como madre procura la salud de todos sus hijos. Las cualidades de Cuauhtli-Ocelotl están descritas para que los seres humanos que tienen relación calendárica con esta trecena, procuren ser cada uno, águila y ocelotl en la vida cotidiana.", "Tezcatlipoca como Itztlacoliuhqui. Itztlacoliuhqui, El Cuchillo de Obsidiana, en este caso la obsidiana, asociada con el Tezcatlipoca oscuro, da a las personas estas cualidades. En la combinación con el signo Cuetzpalli, representa precisamente a nuestra sexualidad. Otras atribuciones referentes solamente a Itztlacoliuhqui en el Tonalpohualli, significan, frialdad y dureza; es parte del despertar del ser interno en una constante depuración de lo que vale la pena conservar tanto en nuestros pensamientos como en nuestras actitudes.", "Tlazohteotl como Ixcuina o Ixcuina y Tezcatlipoca. Ixcuinan es esta facultad de Tezcatlipoca que se manifiesta en las señoras de edad madura. Tezcatlipoca, como ave augural, es también una cualidad de poder predecir y calcular sucesos a futuro por medio de una mentalidad despierta hacia ese tipo de ejercicios.", "Xipe Totec. Xipe Totec, como concepto cíclico de cambio en la naturaleza, así también se manifiesta en las personas, en una constante depuración de actitudes tanto internas como externas que sirven para reacomodar y ordenar nuestra vida.", "Itzpapalotl. Itzpapalotl es energía femenina que se despierta desde el anochecer hasta que vuelve a salir el Sol. Es la intuición, la sensibilidad y la fuerza interna, manifestadas por Tezcatlipoca. Itzpapalotl es Tezcatlipoca, como lo son Ixcuinan e Ixnextli, pero dentro del contexto de las fuerzas femeninas.", "Xolotl con Tlaloc y Tonatiuh. Xolotl es el compañero ideal, son personas participativas, serviciales y desprendidas. La conjunción de Tlaloc con Tonatiuh, es la misma que encontramos con los elementos de calor que se armonizan con los del agua; el resultado es la diaria evaluación en el momento de llegar la noche cuando teotlac, la tarde, nos acerca en paz al Principio generador dual llamado Ometeotl por medio de la calidez del sol vespertino y de la Tierra mojada que invitan a la reflexión.", "Chalchiuhtotolin. En el pensamiento indígena, el Huexolotl es el orgullo mal fundado, la importancia personal exaltada, o utilizando un lenguaje coloquial, es el ego inflado de las personas que creen ser más importantes que los demás. El pavoneo de esta ave se desinfla fácilmente, quien es ególatra no puede tener un cargo sirviendo a su comunidad. Quienes eran elegidos para ello, tenían necesariamente que pasar por unas disciplinas en las cuales convirtieran al Huexolotl que todos llevamos, en un Chalchiuhtotolin, un guajolotito apreciado, lleno de la hermosura interna y espiritual que irradian las joyas de jade. Fluidez, perseverancia, amoldamiento a las circunstancias y transparencia en las acciones cotidianas emanan de la transformación.", "Chantihco. Chantihco representa al calor femenino de las mujeres que habitan en cada morada que recibe al varón envolviéndolo en un velo de cariño. Dentro del hogar, se junta el calor que viene del cielo y el calor que brota de las entrañas de la tierra: Xiuhtecuhtli y Huehueteotl. La representación femenina de la contraparte de ellos es Chantihco, que es la misma Xochiquetzalli convertida en fuerza de atracción cohesionando la unidad familiar. Chantico representa también la calidez en el trato diario, cariño y fuerza que infunde seguridad en sus seres cercanos.", "Xochiquetzalli y Tezcatlipoca. Xochiquetzalli, como representante de la hermosura en todo lo existente, acompañada de Tezcatlipoca, es la depuración constante de nuestras actitudes negativas que pueden dañar a otras personas. Representa también la constante depuración física por medio del ejercicio físico y mental, con el deporte en los dibujos de la cancha de juego de pelota, y mental con el patolli y sus enormes frijoles a un lado.", "Xiuhtecuhtli e Itztapaltotec con Xipe Totec. Xiuhtecuhtli, representa la centralidad, la justicia y la honestidad. Xipe Totec e Itztapaltotec pertenecen al contexto cuando suceden los cambios de piel de la tierra poniendo orden en toda la creación y en los núcleos sociales; por consiguiente como cualidades personales representa el orden en cada uno de los seres humanos."];
+const nzv=s=>String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/^(el|la|los|las) /,"").trim();
+const EB=s=>String(s).split("-").map(p=>E(p)).join("  ·  ");
+function text(v,o,man,full){
+ const BK=new Set(),G=(b,sk)=>full?gl(b,sk,BK):"";
+ const f=String(v.d).padStart(2,"0")+"/"+String(v.m).padStart(2,"0")+"/"+v.y+(v.min!=null?", "+((v.min/60|0)%12||12)+":"+String(v.min%60).padStart(2,"0")+(v.min<720?" am":" pm"):"");
+ const l=["Yolohtl – Corazón: "+(v.nm||"—"),"Ihiyotl – Aliento: "+f+" · "+v.pl,""];
+ l.push(et("rumbo","Rumbo")+": "+o.rb.slice(0,4).join(", ")+(full?" — "+RBT[o.rb[0]]:""),"Tezcatlipoca – Espejo: "+E(o.rb[4])+G(o.rb[4]));
+ l.push("");
+ if(o.hasT){l.push(et("momento","Momento")+": "+S[o.ms]+", "+TR[o.ms],et("hora","Hora")+": "+EB(FR[o.im][0])+(full?HG(o.im):""));if(o.um){l.push("Umbral: "+ms(o.um[0])+"  ↔  "+ms(o.um[1]));const i2=o.um[1]/4|0;if(full&&i2!=o.im)l.push(et("hora","Hora del otro lado")+": "+EB(FR[i2][0])+HG(i2))}l.push("")}
+ const n=o.nem?o.nn:o.n,nz=o.nem?o.nzz:o.nz+1;
+ if(n)l.splice(2,0,et("nombre","Nombre")+": "+NU[n-1]+" "+S[o.s]+" · "+may(NUE[n-1])+" "+TR[o.s]);
+ l.push(et("numeral","Numeral del día")+": "+(n?n+", "+NU[n-1]+", "+NUE[n-1]+", "+NM[n-1]+(full?" — "+NUMT[n-1]:""):"pendiente de dictado"),et("signo","Signo del día")+": "+S[o.s]+", "+TR[o.s]+(full?" — Palabras clave: "+SIGK[o.s].join(", ")+"  ·  "+SIGT[o.s]:""),et("acomp","Acompañante")+": "+E(AC[o.s])+G(AC[o.s]),et("pareja","Pareja complementaria")+": "+PAR[S[o.s]]+", "+TR[S.indexOf(PAR[S[o.s]])],"");
+ if(n){const d=SD[n-1];l.push("Tonalli – Día – Luz",et("sdia","Señor del día externo")+": "+E(d[0])+G(d[0]),et("volatil","Animal volátil")+": "+VG(d[1],full),et("acomp","Acompañante interno")+": "+E(d[2])+G(d[2]),"")}
+ else l.push("Tonalli – Día – Luz","Señor del día: pendiente (se indexa al conocer el Numeral)","");
+ l.push("Yohualli – Noche – Obscuridad");
+ if(nz){const z=SN[nz-1];l.push(et("snoche","Señor de la noche")+": "+nz+", "+z[0]+", "+z[1]+G(z[0],z[1]),et("animal","Animal")+": "+z[2]+", "+ANI[z[2]]+(full?" — "+ANT[z[2]]:""))}else l.push("Señor de la noche: pendiente de dictado");
+ l.push("");
+ {const t=o.t0;if(o.nem)l.push(et("trecena","Trecena de días")+": sin definir (Nemontemi)","");else l.push(et("trecena","Trecena de días")+": Ce "+S[o.st]+", Uno "+TR[o.st]+(full?" — "+TCT[t]+"  ·  "+TCD[t]:""),et("acomp","Acompañante")+": "+E(TC[t])+G(TC[t]),"");if(o.nem)l.push("Cempohualli – Veintena: Nemontemi (día "+o.nd+" de 5), Completar lo que se ha vivido",et("acomp","Acompañante")+": —");else l.push("Cempohualli – Veintena: "+VE[o.v][0]+", "+VE[o.v][1]+" (veintena "+(o.v+1)+")"+(full?" — "+(nzv(VE[o.v][1])!=nzv(VTIT[o.v])?"El Libro la titula «"+VTIT[o.v]+"»  ·  ":"")+VT[o.v]:""),et("acomp","Acompañante")+": "+E(VE[o.v][2])+G(VE[o.v][2]))}
+ l.push("",et("numeral","Número anual")+": "+o.Nn+", "+NU[o.Nn-1]+", "+NUE[o.Nn-1]+", "+NM[o.Nn-1],"Xiuitl – Año: "+PO[o.P]+", "+TR[[7,12,17,2][o.P]]+(full?" — "+YRT[o.P][1]+"  ·  Resumen: "+YRT[o.P][2]:""),et("acomp","Acompañante")+": "+E(TP[o.tb][o.row])+G(TP[o.tb][o.row]),et("acomp","Acompañantes del portador (Libro)")+": "+E(YRT[o.P][0])+G(YRT[o.P][0]),"","Tlalpilli – Atado de años: "+PO[o.tb]+", "+TR[[7,12,17,2][o.tb]]+" (Numeral 1)"+(full?" — "+(o.tb==o.P?"mismo texto del Año (arriba)":YRT[o.tb][1]+"  ·  Resumen: "+YRT[o.tb][2]):""),et("acomp","Acompañante")+": "+E(TP[o.tb][0])+G(TP[o.tb][0]),et("acomp","Acompañantes del portador (Libro)")+": "+E(YRT[o.tb][0])+(o.tb==o.P?"":G(YRT[o.tb][0])));
+ if(o.notes.length){l.push("","Notas:");o.notes.forEach(x=>l.push("· "+x))}
+ return l.join("\n")}
+
+/* ═══ PIEZAS COMPARTIDAS por el reloj y la calculadora ═══ */
+/* Si la página no vive junto a la carpeta img/, las imágenes se buscan en GitHub Pages */
+const BASE="https://jesueugalde-ops.github.io/ADC-Docs/";
+function respaldo(e){const u=e.getAttribute("src");if(u.startsWith("http"))e.remove();else e.src=BASE+u}
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+/* Ficha: convierte el mismo texto LT (el que va a WhatsApp y al PDF) en grupos legibles. No calcula nada. */
+const GLAB=["Tezcatlipoca – Espejo",et("hora","Hora"),et("hora","Hora del otro lado"),et("acomp","Acompañante"),et("acomp","Acompañante interno"),et("sdia","Señor del día externo"),et("volatil","Animal volátil"),et("snoche","Señor de la noche"),et("animal","Animal"),et("numeral","Numeral del día"),et("signo","Signo del día"),et("rumbo","Rumbo"),et("trecena","Trecena de días"),"Cempohualli – Veintena","Xiuitl – Año","Tlalpilli – Atado de años",et("acomp","Acompañantes del portador (Libro)")];
+function dd(l,x){const i=GLAB.includes(l)?x.indexOf(" — "):-1;if(i<0)return esc(x);
+ return esc(x.slice(0,i))+x.slice(i+3).split("  ·  ").map(s=>"<small class=gl>"+esc(s)+"</small>").join("")}
+function ficha(t){
+ const gs=[];let g=null;
+ t.split("\n").forEach(l=>{
+  if(!l.trim()){g=null;return}
+  if(l.startsWith("— "))return;
+  if(!g){g={h:"",r:[],n:[]};gs.push(g)}
+  if(l.startsWith("· ")){g.n.push(l.slice(2));return}
+  const m=l.match(/^([^:]+):\s(.*)$/);
+  if(m)g.r.push([m[1],m[2]]);else g.h=l.replace(/:$/,"")});
+ return gs.map((g,i)=>"<section class='grupo"+(i==0?" uno":"")+"'>"+(g.h?"<h3>"+esc(g.h)+"</h3>":"")+
+  (g.r.length?"<dl>"+g.r.map(r=>"<div class=fila><dt>"+esc(r[0])+"</dt><dd>"+dd(r[0],r[1])+"</dd></div>").join("")+"</dl>":"")+
+  (g.n.length?"<ul class=nota-lista>"+g.n.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>":"")+"</section>").join("")}
+
+function strips(o,tDia,tAno){
+ let h="";
+ if(o.hasT){h+="<h2>"+tDia+"</h2><div class=strip>";
+  for(let i=0;i<20;i++)h+="<div class='"+(i==o.im?"on":"")+"' title='"+IM[i]+", "+EP[IM[i]]+"' style='flex:1'>"+(i+1)+"</div>";
+  h+="</div><div class=strip>";
+  for(let j=0;j<4;j++){const g=o.im*4+j;h+="<div class='"+(g==o.g||(o.um&&g==o.um[1])?"on":"")+"' style='flex:1;padding:4px 2px'><span>"+S[g%20]+"<br>"+TR[g%20]+"</span></div>"}
+  h+="</div>"}
+ h+="<h2>"+tAno+"</h2><div class=strip>";
+ for(let i=0;i<18;i++)h+="<div class='"+(!o.nem&&i==o.v?"on":"")+"' title='"+VE[i][0]+", "+VE[i][1]+"' style='flex:20'>"+(i+1)+"</div>";
+ return h+"<div class='"+(o.nem?"on":"")+"' title='Nemontemi' style='flex:5'>N</div></div>"}
+/* ═══ PDF · pensado para imprimir ═══
+   Fondo blanco (cero tinta de relleno) · un solo tono de oro oscuro · Times estándar de jsPDF (sin fuentes incrustadas)
+   Usa el mismo texto LT que la ficha en pantalla. No calcula nada. */
+function buildPdf(J,txt,img,sub){
+ const d=new J.jsPDF({unit:"mm",format:"letter"}),PW=215.9,PH=279.4,M=20,X2=PW-M,VX=66,VW=X2-VX,TOP=18,BOT=PH-24;
+ const ORO=[140,109,31],TINTA=[28,28,28],GRIS=[105,105,105],LINEA=[218,214,203];
+ const tc=c=>d.setTextColor(c[0],c[1],c[2]),dc=c=>d.setDrawColor(c[0],c[1],c[2]),
+  LH=s=>s*.3528*1.38,                       /* alto de línea en mm para un cuerpo en pt */
+  fnt=(st,s,c)=>{d.setFont("times",st);d.setFontSize(s);tc(c)},
+  /* texto con espaciado entre letras, letra por letra (no depende de charSpace) */
+  trk=(s,x,y,cs,al)=>{const a=[...s],cw=a.map(c=>d.getTextWidth(c)),w=cw.reduce((p,q)=>p+q,0)+cs*(a.length-1);let px=al=="c"?x-w/2:x;a.forEach((c,i)=>{d.text(c,px,y);px+=cw[i]+cs})};
+ let y=TOP;
+ const pg=()=>{d.addPage();y=TOP},
+  need=h=>{if(y+h>BOT)pg()};
+
+ /* ── Parseo: mismo criterio que ficha() ── */
+ const gs=[];let g=null;
+ String(txt).replace(/↔/g,"/").replace(/−/g,"-").split("\n").forEach(l=>{
+  if(!l.trim()){g=null;return}
+  if(l.startsWith("— "))return;
+  if(!g){g={h:"",r:[],n:[]};gs.push(g)}
+  if(l.startsWith("· ")){g.n.push(l.slice(2));return}
+  const m=l.match(/^([^:]+):\s(.*)$/);
+  if(m)g.r.push([m[1],m[2]]);else g.h=l.replace(/:$/,"")});
+
+ /* ── Encabezado ── */
+ dc(ORO);d.setLineWidth(.5);d.line(M,y,X2,y);y+=11;
+ fnt("normal",20,TINTA);trk("TONALPOHUALLI",PW/2,y,3.4,"c");y+=7;
+ fnt("italic",11,ORO);d.text(sub,PW/2,y,{align:"center"});y+=7;
+
+ /* ── Sello del Códice Borgia (si cargó) ── */
+ if(img){const mh=46,mw=46;let w=mw,h=w*img.h/img.w;if(h>mh){h=mh;w=h*img.w/img.h}
+  d.addImage(img.u,"PNG",(PW-w)/2,y,w,h);y+=h+8}
+
+ /* ── Identidad: nombre y aliento, centrados ── */
+ const id=gs.length&&!gs[0].h?gs.shift():null;
+ if(id){id.r.forEach((r,i)=>{
+   fnt("normal",7.5,ORO);const no=r[0]==et("nombre","Nombre"),z=i==0?17:no?15:11;trk(r[0].toUpperCase(),PW/2,y,1.4,"c");y+=LH(z)*.82;
+   if(i==0||no)fnt("normal",z,TINTA);else fnt("normal",z,GRIS);
+   d.splitTextToSize(r[1],X2-M).forEach(s=>{d.text(s,PW/2,y,{align:"center"});y+=LH(z)});y+=2.2});
+  y+=1;dc(ORO);d.setLineWidth(.2);d.line(PW/2-14,y,PW/2+14,y);y+=8}
+
+ /* ── Fila: etiqueta | valor + glosa ── */
+ const row=(lab,val,dry)=>{
+  let main=val,gl=[];const i=GLAB.includes(lab)?val.indexOf(" — "):-1;
+  if(i>=0){main=val.slice(0,i);gl=val.slice(i+3).split("  ·  ")}
+  d.setFont("times","normal");d.setFontSize(10.5);const ml=d.splitTextToSize(main,VW);
+  d.setFontSize(8.5);const ll=d.splitTextToSize(lab,VX-M-5);
+  d.setFont("times","italic");d.setFontSize(8.5);const gls=gl.map(s=>d.splitTextToSize(s,VW));
+  const hv=ml.length*LH(10.5)+gls.reduce((p,q)=>p+q.length*LH(8.5)+.9,0),h=Math.max(ll.length*LH(8.5),hv)+3.2;
+  if(dry)return h;
+  need(h);let yy=y+1.4+10.5*.3528;
+  fnt("normal",10.5,TINTA);ml.forEach(s=>{d.text(s,VX,yy);yy+=LH(10.5)});
+  fnt("italic",8.5,GRIS);gls.forEach(q=>{yy+=.9;q.forEach(s=>{d.text(s,VX,yy);yy+=LH(8.5)})});
+  fnt("normal",8.5,ORO);let ly=y+1.4+8.5*.3528+.6;ll.forEach(s=>{d.text(s,M,ly);ly+=LH(8.5)});
+  y+=h;return h};
+ const sep=()=>{dc(LINEA);d.setLineWidth(.15);d.line(M,y-1.2,X2,y-1.2)};
+
+ /* ── Grupos ── */
+ gs.forEach(G=>{
+  const hh=G.h?10:0;d.setFont("times","italic");d.setFontSize(8.5);
+  const nl=G.n.map(x=>d.splitTextToSize(x,X2-M-5)),nh=nl.reduce((p,q)=>p+q.length*LH(8.5)+1,0);
+  const tot=hh+G.r.reduce((p,r)=>p+row(r[0],r[1],1),0)+nh;
+  if(tot<BOT-TOP)need(tot);else if(G.h)need(hh+18);
+  if(G.h){fnt("normal",8.5,ORO);trk(G.h.toUpperCase(),M,y+2.6,1.4);y+=5.4;dc(ORO);d.setLineWidth(.3);d.line(M,y,X2,y);y+=3.2}
+  G.r.forEach((r,i)=>{row(r[0],r[1]);if(i<G.r.length-1)sep()});
+  if(nl.length){fnt("italic",8.5,GRIS);nl.forEach(q=>{need(q.length*LH(8.5)+1);d.text("·",M,y+3);q.forEach(s=>{d.text(s,M+5,y+3);y+=LH(8.5)});y+=1})}
+  y+=6});
+
+ /* ── Pie de página en todas las hojas ── */
+ const N=d.getNumberOfPages();
+ for(let p=1;p<=N;p++){d.setPage(p);dc(LINEA);d.setLineWidth(.2);d.line(M,PH-17,X2,PH-17);
+  fnt("normal",8,GRIS);d.text("Mazatl Xamayari · Tonalpohualli · correlación de Arturo Meza",M,PH-12);d.text(p+" / "+N,X2,PH-12,{align:"right"})}
+ return d}
+function selloData(im){return new Promise(res=>{
+ const go=x=>{const c=document.createElement("canvas");c.width=x.naturalWidth;c.height=x.naturalHeight;c.getContext("2d").drawImage(x,0,0);return{u:c.toDataURL("image/png"),w:x.naturalWidth,h:x.naturalHeight}};
+ if(!im||!im.complete||!im.naturalWidth){res(null);return}
+ try{res(go(im))}catch(e){
+  if(!/^https?:/.test(im.src)){res(null);return}
+  const x=new Image();x.crossOrigin="anonymous";x.onload=()=>{try{res(go(x))}catch(_){res(null)}};x.onerror=()=>res(null);x.src=im.src}})}
+/* Sello: primero img/NN-signo.png; si no está, img/tonal/NN-signo.png; si no, el nombre original de la captura; si no, se oculta */
+const OR=L("Cipaktli,Ehecatl,Calli,Cuetzpallin,Coatl,Miquiztli,Mazatl,Tochtli,Atl,Itzcuintli,Ozomahtli,Malinalli,Acatl,Ocelotl,Cuauhtli,Cozcacuauhtli,ollin,Tekpatl,Kiawitl,Xochitl");
+function tfb(e){const c=(e.dataset.c||"").split("|").filter(Boolean),n=c.shift();if(!n){e.remove();return}e.dataset.c=c.join("|");e.src=n}
+</script>
+<script>
+/* ═══ 1 · RELOJ ═══ */
+(function(){
+const TZ="America/Mexico_City",CX=310,
+FH=new Intl.DateTimeFormat("en-US",{timeZone:TZ,hourCycle:"h23",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",second:"numeric"}),
+FD=new Intl.DateTimeFormat("es-MX",{timeZone:TZ,weekday:"long",day:"numeric",month:"long",year:"numeric"}),
+g=i=>document.getElementById(i),p2=n=>String(n).padStart(2,"0");
+const REDUCE=matchMedia("(prefers-reduced-motion:reduce)").matches,HOVER=matchMedia("(hover:hover)").matches;
+const CR=2*Math.PI*205; /* circunferencia del anillo de progreso */
+
+/* ── Imágenes de los tonales (V1.14): símbolo del tonal sin acompañante, PNG con fondo transparente (360 px de ancho) ──
+   img/tonal/NN-nombre.png (ej. img/tonal/01-cipactli.png). Los sellos img/NN-nombre.png (tonal + acompañante)
+   ya NO se usan en el reloj. Si la página no vive junto a la carpeta img/, se busca la misma ruta en tu GitHub Pages.
+   Si no hay imagen, el reloj muestra el número del tonal. */
+const IMG=new Array(20).fill(undefined); /* undefined = buscando · null = no hay · texto = ruta que sí cargó */
+function cands(i){const fn="img/tonal/"+p2(i+1)+"-"+S[i].toLowerCase()+".png?v=115";return[fn,BASE+fn]}
+/* ── Imágenes de los Imantli (V1.15): una por número de Imantli (1-20), no por nombre, porque 3/8 Mictlantecuhtli, 5/11 Xochipilli y 6/20 Xochiquetzalli
+   se pintan distinto en el códice. Primero se busca img/imantli/NN-nombre.png (redibujo limpio, fondo transparente);
+   si aún no existe, img/imantli/NN-nombre.jpg (escena del Borgia en tarjeta). Sin ninguna, se muestra el número. */
+const IMSL=["centeotl","pahtecatl","mictlantecuhtli","quetzalcoatl","xochipilli","xochiquetzalli","tlaloc","mictlantecuhtli","tlahuizcalpantecuhtli","mixcoatl","xochipilli","tonatiuh","tezcatlipoca","xipe-totec","macuilxochitl","mayahuel","tlazohteotl","mictlancihuatl","chalchiuhtlicue","xochiquetzalli"],
+IMI=new Array(20).fill(undefined);let cenI=-1;
+function candsI(i){const b="img/imantli/"+p2(i+1)+"-"+IMSL[i];return[b+".png?v=116",b+".jpg?v=116",BASE+b+".png?v=116",BASE+b+".jpg?v=116"]}
+function probeI(i){const c=candsI(i);let n=0;
+ (function next(){if(n>=c.length){IMI[i]=null;paintI(i);return}
+  const u=c[n++],im=new Image();im.onload=()=>{IMI[i]=u;paintI(i)};im.onerror=next;im.src=u})()}
+/* en el anillo, la imagen del Imantli sigue el giro del anillo pero nunca queda de cabeza (mitad de abajo +180°) */
+function rotI(a){a=mod(a,360);return(a>90&&a<270)?a+180:a}
+function paintI(i){
+ document.querySelectorAll('#rj image.imti[data-i="'+i+'"]').forEach(e=>{if(typeof IMI[i]==="string")e.setAttribute("href",IMI[i]);else e.removeAttribute("href")});
+ const t=document.querySelectorAll("#rj .imn")[i];if(t)t.setAttribute("display",IMI[i]===null?"inline":"none");
+ if(cenI===i)showImgI(i)}
+function showImgI(i){
+ const u=IMI[i],im=g("cim2"),n=g("cnum2");n.textContent=i+1;
+ if(typeof u==="string"){if(im.getAttribute("src")!==u)im.src=u;im.alt="Imantli "+(i+1)+": "+IM[i];im.hidden=false;n.hidden=true}
+ else{im.hidden=true;n.hidden=false}}
+function probe(i){const c=cands(i);let n=0;
+ (function next(){if(n>=c.length){IMG[i]=null;paint(i);return}
+  const u=c[n++],im=new Image();im.onload=()=>{IMG[i]=u;paint(i)};im.onerror=next;im.src=u})()}
+/* cuando una imagen se resuelve, se pinta en todos los lugares donde aparece */
+function paint(i){
+ document.querySelectorAll('#rj image[data-s="'+i+'"]').forEach(e=>{if(typeof IMG[i]==="string")e.setAttribute("href",IMG[i]);else e.removeAttribute("href")});
+ if(cenS===i)showImg(i)}
+
+let key="",O=null,P=-1,G=-1,lastG=-2,hand=null,prev=null,pvT=0,cenS=-1,cenK=-1;
+let IMS=[],IMN=[],IMP=[],MOS=[],carga=null,chispa=null,lente=null,lenteImg=null;
+function parts(){const p={};FH.formatToParts(new Date()).forEach(x=>{if(x.type!="literal")p[x.type]=+x.value});p.hour%=24;return p}
+const pt=(r,a)=>{const t=(-a-90)*Math.PI/180;/* grados contra las manecillas, desde arriba */return[CX+r*Math.cos(t),CX+r*Math.sin(t)]};
+const arc=(r0,r1,a0,a1)=>{const A=pt(r1,a0),B=pt(r1,a1),C=pt(r0,a1),D=pt(r0,a0);return"M"+A+"A"+r1+" "+r1+" 0 0 0 "+B+"L"+C+"A"+r0+" "+r0+" 0 0 1 "+D+"Z"};
+const fmt=m=>{m=mod(m,1440);return p2(m/60|0)+":"+p2(m%60)};
+
+/* ── El reloj (se arma una vez por año-portador; después solo se marcan clases) ── */
+function ring(an){
+ let s="";
+ s+="<circle class='pista' cx='"+CX+"' cy='"+CX+"' r='205'/>"+
+    "<circle class='carga' id='carga' cx='"+CX+"' cy='"+CX+"' r='205' transform='translate("+2*CX+" 0) scale(-1 1) rotate(-90 "+CX+" "+CX+")' stroke-dasharray='"+CR.toFixed(2)+"' stroke-dashoffset='"+CR.toFixed(2)+"'/>"+
+    "<g id='chispa' transform='rotate(0 "+CX+" "+CX+")'><circle class='chp' cx='"+CX+"' cy='105' r='3.4'/></g>";
+ for(let i=0;i<20;i++){const a0=i*18+.5,a1=(i+1)*18-.5,q=pt(255,i*18+9);
+  s+="<path class='im' d='"+arc(240,270,a0,a1)+"'><title>Imantli "+(i+1)+": "+IM[i]+", "+EP[IM[i]]+"</title></path><text class='imn' x='"+q[0]+"' y='"+q[1]+"' display='none'>"+(i+1)+"</text>"+
+     "<g class='imt' transform='translate("+q[0]+" "+q[1]+") rotate("+rotI(-(i*18+9))+")'><rect class='imp' x='-17' y='-13' width='34' height='26' rx='4'/><image class='imti' data-i='"+i+"' x='-15' y='-11' width='30' height='22' preserveAspectRatio='xMidYMid meet'"+(typeof IMI[i]==="string"?" href='"+IMI[i]+"'":"")+"/></g>"}
+ for(let k=0;k<80;k++){const a=k*4.5+2.25,q=pt(222,a),sg=k%20,u=typeof IMG[sg]==="string"?" href='"+IMG[sg]+"'":"";
+  s+="<path class='mo' data-k='"+k+"' d='"+arc(212,232,k*4.5+.35,(k+1)*4.5-.35)+"'><title>"+S[sg]+" · "+TR[sg]+" · "+fmt(an+k*18)+"–"+fmt(an+k*18+18)+"</title></path>"+
+     "<image class='mi' data-s='"+sg+"' x='"+(q[0]-8)+"' y='"+(q[1]-8)+"' width='16' height='16' preserveAspectRatio='xMidYMid meet' transform='rotate("+(-a)+" "+q[0]+" "+q[1]+")'"+u+"/>"}
+ for(let h=0;h<24;h++){const a=mod(h*60-an,1440)/4,l=h%3==0,A=pt(l?274:277,a),B=pt(284,a);s+="<line class='tk' x1='"+A[0]+"' y1='"+A[1]+"' x2='"+B[0]+"' y2='"+B[1]+"'/>";
+  if(l){const q=pt(300,a);s+="<text class='hl' x='"+q[0]+"' y='"+q[1]+"'>"+p2(h)+"</text>"}}
+ const t=pt(293,0);s+="<path class='ancla' d='M"+t[0]+" "+(t[1]-6)+"l5 6-5 6-5-6z'/>";
+ /* lente: el Momento actual sale del anillo */
+ s+="<g id='lente'><g class='cuerpo'><circle class='fondo' r='21.5'/><image id='lenteimg' x='-15' y='-15' width='30' height='30' preserveAspectRatio='xMidYMid meet'/><circle class='halo' r='22'/></g></g>";
+ const a0=pt(204,0),a1=pt(272,0);
+ s+="<g id='mano'><line class='aguja' x1='"+a0[0]+"' y1='"+a0[1]+"' x2='"+a1[0]+"' y2='"+a1[1]+"'/><circle class='pivote' cx='"+a0[0]+"' cy='"+a0[1]+"' r='4'/></g>";
+ g("rj").innerHTML=s;
+ hand=g("mano");carga=g("carga");chispa=g("chispa");lente=g("lente");lenteImg=g("lenteimg");
+ IMS=[...document.querySelectorAll("#rj .im")];IMN=[...document.querySelectorAll("#rj .imn")];IMP=[...document.querySelectorAll("#rj .imp")];MOS=[...document.querySelectorAll("#rj .mo")];
+ lastG=-2;cenK=-1}
+
+/* ── Marca el Imantli y el Momento actuales; mueve la lente ── */
+function mark(){
+ const im=G/4|0;
+ IMS.forEach((e,i)=>e.classList.toggle("on",i==im));IMN.forEach((e,i)=>e.classList.toggle("on",i==im));IMP.forEach((e,i)=>e.classList.toggle("on",i==im));
+ MOS.forEach((e,k)=>e.classList.toggle("on",k==G));
+ if(G===lastG)return;
+ const q=pt(217,G*4.5+2.25),sg=G%20;
+ lente.setAttribute("transform","translate("+q[0]+" "+q[1]+")");
+ lenteImg.dataset.s=sg;
+ if(typeof IMG[sg]==="string")lenteImg.setAttribute("href",IMG[sg]);else lenteImg.removeAttribute("href");
+ lente.classList.remove("pop");void lente.getBoundingClientRect();lente.classList.add("pop");
+ lastG=G;
+ if(prev==null)center(G,false,true)}
+
+/* ── Centro: imagen del tonal + nombres ── */
+function showImg(s){
+ const u=IMG[s],im=g("cim"),n=g("cnum");n.textContent=s+1;
+ if(typeof u==="string"){if(im.getAttribute("src")!==u)im.src=u;im.alt=S[s]+", "+TR[s];im.hidden=false;n.hidden=true}
+ else{im.hidden=true;n.hidden=false}}
+function center(k,pv,flash){
+ const s=k%20,im=k/4|0,c=document.querySelector(".centro");
+ g("cm").textContent=S[s]+" · "+TR[s];
+ g("cmk").textContent=pv?"Momento · "+fmt(ANC[O.P]+k*18)+"–"+fmt(ANC[O.P]+k*18+18):"Momento";
+ g("ck").textContent="Imantli – Hora "+(im+1);g("ci").innerHTML=IM[im]+"<small class=es>"+EP[IM[im]]+"</small>";
+ g("cm").classList.toggle("pvw",pv);g("cmk").classList.toggle("pvw",pv);c.classList.toggle("pv",pv);
+ const nuevo=cenS!==s,nuevoI=cenI!==im;cenS=s;cenI=im;cenK=k;showImg(s);showImgI(im);
+ if(flash&&!REDUCE){[[nuevo,"cimg"],[nuevoI,"cimg2"]].forEach(([c,id])=>{if(c){const f=g(id);f.classList.remove("cambia");void f.offsetWidth;f.classList.add("cambia")}})}}
+function setPv(k){
+ clearTimeout(pvT);
+ MOS.forEach(e=>e.classList.remove("pv"));
+ if(k==null||k===G){prev=null;center(G,false,true);return}
+ prev=k;MOS[k].classList.add("pv");center(k,true,true);
+ if(!HOVER)pvT=setTimeout(()=>setPv(null),5000)}
+
+/* ── Actualización por minuto ── */
+function update(p){
+ const min=p.hour*60+p.minute,v={y:p.year,m:p.month,d:p.day,min:min,reg:"c",man:false,nm:"",pl:""};
+ O=calc(v);O.um=null;O.notes=O.notes.filter(x=>!/umbral/i.test(x));
+ const an=ANC[O.P],m=mod(min-an,1440);G=m/18|0;
+ if(O.P!==P||!hand){P=O.P;ring(an);if(prev!=null)prev=null}
+ mark();
+ g("fechaReloj").textContent=FD.format(new Date());
+ CUR={v:v,o:O};if(SHOWN)renderOut(false)}
+
+/* ── Botón: genera el Tonalpohualli de este día (como "Calcular" en la calculadora): sello + ficha + tiras + PDF ── */
+let CUR=null,SHOWN=false,lastOut="",LTD=""; /* LTD: texto del día, aparte del LT de la calculadora */
+function pdfDia(){const J=window.jspdf;if(!J){alert("No se pudo cargar el generador de PDF. Revisa tu conexión.");return}
+ const fn="tonalpohualli-del-dia-"+(window.__dia||"hoy")+".pdf";
+ selloData(document.querySelector("#outDia img.tonal")).then(img=>buildPdf(J,LTD,img,"Tonalpohualli del día").save(fn))}
+const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+function renderOut(fromBtn){
+ const out=g("outDia");if(!CUR)return;const v=CUR.v,o=CUR.o;
+ if(o.reinicio){LTD="";out.innerHTML="<h2 class=tit>El Tonalpohualli de este día</h2><div class=card><p class=warn>Esta hora cae en el cuarto de día (las 6 h de cierre y reinicio que cada año agrega al terminar sus 365 días) y el libro no le asigna día tonal. Consúltalo con tu maestro.</p></div>";lastOut="";return}
+ const ls=text(v,o,{n:0,z:0},true).split("\n"),nom=ls[2],body=ls.slice(4).join("\n").replace("Tu hora cae","La hora actual cae");
+ LTD="Día: "+cap(FD.format(new Date()))+"\nHora de referencia: "+p2(v.min/60|0)+":"+p2(v.min%60)+" · Ciudad de México\n"+nom+"\n\n"+body+"\n\n— Mazatl Xamayari";
+ window.__dia=v.y+"-"+p2(v.m)+"-"+p2(v.d);
+ const fn=p2(o.s+1)+"-"+S[o.s].toLowerCase()+".png",c=["img/"+fn+"?v=2",BASE+"img/"+fn,"img/tonal/"+fn+"?v=115",BASE+"img/tonal/"+fn];
+ const h="<h2 class=tit>El Tonalpohualli de este día</h2><div class=card><img class=tonal src='"+c[0]+"' data-c='"+c.slice(1).join("|")+"' alt='"+S[o.s]+"' onerror='tfb(this)'>"+ficha(nom+"\n\n"+body)+"</div>"+strips(o,"El día de 24 h","El lugar en el año")+"<div class=btns><button id=pfDia class=btn-secundario type=button>Crear PDF</button></div>";
+ if(h===lastOut&&!fromBtn)return;
+ lastOut=h;out.innerHTML=h;g("pfDia").onclick=pdfDia}
+g("goDia").onclick=()=>{SHOWN=true;const o=g("outDia");o.classList.remove("nuevo");lastOut="";renderOut(true);void o.offsetWidth;o.classList.add("nuevo");o.scrollIntoView({behavior:REDUCE?"auto":"smooth",block:"start"})};
+
+/* ── Cada segundo ── */
+function tick(){
+ const p=parts(),k=[p.year,p.month,p.day,p.hour,p.minute].join("-");if(k!==key){key=k;update(p)}
+ const sec=p.hour*3600+p.minute*60+p.second,s0=mod(sec-ANC[O.P]*60,86400),n=1080-s0%1080,gn=((s0/1080|0)+1)%80,ni=4320-s0%4320,gi=((s0/4320|0)+1)%20,fr=(s0%1080)/1080;
+ if(hand)hand.setAttribute("transform","rotate("+(-s0/240)+" "+CX+" "+CX+")");
+ if(carga)carga.setAttribute("stroke-dashoffset",(CR*(1-fr)).toFixed(2));
+ if(chispa)chispa.setAttribute("transform","rotate("+(-fr*360).toFixed(3)+" "+CX+" "+CX+")");
+ g("hh").textContent=p2(p.hour)+":"+p2(p.minute)+":"+p2(p.second);
+ g("px").textContent=S[gn%20]+" ("+TR[gn%20]+") en "+(n/60|0)+":"+p2(n%60);
+ g("cd").textContent=IM[gi]+" ("+EP[IM[gi]]+") en "+(ni/3600|0)+":"+p2((ni%3600)/60|0)+":"+p2(ni%60);
+ g("rj").setAttribute("aria-label","Reloj de 24 horas del Tonalpohualli, son las "+p2(p.hour)+":"+p2(p.minute)+", Momento "+S[G%20]+", "+TR[G%20])}
+
+/* vista previa al pasar el cursor / tocar un cuadro del anillo */
+const rj=g("rj");
+rj.addEventListener("mouseover",e=>{const c=e.target.closest&&e.target.closest(".mo");if(c)setPv(+c.dataset.k)});
+rj.addEventListener("mouseleave",()=>{if(HOVER)setPv(null)});
+
+for(let i=0;i<20;i++){probe(i);probeI(i)}
+tick();setInterval(tick,1000)})();
+</script>
+<script>
+/* ═══ 2 · MECANISMO ═══ */
+(function(){
+/* Usa el mismo calc() y las mismas tablas de arriba: ya no lleva copia propia del motor. */
+const FT=["Centeotl-Xochipilli","Pahtecatl-Cipactonal","Mictlantecuhtli-Mictlancihuatl","Ehecatl-Quetzalcoatl","Xochipilli-Tecciztecatl","Xochiquetzalli-Xochipilli-Macuilxochitl-Centeotl","Tlalocantecuhtli-Tlaloc","Mictlantecuhtli-Mictlancihuatl","Tlahuizcalpantecuhtli","Mixcoatl","Xochipilli-Macuilxochitl","Tonatiuh","Tezcatlipoca-Ixquimilli","Xipe Totec","Macuilxochitl-Centeotl-Itztlacoliuhqui","Mayahuel","Tlazohteotl","Mictlantecuhtli-Mictlancihuatl","Chalchiuhtlicue","Xochiquetzalli"];
+const NUE=L("Uno,Dos,Tres,Cuatro,Cinco,Seis,Siete,Ocho,Nueve,Diez,Once,Doce,Trece"),PP=[7,12,17,2],
+ es=s=>s.replace("Tótec","Totec").split(/ y |-/).map(x=>x.includes(",")||!EP[x]?x:x+" ("+EP[x]+")").join(" y ");
+
+/* Los engranes: todo sale de un solo número, los minutos desde el 12-mar-2026 06:43 (arranque de 1-Tochtli). No consulta el calendario gregoriano. */
+const T0=Date.UTC(2026,2,12,6,43),ANO=525960; /* 365 d 6 h, en minutos */
+function engranes(ts){
+ const m=Math.floor((ts-T0)/6e4),y=Math.floor(m/ANO),r=m-y*ANO,dia=Math.floor(r/1440),md=r%1440,c=mod(y,52),
+ o={m,y,r,dia,md,g:Math.floor(md/18),anoN:c%13+1,port:c%4,tlal:Math.floor(c/13),lug:c};
+ o.im=o.g>>2;o.mom=o.g%20;
+ if(dia>=365){o.fase="cuarto";return o}
+ const nem=dia>=360,k=nem?5*c+dia-360:360*c+dia; /* dos cuentas, las mismas ruedas */
+ o.fase=nem?"nem":"dia";o.k=k;o.sig=k%20;o.num=k%13+1;o.noc=k%9+1;
+ o.v=mod(o.sig-o.num+1,20);o.rum=o.v%4;
+ if(nem)o.nd=dia-359;else{o.tre=Math.floor(k/13)%20;o.vei=Math.floor(dia/20)}
+ return o}
+/* compara contra el motor del libro (calc, el mismo de la calculadora y el reloj). Devuelve la lista de campos distintos. */
+function compara(ts){
+ const d=new Date(ts),b=calc({y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate(),min:d.getUTCHours()*60+d.getUTCMinutes(),reg:"x"}),e=engranes(ts),x=[];
+ const q=(n,a,z)=>{if(a!==z)x.push(n)};
+ q("portador",b.P,e.port);q("cuarto",!!b.reinicio,e.fase=="cuarto");
+ if(b.reinicio)return x;
+ q("año",b.Nn,e.anoN);q("tlalpilli",b.tb,e.tlal);q("imantli",b.im,e.im);q("momento",b.ms,e.mom);
+ q("signo",b.s,e.sig);q("rumbo",RB.indexOf(b.rb),e.rum);q("nemontemi",b.nem,e.fase=="nem");
+ if(b.nem){q("numeral",b.nn,e.num);q("noche",b.nzz,e.noc);q("día",b.nd,e.nd)}
+ else{q("numeral",b.n,e.num);q("noche",b.nz+1,e.noc);q("trecena",b.t0,e.tre);q("veintena",b.v,e.vei)}
+ return x}
+
+
+/* ── Casillas para imágenes ──
+   Cada casilla de un aro acepta una imagen. Encendidos: Momento e Imantli, con las mismas de ahora.html. Para encender otro, cambia null por su función;
+   por ejemplo noche:i=>"img/noche/"+(i+1)+".png". En el aro del signo la imagen va con su nombre debajo. Si una imagen no está junto a la página se busca en GitHub Pages, y si tampoco carga se ve el nombre. */
+const IMSL=["centeotl","pahtecatl","mictlantecuhtli","quetzalcoatl","xochipilli","xochiquetzalli","tlaloc","mictlantecuhtli","tlahuizcalpantecuhtli","mixcoatl","xochipilli","tonatiuh","tezcatlipoca","xipe-totec","macuilxochitl","mayahuel","tlazohteotl","mictlancihuatl","chalchiuhtlicue","xochiquetzalli"],
+ TONAL=i=>"img/tonal/"+p2(i+1)+"-"+S[i].toLowerCase()+".png?v=115",IMANTLI=i=>"img/imantli/"+p2(i+1)+"-"+IMSL[i]+".png?v=116";
+
+const $=i=>document.getElementById(i),p2=n=>String(n).padStart(2,"0"),QUIETO=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const COL=["#E0A92E","#2F7FB5","#C23A28","#EDE6D6"]; /* Oriente, Sur, Poniente, Norte */
+const TREC=i=>"Ce "+S[13*i%20];
+const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+const IMAGENES={rumbo:null,momento:TONAL,imantli:IMANTLI,numeral:null,signo:TONAL,noche:null,trecena:null,veintena:null};
+/* c: inicio en vueltas · w: ancho en vueltas */
+const RUEDAS=[
+ {id:"rumbo",r:[96,132],f:["#17140C","#1E1A0F"],k:rep(4,i=>({t:RB[i][0],c:i/4,w:1/4,cinta:COL[i]})),max:20},
+ {id:"momento",r:[134,180],f:["#101013","#16161A"],k:rep(20,i=>({t:S[i],c:i/20,w:1/20})),max:20},
+ {id:"imantli",r:[182,228],f:["#16161A","#101013"],k:rep(20,i=>({t:IM[i],c:i/20,w:1/20})),max:18},
+ {id:"numeral",r:[230,276],f:["#1E1A0F","#17140C"],k:rep(13,i=>({t:SD[i][0],n:i+1,c:i/13,w:1/13})),max:15},
+ {id:"signo",r:[278,330],f:["#262011","#1D190E"],k:rep(20,i=>({t:S[i],c:i/20,w:1/20})),max:19},
+ {id:"noche",r:[332,360],f:["#121214","#19160E"],k:rep(9,i=>({t:SN[i][0],c:i/9,w:1/9})),max:16},
+ {id:"trecena",r:[362,394],f:["#1E1A0F","#17140C"],k:rep(20,i=>({t:TREC(i),c:i/20,w:1/20,cinta:COL[i%4]})),max:17},
+ {id:"veintena",r:[396,427],f:["#131316","#1A1710"],k:[...rep(18,i=>({t:VE[i][0],c:20*i/365.25,w:20/365.25})),{t:"5",c:360/365.25,w:5/365.25,nem:1},{t:"",c:365/365.25,w:.25/365.25,nem:1}],max:19},
+ {id:"ano",r:[429,467],f:["#1B1810","#131316"],k:rep(52,i=>({t:PO[i%4],n2:i%13+1,c:i/52,w:1/52})),max:13},
+ {id:"tlal",r:[469,494],f:["#17140C","#241E10"],k:rep(4,i=>({t:"Ce "+PO[i],c:i/4,w:1/4})),max:19},
+ {id:"hora",r:[506,528],f:["#0E0D0B","#0E0D0B"],k:rep(24,i=>({t:p2(i),c:i/24,w:0})),max:13}];
+const pt=(r,v)=>{const a=-v*2*Math.PI-Math.PI/2;return[(r*Math.cos(a)).toFixed(2),(r*Math.sin(a)).toFixed(2)]}; /* v en vueltas, contra las manecillas */
+const sector=(r0,r1,a,b)=>{const g=b-a>.5?1:0;return"M"+pt(r1,a)+"A"+r1+" "+r1+" 0 "+g+" 0 "+pt(r1,b)+"L"+pt(r0,b)+"A"+r0+" "+r0+" 0 "+g+" 1 "+pt(r0,a)+"Z"};
+const arco=(r,a,b)=>"M"+pt(r,b)+"A"+r+" "+r+" 0 0 1 "+pt(r,a);
+const talla=(t,w,m)=>Math.min(m,w/(Math.max(t.length,1)*.5));
+
+/* ── Dibujo de la piedra (una vez) ── */
+let s="<defs><radialGradient id='gc'><stop offset='0' stop-color='#1C180E'/><stop offset='1' stop-color='#060608'/></radialGradient></defs><circle r='556' fill='#0A0A0C' stroke='rgba(201,168,76,.18)'/>";
+s+=rep(104,i=>"<circle cx='"+pt(545,i/104)[0]+"' cy='"+pt(545,i/104)[1]+"' r='"+(i%26?5:8)+"' fill='"+(i%26?i%2?"#4A3F20":"#8C7535":"#E8C97A")+"'/>").join("");
+RUEDAS.forEach((R,q)=>{const[r0,r1]=R.r,h=r1-r0,rm=(r0+r1)/2;
+ s+="<g class='rueda"+(R.id=="hora"?" hr":"")+"' id='R"+R.id+"' data-q='"+q+"'><g class='giro'>";
+ if(R.id=="hora")s+="<circle r='"+rm+"' fill='none' stroke='#0A0A0C' stroke-width='"+h+"'/>";
+ R.k.forEach((k,i)=>{const mid=k.c+k.w/2,rot=-mid*360,L=k.w*2*Math.PI*rm*.92,img=IMAGENES[R.id];
+  if(R.id=="hora"){const[a,b]=pt(rm+1,k.c);s+="<path d='M"+pt(r0,k.c)+"L"+pt(r0+5,k.c)+"' stroke='#C9A84C'/><text x='"+a+"' y='"+(+b)+"' font-size='13' transform='rotate("+(-k.c*360)+" "+a+" "+b+")'>"+k.t+"</text>";return}
+  s+="<g class='k'><path class='c' fill='"+(k.nem?"#5A4A20":R.f[i%2])+"' d='"+sector(r0,r1,k.c,k.c+k.w)+"'/>";
+  if(k.cinta)s+="<path d='"+arco(r0+3,k.c+.002,k.c+k.w-.002)+"' fill='none' stroke='"+k.cinta+"' stroke-width='4'/>";
+  if(img&&R.id=="signo"){const z=h-19,[x,y]=pt(r1-3-z/2,mid),[tx,ty]=pt(r0+9,mid);
+   s+="<image data-u='"+img(i)+"' x='"+(x-z*.7)+"' y='"+(y-z/2)+"' width='"+z*1.4+"' height='"+z+"' transform='rotate("+rot+" "+x+" "+y+")'/><text x='"+tx+"' y='"+ty+"' font-size='"+talla(k.t,L*.95,14).toFixed(1)+"' transform='rotate("+rot+" "+tx+" "+ty+")'>"+k.t+"</text></g>";return}
+  if(img){const z=h-5,[x,y]=pt(rm,mid);s+="<title>"+k.t+"</title><text x='"+x+"' y='"+y+"' font-size='"+talla(k.t,L,14).toFixed(1)+"' transform='rotate("+rot+" "+x+" "+y+")'>"+k.t+"</text><image data-u='"+img(i)+"' x='"+(x-z/2)+"' y='"+(y-z/2)+"' width='"+z+"' height='"+z+"' transform='rotate("+rot+" "+x+" "+y+")'/></g>";return}
+  const tx=(t,r,fs)=>{if(!t)return"";if(k.w>.07){const id="p"+q+"_"+i+"_"+Math.round(r);return"<path id='"+id+"' d='"+arco(r-fs*.32,k.c,k.c+k.w)+"' fill='none'/><text font-size='"+fs.toFixed(1)+"' style='dominant-baseline:auto'><textPath href='#"+id+"' startOffset='50%'>"+t+"</textPath></text>"}
+   const[x,y]=pt(r,mid);return"<text x='"+x+"' y='"+y+"' font-size='"+fs.toFixed(1)+"' transform='rotate("+rot+" "+x+" "+y+")'>"+t+"</text>"};
+  if(k.n){ /* numeral en puntos + señor del día */
+   s+=rep(k.n,j=>{const v=mid-(j-(k.n-1)/2)*.0052,[x,y]=pt(r1-9,v);return"<circle class='pt' cx='"+x+"' cy='"+y+"' r='2.9'/>"}).join("");
+   const l=k.t.split(" y ");s+=l.length>1?tx(l[0],r0+22,talla(l[0],L,13))+tx(l[1],r0+9,talla(l[1],L*.95,13)):tx(k.t,r0+15,talla(k.t,L,R.max))}
+  else if(k.n2)s+=tx(String(k.n2),r1-13,17)+tx(k.t,r0+13,talla(k.t,L,R.max));
+  else if(R.id=="tlal")rep(5,j=>{const v=k.c+k.w*(j+.5)/5,[x,y]=pt(rm,v);s+="<text x='"+x+"' y='"+y+"' font-size='17' transform='rotate("+(-v*360)+" "+x+" "+y+")'>"+k.t+"</text>"});
+  else s+=tx(k.t,k.cinta?rm+2.5:rm,talla(k.t,L,R.max));
+  s+="</g>"});
+ s+="</g></g>"});
+/* línea de lectura + centro (fijos) */
+s+="<path d='M0 -98V-532' stroke='#0A0806' stroke-width='1.2' opacity='.45' pointer-events='none'/><path d='M0 -528L-19 -590H19Z' fill='#E8C97A' stroke='#FFE08A' stroke-width='2'/><path d='M0 -548L-7 -582H7Z' fill='#08080A'/>";
+s+="<circle r='94' fill='url(#gc)' stroke='#C9A84C' stroke-width='2.5'/><g id='cen'><g id='cpt'></g><image id='cimP' x='-46' y='-44' width='92' height='62'/><text id='c1' y='35' font-size='30'></text><text id='c2' y='57' font-size='15' style='font-weight:500'></text><text id='c3' y='74' font-size='12' style='font-weight:500'></text></g>";
+$("piedra").innerHTML=s;
+$("piedra").querySelectorAll("image[data-u]").forEach(e=>{const u=e.dataset.u;e.addEventListener("load",()=>e.parentNode.classList.add("ci"));e.addEventListener("error",()=>{if(e.getAttribute("href")===u)e.setAttribute("href",BASE+u);else e.remove()});e.setAttribute("href",u)});
+const NODOS=RUEDAS.map(R=>{const e=$("R"+R.id);return{e,giro:e.firstChild,k:[...e.querySelectorAll(".k")],on:-1,v:null,meta:0}});
+
+/* ── Hipótesis en estudio, no del libro. Apagadas al abrir. La prueba de los 52 años no las usa. ──
+   Cuarto de día: cuatro cuartos = 1 día; la cuenta abre en 1-Cipactli. Trecena de Nemontemi: su propia cuenta de 13 en 13.
+   Última noche de los Nemontemi de la vuelta (13-Xochitl): señores 8 y 9 juntos, como en el Tonalámatl de Aubin, p. 20. */
+let HIP=false;
+function eng(ts){const e=engranes(ts);if(!HIP||e.fase=="dia")return e;e.hip=true;
+ if(e.fase=="cuarto"){const c=e.lug>>2;Object.assign(e,{k:c,sig:c%20,num:c%13+1,noc:c%9+1,rum:0,tre:0,cu:e.port+1})}else{e.tre=Math.floor(e.k/13)%20;e.dos=e.k==259}
+ return e}
+const NOCHE=RUEDAS.findIndex(R=>R.id=="noche");
+/* ── Dónde está cada aro (en vueltas) y qué casilla está viva ── */
+function lugares(ts){const e=eng(ts),f=((ts-T0)/6e4-e.y*ANO-e.dia*1440)/1440,mm=(ts-T0)/6e4;
+ const año=(e.lug+(e.r+(mm-e.m))/ANO)/52,civ=((ts/6e4)%1440+1440)%1440/1440,P={},A={};
+ const quieto=360*(e.lug+1);
+ if(e.fase=="cuarto"&&!e.hip){Object.assign(P,{rumbo:quieto/52,noche:quieto/9,numeral:quieto/13,signo:quieto/20,trecena:quieto/260});Object.assign(A,{rumbo:-1,noche:-1,numeral:-1,signo:-1,trecena:-1,veintena:19})}
+ else{const cu=e.fase=="cuarto",nem=!e.hip&&e.fase=="nem",x=cu?e.k+(e.port+(e.md+mm-e.m)/360)/4:e.k+f;
+  Object.assign(P,{noche:x/9,numeral:x/13,signo:x/20,trecena:nem?quieto/260:x/260,rumbo:nem?(e.rum+.5)/4:x/52});
+  Object.assign(A,{noche:e.noc-1,numeral:e.num-1,signo:e.sig,rumbo:e.rum,trecena:nem?-1:e.tre,veintena:cu?19:e.fase=="nem"?18:e.vei})}
+ Object.assign(P,{veintena:(e.r+(mm-e.m))/ANO,ano:año,tlal:año,momento:mm/360,imantli:(e.md+(mm-e.m))/1440,hora:civ});
+ Object.assign(A,{ano:e.lug,tlal:e.tlal,momento:e.mom,imantli:e.im,hora:-1});return{e,P,A}}
+
+/* ── Lectura en palabras ── */
+const FH=new Intl.DateTimeFormat("en-US",{timeZone:"America/Mexico_City",hourCycle:"h23",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",second:"numeric"}),
+ FD=new Intl.DateTimeFormat("es-MX",{timeZone:"UTC",weekday:"long",day:"numeric",month:"long",year:"numeric"});
+function real(){const p={};FH.formatToParts(new Date()).forEach(x=>p[x.type]=+x.value);return Date.UTC(p.year,p.month-1,p.day,p.hour%24,p.minute,p.second)}
+const falta=min=>{const s=Math.max(0,Math.ceil(min*60)),d=s/86400|0,h=(s%86400)/3600|0,m=(s%3600)/60|0;if(d>=730){const a=Math.floor(d/365.25);return a+" años"}return d>=60?d+" días":d?d+" d "+h+" h":h?h+" h "+p2(m)+" min":m+":"+p2(s%60)};
+function lectura(ts){const e=eng(ts),q=((ts-T0)/6e4)-e.m,md=e.md+q,dn=ANO-e.r-q,resto=e.fase=="cuarto"?dn:1440-md,F=[];
+ const w=(id,l,b,d,t)=>F.push({id,l,b,d,t}),qd=e.fase=="cuarto"&&!e.hip,nem=e.fase=="nem",H=e.hip?"Hipótesis · ":"";
+ let tr=dn;if(e.fase=="dia"){const n=13-e.k%13;tr=(n-1)*1440+resto+(e.dia+n>360?7560:0)}else if(nem&&e.hip)tr=Math.min((12-e.k%13)*1440+resto,dn-360);
+ const vacio="Cuarto de día: el libro no le asigna día tonal";
+ if(qd){w("rumbo","Rumbo","En reposo",vacio,dn);w("noche","Yohualtecuhtli – Señor de la noche","En reposo","",dn);w("numeral","Tlapohualli – Numeral","En reposo","",dn);w("signo","Tonalli – Signo","En reposo","",dn)}
+ else{const R=RB[e.rum],D=SD[e.num-1],N=SN[e.noc-1];
+  w("rumbo","Rumbo",R[0],(e.cu?H:"")+R[1]+" · "+R[2]+" · Tezcatlipoca – Espejo: "+es(R[4]),nem?resto:tr);
+  e.dos?w("noche","Yohualtecuhtli – Señor de la noche","8 y 9 · "+SN[7][0]+" y "+SN[8][0],H+"noche con dos señores",resto):w("noche","Yohualtecuhtli – Señor de la noche",e.noc+" · "+N[0],(e.cu?H:"")+N[1]+" · "+N[2]+" ("+ANI[N[2]]+")",resto);
+  w("numeral","Tlapohualli – Numeral",e.num+" "+NU[e.num-1]+" · "+D[0],(e.cu?H:"")+NUE[e.num-1]+" · Tonaltecuhtli – Señor del día: "+es(D[0])+" · Volátil: "+D[1].replace(" — "," (")+") · Interno: "+es(D[2]),resto);
+  w("signo","Tonalli – Signo",S[e.sig],(e.cu?H+"cuarto "+e.cu+" de 4 · ":"")+TR[e.sig],resto)}
+ e.tre!=null?w("trecena","Trecena",TREC(e.tre),H+"Uno "+TR[13*e.tre%20]+" · Día "+(e.k%13+1)+" de 13",e.cu?dn:tr):w("trecena","Trecena",nem?"Sin definir":"En reposo",nem?"El aro espera a que pasen los Nemontemi":"",dn);
+ e.fase=="dia"?w("veintena","Cempohualli – Veintena",VE[e.vei][0],"Día "+(e.dia%20+1)+" de 20 · "+VE[e.vei][1],(19-e.dia%20)*1440+resto):w("veintena","Cempohualli – Veintena",nem?"Nemontemi":"Cuarto de día",nem?"Día "+e.nd+" de 5":"6 horas de cierre del año",nem?dn-360:dn);
+ w("ano","Xiuitl – Año",e.anoN+"-"+PO[e.port],NUE[e.anoN-1]+" "+TR[PP[e.port]]+" · Lugar "+(e.lug+1)+" de 52",dn);
+ w("tlal","Tlalpilli – Atado de años","Ce "+PO[e.tlal],"Uno "+TR[PP[e.tlal]]+" · Año "+e.anoN+" de 13",(13-e.anoN)*ANO+dn);
+ const rm=e.md%18,um=!vivo&&(rm<=1||rm>=16)?" · Umbral con "+S[(e.mom+(rm>=16?1:19))%20]:"";
+ w("momento","Momento",S[e.mom],TR[e.mom]+um,18-md%18);
+ w("imantli","Imantli – Hora",(e.im+1)+" · "+IM[e.im],es(FT[e.im]),72-md%72);
+ return F}
+$("lee").innerHTML=["rumbo","momento","imantli","numeral","signo","noche","trecena","veintena","ano","tlal"].map(i=>"<button type='button' class='l' id='L"+i+"' data-id='"+i+"' aria-pressed='false'><i></i><b></b><em></em><small></small></button>").join("");
+
+/* ── Estado y movimiento ── */
+let ts=real(),vivo=true,jala=false,sel=null,ult=0,txt="",raf=0;
+const LIM=[Date.UTC(1900,2,12),Date.UTC(2100,0,1)-1];
+function pinta(dt){const{e,P,A}=lugares(ts),v=jala?+$("vel").value/60:0;let mueve=false;
+ NODOS.forEach((n,i)=>{const id=RUEDAS[i].id,m=P[id];
+  /* vueltas por segundo: si pasa de 1, el ojo ya no lo sigue y el aro se atenúa quieto */
+  const vps=jala?v*60*({momento:1/360,imantli:1/1440,hora:1/1440,signo:1/28800,numeral:1/18720,noche:1/12960}[id]||0):0,vel=vps>1.01;
+  n.e.classList.toggle("veloz",vel);
+  if(n.v==null||QUIETO)n.v=m;else if(!vel){let d=((m-n.v)%1+1.5)%1-.5;if(Math.abs(d)<2e-5)n.v=m;else{n.v+=d*Math.min(1,dt*(jala?14:6));mueve=true}}
+  n.giro.setAttribute("transform","rotate("+((n.v%1)*360).toFixed(3)+")");
+  const on=vel?-1:A[id];if(on!==n.on){if(n.k[n.on])n.k[n.on].classList.remove("on");if(n.k[on])n.k[on].classList.add("on");n.on=on}});
+ NODOS[NOCHE].k[8].classList.toggle("on",NODOS[NOCHE].on===8||!!e.dos);
+ const clave=Math.floor(ts/1000);
+ if(clave!==txt){txt=clave;const F=lectura(ts);F.forEach(x=>{const b=$("L"+x.id).children;[x.l,x.b,falta(x.t),x.d].forEach((t,j)=>{if(b[j].textContent!==t)b[j].textContent=t})});
+  const d=new Date(ts),h=p2(d.getUTCHours())+":"+p2(d.getUTCMinutes());
+  $("cuando").textContent=FD.format(d)+", "+h+(vivo?":"+p2(d.getUTCSeconds()):"");
+  if(document.activeElement!==$("fechaMec"))$("fechaMec").value=d.toISOString().slice(0,10);if(document.activeElement!==$("hora"))$("hora").value=h;
+  const con=e.sig!=null;$("c1").textContent=con?S[e.sig]:"Cuarto de día";$("c1").setAttribute("font-size",con?talla(S[e.sig],150,30):25);
+  {const u=con?TONAL(e.sig):"",m=$("cimP");if(m.dataset.s!==u){m.dataset.s=u;m.onerror=()=>{m.onerror=null;m.setAttribute("href",BASE+u)};if(u)m.setAttribute("href",u);else m.removeAttribute("href")}}
+  $("c1").setAttribute("y",con?35:-4);$("c2").setAttribute("y",con?57:26);
+  $("c2").textContent=con?TR[e.sig]:"sin día tonal";$("c3").textContent=e.fase=="nem"?"Nemontemi "+e.nd+" de 5":e.cu?"Cuarto "+e.cu+" de 4":"";
+  $("cpt").innerHTML=con?rep(e.num,j=>{const f=j/5|0,c=Math.min(5,e.num-f*5),nf=Math.ceil(e.num/5);return"<circle cx='"+((j%5-(c-1)/2)*12)+"' cy='"+(-80+f*11+(nf<3?6:0))+"' r='4.4' fill='#FFE08A'/>"}).join(""):"";
+  $("piedra").setAttribute("aria-label","Mecanismo de aros. "+F.map(x=>x.l+": "+x.b).join(". "));
+  pieT(F);trenes(e)}
+ return mueve}
+let anoche=0;
+function paso(now){raf=0;const dt=Math.min(.1,(now-ult)/1000||.016);ult=now;
+ if(vivo)ts=real();else if(jala){ts+=dt*+$("vel").value*6e4;if(ts>=LIM[1]){ts=LIM[1];cuerda(false)}}
+ if(pinta(dt)||jala)pide()}
+function pide(){if(!raf)raf=requestAnimationFrame(paso)}
+function cuerda(x){jala=x;$("corre").textContent=x?"Detener":"Dar cuerda";$("corre").setAttribute("aria-pressed",x);if(x)modo(false);ult=performance.now();pide()}
+function modo(x){vivo=x;$("ahora").hidden=x;txt="";if(x&&jala)cuerda(false);pide()}
+function ve(t){if(jala)cuerda(false);modo(false);ts=Math.min(LIM[1],Math.max(LIM[0],t));txt="";pide()}
+setInterval(()=>{if(vivo&&!document.hidden)pide()},1000);document.addEventListener("visibilitychange",pide);
+$("ahora").onclick=$("ahora2").onclick=()=>modo(true);$("corre").onclick=()=>cuerda(!jala);
+$("mas").onclick=()=>ve(ts+$("paso").value*6e4);$("menos").onclick=()=>ve(ts-$("paso").value*6e4);
+document.querySelectorAll("[data-paso]").forEach(b=>b.onclick=()=>ve(ts+b.dataset.paso*6e4));
+$("fechaMec").onchange=$("hora").onchange=()=>{const t=Date.parse($("fechaMec").value+"T"+($("hora").value||"12:00")+":00Z");if(!isNaN(t))ve(t)};
+function hipo(x){HIP=x;$("hip").setAttribute("aria-pressed",x);$("hip").textContent=x?"Apagar hipótesis":"Encender hipótesis";$("hipoff").hidden=!x;txt="";pide()}
+$("hip").onclick=()=>hipo(!HIP);$("hipoff").onclick=()=>hipo(false);
+document.querySelectorAll("[data-ir]").forEach(b=>b.onclick=()=>{hipo(true);ve(Date.parse(b.dataset.ir));$("tarjetaMec").scrollIntoView({behavior:QUIETO?"auto":"smooth"})});
+function elige(id){sel=sel===id?null:id;$("piedra").classList.toggle("foco",!!sel);NODOS.forEach((n,i)=>n.e.classList.toggle("sel",RUEDAS[i].id===sel));document.querySelectorAll("#lee button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===sel));pieT(lectura(ts))}
+$("lee").onclick=e=>{const b=e.target.closest("button");if(b)elige(b.dataset.id)};
+$("piedra").onclick=e=>{const g=e.target.closest(".rueda");if(g&&RUEDAS[g.dataset.q].id!="hora")elige(RUEDAS[g.dataset.q].id);else if(sel)elige(sel)};
+/* Acercar: el mecanismo completo crece dentro de un marco que se recorre con el dedo, la rueda o arrastrando */
+let niv=0;
+function acerca(n){const M=$("marco"),P=$("piedra"),a=M.scrollWidth,cx=niv?(M.scrollLeft+M.clientWidth/2)/a:.5,cy=niv?(M.scrollTop+M.clientHeight/2)/M.scrollHeight:0;
+ niv=Math.max(0,Math.min(3,n));M.classList.toggle("cerca",niv>0);M.tabIndex=niv?0:-1;
+ P.style.width=niv?Math.round(Math.max($("tarjetaMec").clientWidth*[0,1.5,2.2,3.2][niv],[0,860,1300,1900][niv]))+"px":"";
+ if(niv){M.scrollLeft=cx*M.scrollWidth-M.clientWidth/2;M.scrollTop=cy*M.scrollHeight-(cy?M.clientHeight/2:0)}
+ $("zoom").disabled=niv==3;$("zoom").textContent=niv?"Acercar más":"Acercar";$("aleja").hidden=!niv;$("aleja").textContent=niv==1?"Ver completo":"Alejar"}
+$("zoom").onclick=()=>acerca(niv+1);$("aleja").onclick=()=>acerca(niv-1);
+{const M=$("marco");let d=null,mov=false;
+ M.addEventListener("pointerdown",e=>{mov=false;if(niv&&e.pointerType=="mouse"&&e.button==0)d=[e.clientX,e.clientY,M.scrollLeft,M.scrollTop]});
+ addEventListener("pointermove",e=>{if(!d)return;const x=e.clientX-d[0],y=e.clientY-d[1];if(Math.abs(x)+Math.abs(y)>5){mov=true;M.classList.add("jala")}M.scrollLeft=d[2]-x;M.scrollTop=d[3]-y});
+ addEventListener("pointerup",()=>{d=null;M.classList.remove("jala")});addEventListener("pointercancel",()=>{d=null});
+ M.addEventListener("click",e=>{if(mov){e.stopPropagation();e.preventDefault();mov=false}},true)}
+/* Panel del tiempo */
+$("bt").onclick=()=>{const v=$("tiempo").hidden;$("tiempo").hidden=!v;$("bt").setAttribute("aria-expanded",v);$("bt").textContent=v?"Ocultar el tiempo":"Acelerar el tiempo"};
+/* Renglón bajo el mecanismo: el aro elegido, o el tonal del momento */
+function pieT(F){const x=F.find(f=>f.id===(sel||"signo")),e=eng(ts),p=$("pie").children;
+ const a=sel?x.l+": "+x.b:e.sig!=null?e.num+"-"+S[e.sig]+" · "+NUE[e.num-1]+" "+TR[e.sig]:"Cuarto de día",b=sel?x.d:"Toca un aro para saber qué marca";
+ if(p[0].textContent!==a)p[0].textContent=a;if(p[1].textContent!==b)p[1].textContent=b}
+
+/* ── Engranes con dientes reales: 2 dientes por día; 4 por año ── */
+function rueda(cx,cy,n,dp,mo,sig,eti,fill,nom,fs){const Z=n*dp,rp=Z*mo/2,ra=rp+mo*.92,rf=rp-mo*1.1,u=2*Math.PI/Z,p=(r,a)=>(r*Math.cos(a)).toFixed(2)+" "+(r*Math.sin(a)).toFixed(2);let d="";
+ for(let i=0;i<Z;i++){const a=i*u;d+=(i?"L":"M")+p(rf,a-u*.29)+"L"+p(ra,a-u*.13)+"L"+p(ra,a+u*.13)+"L"+p(rf,a+u*.29)}
+ return{cx,cy,n,sig,h:"<g transform='translate("+cx+" "+cy+")'><g class='g'><path d='"+d+"Z' fill='"+fill+"' stroke='#E8C97A' stroke-width='1'/><circle r='"+(rf-3)+"' fill='none' stroke='rgba(0,0,0,.35)' stroke-width='2'/>"+
+  rep(n,i=>"<g class='e' transform='rotate("+(-sig*i*360/n)+")'><text y='"+(-(rf-fs*.95))+"' font-size='"+fs+"'>"+eti(i)+"</text></g>").join("")+"</g><path d='M0 "+(-ra-3)+"l-6 -11h12z' fill='#FFE08A'/><circle r='"+Math.min(rf*.42,46)+"' fill='#08080A' stroke='#C9A84C'/>"+nom+"</g>"}}
+const nomb=(a,b,f)=>"<text y='-7' font-size='"+f+"'>"+a+"</text><text y='"+(f*.75)+"' font-size='"+f*.8+"' style='font-weight:500'>"+b+"</text>";
+/* fase: el signo pone diente en el contacto; los vecinos ponen hueco */
+const M1=5.9,M2=6.4,ys=170,xs=318,d13=(40+26)*M1/2,d9=(40+18)*M1/2;
+const G1=[rueda(xs-d13,ys,13,2,M1,-1,i=>i+1,"#2B2413",nomb("Numeral","13",15),17),rueda(xs,ys,20,2,M1,1,i=>i+1,"#54461F",nomb("Signo","20",19),16),rueda(xs+d9,ys,9,2,M1,-1,i=>i+1,"#1B1B20",nomb("Noche","9",12),14)];
+const G2=[rueda(172,165,13,4,4.7,1,i=>i+1,"#2B2413",nomb("Numeral","13",19),20),rueda(172+(52+16)*4.7/2,165,4,4,4.7,-1,i=>PO[i][0],"#54461F","",16)];
+const FASE=[180/26,0,10,180/52+0,0]; /* medio diente de desfase donde hace falta */
+$("tren1").innerHTML=G1.map(g=>g.h).join("");$("tren2").innerHTML=G2.map(g=>g.h).join("");
+const gs=[...document.querySelectorAll(".ing .g")],TG=[...G1,...G2];
+gs.forEach((g,i)=>{g._e=[...g.querySelectorAll(".e")];g._p=g.querySelector("path");g._p.setAttribute("transform","rotate("+FASE[i]+")");g._a=null});
+let gT=null,gRaf=0;
+function trenes(e){const c=e.lug,k=e.k;
+ const v=[k==null?null:k%13,k==null?null:k%20,k==null?null:k%9,c%13,c%4];gT=v;
+ gs.forEach((g,i)=>g._e.forEach((x,j)=>x.classList.toggle("on",j===v[i])));
+ if(k!=null)$("cap1").innerHTML="Hoy: <b>"+(k%13+1)+"-"+S[k%20]+"</b>, "+NUE[k%13]+" "+TR[k%20]+". El numeral (tlapohualli) y el signo (tonalli) repiten la misma pareja cada 260 días; con la noche, los tres vuelven a coincidir a los 2,340."+(e.fase=="nem"?" Estos días los mueven los Nemontemi, con su propia cuenta.":e.cu?" Es el cuarto "+e.cu+" de 4 de ese día, por hipótesis.":"");
+ else $("cap1").textContent="Cuarto de día: las ruedas del tonal esperan al primer Cipactli del año nuevo.";
+ $("cap2").innerHTML="Año <b>"+(c%13+1)+"-"+PO[c%4]+"</b>, "+NUE[c%13]+" "+TR[PP[c%4]]+". La rueda chica lleva los portadores (T, A, T, C: Tochtli, Conejo; Acatl, Carrizo; Tekpatl, Pedernal; Calli, Casa). Se reencuentran a los 52 años.";
+ if(!gRaf)gRaf=requestAnimationFrame(giraT)}
+let gu=0;
+function giraT(now){gRaf=0;const dt=Math.min(.1,(now-gu)/1000||.016);gu=now;let mv=false;
+ gs.forEach((g,i)=>{if(gT[i]==null)return;const m=gT[i]/TG[i].n;if(g._a==null||QUIETO)g._a=m;else{let d=((m-g._a)%1+1.5)%1-.5;if(Math.abs(d)<1e-4)g._a=m;else{g._a+=d*Math.min(1,dt*6);mv=true}}
+  g.setAttribute("transform","rotate("+(TG[i].sig*g._a*360).toFixed(3)+")")});
+ if(mv)gRaf=requestAnimationFrame(giraT)}
+
+/* ── Tabla de ruedas ── */
+$("tabla").innerHTML=[["Momento","20","18 minutos","6 horas","M mod 20"],["Imantli – Hora","20","72 minutos","1 día","(M − 29,220a) mod 80, entre 4"],["Tlapohualli – Numeral, y Tonaltecuhtli – Señor del día","13","1 día","13 días","k mod 13"],["Tonalli – Signo","20","1 día","20 días","k mod 20"],["Yohualtecuhtli – Señor de la noche","9","1 día","9 días","k mod 9"],["Trecena","20","13 días","260 días","(k entre 13) mod 20"],["Rumbo","4","13 días","52 días","(signo − numeral) mod 4"],["Cempohualli – Veintena","18 + 5 días","20 días","365 días y 6 horas","d entre 20"],["Xiuitl – Año","13 y 4","365 días y 6 horas","52 años","a mod 13 · a mod 4"],["Tlalpilli – Atado de años","4","13 años","52 años","a entre 13"]]
+ .map(f=>"<tr><td>"+f[0]+"</td><td data-l='Lugares'>"+f[1]+"</td><td data-l='Avanza cada'>"+f[2]+"</td><td data-l='Da la vuelta en'>"+f[3]+"</td><td><code>"+f[4]+"</code></td></tr>").join("");
+
+/* ── La prueba, en vivo ── */
+$("probar").onclick=()=>{const b=$("probar"),N=1519440;b.disabled=true;let i=0,mal=0;
+ (function tanda(){const fin=performance.now()+24;while(i<N&&performance.now()<fin){for(let j=0;j<200&&i<N;j++,i++)if(compara(T0+i*1080000).length)mal++}
+  $("pn").textContent=i.toLocaleString("es-MX");$("pd").textContent=mal;$("av").style.width=i/N*100+"%";
+  if(i<N)setTimeout(tanda);else{b.disabled=false;b.textContent="Comprobar otra vez";$("pt").textContent=mal?"Hay diferencias: el mecanismo no coincide con las tablas.":"Los dos motores coinciden en cada Momento, del 12 de marzo de 2026 al 12 de marzo de 2078."}})()};
+
+$("sol").onerror=function(){this.onerror=null;this.src="https://jesueugalde-ops.github.io/ADC-Docs/img/piedra-del-sol.webp"};
+const hot=self.claude&&self.claude.hot;if(hot){hot.snapshot&&hot.snapshot(()=>({ts,vivo,HIP}));hot.ready&&hot.ready(d=>{if(d&&d.HIP)hipo(true);if(d&&d.vivo===false)ve(d.ts)})}
+pide();window.__mec={ve,modo,engranes,compara,lectura};
+})();
+</script>
+<script>
+/* ═══ 3 · CALCULADORA ═══ */
+(function(){
+const $=i=>document.getElementById(i);let LT="",LTS="",NOM="";
+(function(){$("dd").innerHTML="<option value=''>Día</option>"+Array.from({length:31},(_,i)=>"<option>"+(i+1)+"</option>").join("");
+$("mm").innerHTML="<option value=''>Mes</option>"+MES.map((x,i)=>"<option value="+(i+1)+">"+x[0].toUpperCase()+x.slice(1)+"</option>").join("");
+let h="<option value=''>Año</option>";for(let a=new Date().getFullYear();a>=1900;a--)h+="<option>"+a+"</option>";$("yy").innerHTML=h})();
+/* ═══ PDF sencillo (para entregar) · 9-dic-2026 ═══
+   Solo el cálculo y los nombres en español y náhuatl: sin definiciones ni interpretación. No calcula nada: usa text(v,o,man,false). */
+function simpleTxt(v,o){
+ const l=[];
+ for(const x of text(v,o,{},false).split("\n")){
+  if(x=="Notas:")break;
+  if(x.includes("Acompañantes del portador (Libro): "))continue;
+  l.push(x.replace(/ \(trad\. literal\)/g,""))}
+ while(l.length&&!l[l.length-1])l.pop();
+ if(o.notes.some(n=>n.startsWith("Horario de verano vigente")))l.push("","· Hora ajustada por horario de verano (1 hora menos que la del reloj).");
+ return l.join("\n")}
+function buildSimple(J,txt,img){
+ const ORO=[140,109,31],TINTA=[28,28,28],GRIS=[105,105,105],LINEA=[218,214,203],PW=215.9,PH=279.4,M=18,X2=PW-M,VX=64,VW=X2-VX,TOP=13,BOT=PH-22;
+ const gs=[];let g=null;
+ String(txt).replace(/↔/g,"/").replace(/−/g,"-").split("\n").forEach(l=>{
+  if(!l.trim()){g=null;return}
+  if(!g){g={h:"",r:[],n:[]};gs.push(g)}
+  if(l.startsWith("· ")){g.n.push(l.slice(2));return}
+  const m=l.match(/^([^:]+):\s(.*)$/);
+  if(m)g.r.push([m[1],m[2]]);else g.h=l.replace(/:$/,"")});
+ const id=gs.length&&!gs[0].h?gs.shift():null;
+ /* se prueba de holgado a compacto hasta que quepa en una sola hoja */
+ const paint=k=>{
+  const d=new J.jsPDF({unit:"mm",format:"letter"}),tc=c=>d.setTextColor(c[0],c[1],c[2]),dc=c=>d.setDrawColor(c[0],c[1],c[2]),
+   LH=s=>s*.3528*k.lh,fnt=(st,s,c)=>{d.setFont("times",st);d.setFontSize(s);tc(c)},
+   trk=(s,x,y,cs,al)=>{const a=[...s],cw=a.map(c=>d.getTextWidth(c)),w=cw.reduce((p,q)=>p+q,0)+cs*(a.length-1);let px=al=="c"?x-w/2:x;a.forEach((c,i)=>{d.text(c,px,y);px+=cw[i]+cs})};
+  let y=TOP;const need=h=>{if(y+h>BOT){d.addPage();y=TOP}};
+  dc(ORO);d.setLineWidth(.5);d.line(M,y,X2,y);y+=8.5;
+  fnt("normal",18,TINTA);trk("TONALPOHUALLI",PW/2,y,3.2,"c");y+=5.6;
+  fnt("italic",10,ORO);d.text("Mapa del Ihiyotl",PW/2,y,{align:"center"});y+=3.5;
+  if(img){let w=k.sello,h=w*img.h/img.w;if(h>k.sello){h=k.sello;w=h*img.w/img.h}d.addImage(img.u,"PNG",(PW-w)/2,y,w,h);y+=h+6}else y+=4;
+  if(id)id.r.forEach((r,i)=>{fnt("normal",7,ORO);const no=r[0]==et("nombre","Nombre");trk(r[0].toUpperCase(),PW/2,y,1.3,"c");y+=i?no?5.4:4.4:6;
+    fnt("normal",i?no?14:10.5:16,i&&!no?GRIS:TINTA);d.text(r[1],PW/2,y,{align:"center"});y+=i?5:5.4});
+  dc(ORO);d.setLineWidth(.2);d.line(PW/2-14,y,PW/2+14,y);y+=k.gap;
+  gs.forEach(G=>{
+   if(G.h){need(18);fnt("normal",8,ORO);trk(G.h.toUpperCase(),M,y+2.4,1.3);y+=4.4;dc(ORO);d.setLineWidth(.3);d.line(M,y,X2,y);y+=1.2}
+   G.r.forEach((r,i)=>{
+    fnt("normal",k.fs,TINTA);const ml=d.splitTextToSize(r[1],VW),h=ml.length*LH(k.fs)+k.pad;need(h);
+    let yy=y+k.pad/2+k.fs*.3528;ml.forEach(s=>{d.text(s,VX,yy);yy+=LH(k.fs)});
+    fnt("normal",8.3,ORO);d.text(r[0],M,y+k.pad/2+k.fs*.3528);y+=h;
+    if(i<G.r.length-1){dc(LINEA);d.setLineWidth(.15);d.line(M,y,X2,y)}});
+   G.n.forEach(x=>{fnt("italic",8,GRIS);need(5);d.text(x,M,y+3.4);y+=4.5});
+   y+=k.gap});
+  const N=d.getNumberOfPages();
+  for(let p=1;p<=N;p++){d.setPage(p);dc(LINEA);d.setLineWidth(.2);d.line(M,PH-19,X2,PH-19);
+   fnt("normal",8.5,ORO);d.text("Mazatl Xamayari · Tonalpohualli",PW/2,PH-14.2,{align:"center"});
+   fnt("normal",8,GRIS);d.text("Tu interpretación y tu Amoxtli completo: WhatsApp +52 56 4344 0676 · TikTok @ferugaldemx",PW/2,PH-9.8,{align:"center"})}
+  return d};
+ let d;
+ for(const k of [{sello:34,fs:10.5,lh:1.3,pad:2.8,gap:5},{sello:30,fs:10,lh:1.25,pad:2.2,gap:3.6},{sello:24,fs:9.5,lh:1.2,pad:1.7,gap:2.6},{sello:32,fs:9,lh:1.16,pad:1.2,gap:1.8},{sello:26,fs:9,lh:1.16,pad:1.2,gap:1.8},{sello:20,fs:9,lh:1.16,pad:1.2,gap:1.8}]){d=paint(k);if(d.getNumberOfPages()==1)break}
+ return d}
+const nomArch=(n,suf)=>"Tonalpohualli_"+(String(n||"").normalize("NFD").replace(/[̀-ͯ]/g,"").trim().replace(/[^A-Za-z0-9]+/g,"_")||"sin_nombre")+suf+".pdf";
+function pdf(sencillo){const J=window.jspdf;if(!J){alert("No se pudo cargar el generador de PDF. Revisa tu conexión.");return}
+ /* se guardan aquí los textos: si se vuelve a calcular mientras carga el sello, el PDF no se mezcla */
+ const lt=LT,lts=LTS,nom=NOM;
+ selloData(document.querySelector("#out img.tonal")).then(img=>{sencillo===true?buildSimple(J,lts,img).save(nomArch(nom,"")):buildPdf(J,lt,img,"Mapa del Ihiyotl").save(nomArch(nom,"_con_interpretacion"))})}
+function run(){
+ const out=$("out"),y=+$("yy").value,m=+$("mm").value,d=+$("dd").value;
+ if(!y||!m||!d){out.innerHTML="<p class=warn>Elige el día, el mes y el año de nacimiento.</p>";return}
+ if(new Date(Date.UTC(y,m-1,d)).getUTCMonth()!=m-1){out.innerHTML="<p class=warn>Esa fecha no existe.</p>";return}
+ if(!$("pl").value.trim()){out.innerHTML="<p class=warn>Escribe tu lugar de nacimiento: define el horario de verano.</p>";return}
+ const t=$("tm").value,min=t?(+t.slice(0,2))*60+(+t.slice(3,5)):null;
+ const v={y,m,d,min,reg:$("rg").value,man:$("mn").checked,nm:$("nm").value.trim(),pl:$("pl").value.trim()};
+ const o=calc(v);
+ if(o.reinicio){out.innerHTML="<h2 class=tit>Tu Tonalpohualli</h2><div class=card><p class=warn>Esa hora cae en el cuarto de día (las 6 h de cierre y reinicio que cada año agrega al terminar sus 365 días) y el libro no le asigna día tonal. Consúltalo con tu maestro.</p></div>";return}
+ const man={};
+ LT=text(v,o,man,true)+"\n\n— Mazatl Xamayari";LTS=simpleTxt(v,o);NOM=v.nm;
+ const fn=String(o.s+1).padStart(2,"0")+"-"+S[o.s].toLowerCase()+".png",img="img/"+fn,alt=["img/tonal/"+fn,"img/"+OR[o.s]+".png",BASE+img].join("|");
+ let h="<h2 class=tit>Tu Tonalpohualli</h2><div class=card><img class=tonal src='"+img+"' data-c='"+alt+"' alt='"+S[o.s]+"' onerror='tfb(this)'>"+ficha(LT)+"</div>";
+ h+=strips(o,"Mapa del Ihiyotl · tu día de 24 h","Mapa del Ihiyotl · tu lugar en el año")+"<div class=btns><button id=ps class=btn-secundario type=button>PDF sencillo (solo cálculo)</button><button id=pf class=btn-secundario type=button>PDF con interpretación</button></div>";
+ out.innerHTML=h;$("pf").onclick=()=>pdf(false);$("ps").onclick=()=>pdf(true);}
+$("go").onclick=()=>{const o=$("out");o.classList.remove("nuevo");run();void o.offsetWidth;o.classList.add("nuevo")};
+$("rg").onchange=()=>{$("mw").hidden=!"of".includes($("rg").value)};$("mw").hidden=true;
+/* Línea de progreso */
+(function(){const b=document.querySelector(".progreso");if(!b)return;let k=false;
+ const u=()=>{const m=document.documentElement.scrollHeight-innerHeight;b.style.setProperty("--p",(m>0?Math.min(1,Math.max(0,scrollY/m)):0).toFixed(4));k=false};
+ addEventListener("scroll",()=>{if(!k){k=true;requestAnimationFrame(u)}},{passive:true});addEventListener("resize",u);u()})();
+})();
+</script></body></html>
