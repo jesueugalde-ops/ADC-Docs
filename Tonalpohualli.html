@@ -78,6 +78,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .t-base .eyebrow::before,.t-base .eyebrow::after{content:'';width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--oro))}
 .t-base .eyebrow::after{transform:scaleX(-1)}
 .t-base .h1{font-family:var(--serif);font-weight:300;font-size:clamp(40px,7.4vw,66px);line-height:1.05;letter-spacing:-.5px;margin-bottom:28px;text-wrap:balance}
+.t-base .sub{font:300 clamp(21px,1.6vw + 15px,28px)/1.3 var(--serif);color:var(--gris-cl);margin:-16px 0 28px}
 .t-base .h1 em{font-style:italic;font-weight:400;color:var(--oro-vivo)}
 .t-base .linea{width:min(220px,50%);height:1px;margin:0 auto 28px;background:linear-gradient(90deg,transparent,var(--oro-vivo),transparent);box-shadow:0 0 14px rgba(232,201,122,.5);transform-origin:center;animation:dibuja 1.4s .3s var(--ease) both}
 .t-base .promesa{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(21px,1.6vw + 14px,25px);line-height:1.35;color:var(--oro-vivo);max-width:540px;margin:0 auto;text-wrap:balance}
@@ -292,6 +293,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .t-mec .sec>summary{position:relative;min-height:58px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px 54px;font:400 clamp(20px,2.4vw,24px)/1.2 var(--serif);color:var(--oro-vivo);border-radius:30px}
 .t-mec .sec>summary::after,.t-mec .h>summary::after{content:'';position:absolute;right:26px;top:50%;width:9px;height:9px;margin-top:-7px;border:solid var(--oro);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform var(--t-fast)}
 .t-mec [open]>summary::after{transform:translateY(4px) rotate(225deg)}
+.t-mec .tec{margin-top:clamp(28px,5vw,44px)}
+.t-mec .tec>.secs{margin-top:0;padding:6px clamp(8px,2vw,18px) 18px}
 .t-mec .cu{padding:6px clamp(14px,3.4vw,38px) 34px}
 .t-mec .cu>p{max-width:62ch;margin:0 auto 20px;text-align:center;color:var(--gris-cl)}
 .t-mec .cu .fila{margin:4px 0 22px}
@@ -402,6 +405,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 <header class="hero">
 <p class="eyebrow">Correlación Arturo Meza</p>
 <h1 class="h1"><em>Reloj</em></h1>
+<p class="sub">El ahora</p>
 <div class="linea"></div>
 <p class="promesa" id="fechaReloj">&nbsp;</p>
 <nav class="ir" aria-label="Partes de la página"><a class="cta-btn" href="#mecanismo">Mecanismo</a><a class="cta-btn" href="#calculadora">Calculadora</a></nav>
@@ -449,6 +453,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 </div>
 </div>
 
+<details class="sec tec" id="tecnico"><summary>Mecanismo técnico</summary>
 <div class="secs">
 <details class="sec" id="lectura" hidden><summary>Lectura de este momento</summary><div class="cu"><div class="lt"><span>Del centro hacia afuera. Toca una línea para ver su aro.</span><span>cambia en</span></div><div id="lee"></div></div></details>
 <details class="sec" id="engranes"><summary>Los engranes</summary><div class="cu"><p>El mismo empujón mueve todas las ruedas del día. Como tienen distinto número de lugares, tardan en volver a encontrarse, y de ese desfase nace la cuenta.</p>
@@ -499,6 +504,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 <li><b>La diferencia con otras cuentas:</b> en otras lecturas, como la de <a href="https://journals.unam.mx/index.php/ecn/article/download/17673/16852/24784">Ana Díaz (UNAM)</a>, la rueda de 260 días sigue corriendo durante los Nemontemi. En esta correlación se detiene, y los Nemontemi llevan su propia cuenta. Los dos caminos suman 73 Tonalpohualli en 52 años.</li></ul>
 </div></details>
 </div>
+</details>
 </section>
 
 <!-- ═══════════ 3 · CALCULADORA ═══════════ -->
