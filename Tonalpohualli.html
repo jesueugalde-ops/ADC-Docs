@@ -712,7 +712,7 @@ const BASE="https://jesueugalde-ops.github.io/ADC-Docs/";
 function respaldo(e){const u=e.getAttribute("src");if(u.startsWith("http"))e.remove();else e.src=BASE+u}
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 /* Ficha: convierte el mismo texto LT (el que va a WhatsApp y al PDF) en grupos legibles. No calcula nada. */
-const GLAB=["Tezcatlipoca – Espejo",et("hora","Hora"),et("hora","Hora del otro lado"),et("acomp","Acompañante"),et("acomp","Acompañante interno"),et("sdia","Señor del día externo"),et("volatil","Animal volátil"),et("snoche","Señor de la noche"),et("animal","Animal"),et("numeral","Numeral del día"),et("signo","Signo del día"),et("rumbo","Rumbo"),et("trecena","Trecena de días"),"Cempohualli – Veintena","Xiuitl – Año","Tlalpilli – Atado de años",et("acomp","Acompañantes del portador (Libro)")];
+const GLAB=["Tezcatlipoca – Espejo",et("hora","Hora"),et("hora","Hora del otro lado"),et("acomp","Acompañante"),et("acomp","Acompañante interno"),et("sdia","Señor del día externo"),et("volatil","Animal volátil"),et("snoche","Señor de la noche"),et("animal","Animal"),et("numeral","Numeral del día"),et("signo","Signo del día"),et("rumbo","Rumbo"),et("trecena","Trecena de días"),"Cempohualli – Veintena","Xiuitl – Año","Tlalpilli – Atado de años",et("acomp","Acompañantes del portador (Libro)"),...["del signo","de la trecena","de la veintena","del año","del atado"].map(x=>et("acomp","Acompañante "+x)),et("acomp","Acompañantes del portador")];
 function dd(l,x){const i=GLAB.includes(l)?x.indexOf(" — "):-1;if(i<0)return esc(x);
  return esc(x.slice(0,i))+x.slice(i+3).split("  ·  ").map(s=>"<small class=gl>"+esc(s)+"</small>").join("")}
 function ficha(t){
@@ -823,24 +823,65 @@ const OR=L("Cipaktli,Ehecatl,Calli,Cuetzpallin,Coatl,Miquiztli,Mazatl,Tochtli,At
 function tfb(e){const c=(e.dataset.c||"").split("|").filter(Boolean),n=c.shift();if(!n){e.remove();return}e.dataset.c=c.join("|");e.src=n}
 
 /* ═══ CUENTA DEL MOMENTO · Cauhpohualli ═══
-   El tiempo en la naturaleza y el cosmos: nombres y datos de cada cuenta y la descripción de la veintena, sin lectura de persona. La usa el mecanismo.
+   El tiempo en la naturaleza y el cosmos: nombres y datos de cada cuenta, la descripción de la veintena y la de los acompañantes. La usa el mecanismo.
    El Tonalpohualli (lectura de quien nace) vive solo en la calculadora. */
+/* NOTA (Fer U, 31-dic-2026) · Conclusión actual de Fer U, no es una totalidad ni una verdad absoluta, y no la afirma así el libro:
+   el ACOMPAÑANTE de cada concepto es el contenedor, el que dio vida: la naturaleza.
+   El TONAL (el momento, el tonal de la trecena, el del año, el del tlalpilli) es lo que integra al ser humano.
+   Por eso la cuenta del Cauhpohualli describe a los acompañantes SOLO en lo que dicen de la naturaleza o de lo que pasa en el exterior; las frases sobre personas se quitan.
+   NAT (por acompañante) y NAT_TREC (por trecena) son recortes literales del texto del libro que ya trae la calculadora; si no hay nada de la naturaleza, sale solo el nombre en náhuatl y español. */
+const NAT={
+ "Quetzalcoatl":"Representa al conjunto de elementos que originan la vida.",
+ "Chalchiuhtlicue":"Simboliza a los ríos, arroyos, lagos y lagunas. Es el agua que corre en las arterias de la tierra. Sus características son similares a las del signo Atl, El Agua: transparencia, amoldamiento, fluidez.",
+ "Tecciztecatl":"Representa a las fuerzas de Metztli, La Luna, que activan a las mareas y la fecundidad de los seres humanos y de la naturaleza; que regula los líquidos, como la sabia de las plantas, el flujo sanguíneo y el nivel de los mares y las lagunas.",
+ "Mayahuel":"Mayahuel existe dentro del maguey como esencia femenina de la planta y del aguamiel.",
+ "Tlazohteotl":"Representa el calor de la Tierra.",
+ "Xipe Totec":"Representa en la naturaleza las etapas de cambio de piel de la tierra en una depuración necesaria.",
+ "Itzpapalotl":"Esencia femenina que se activa solamente durante el período cotidiano de obscuridad, desde que el Sol se oculta hasta que vuelve a salir al otro día.",
+ "Tonatiuh":"Es el Sol, el que porta el calor y la luz.",
+ "Uauantli":"Con la pintura corporal de rayas rojas, representa el trabajo de la Tierra.",
+ "Centeotl":"La leyenda dice que es hijo de Piltzintecuhtli, El Señor Niño, y Xochiquetzalli, La Flor Preciosa, y de su cuerpo nacieron el ichcatl, el huauhtzontli, el huauhtli, la chian, el camohtli, el maíz, y las frutas y los frutos de la Tierra.",
+ "Tlaloc":"Se produce al evaporar el calor del Sol el agua de mares, lagunas y ríos. Al convertirla en vapor, se convierte en nubes que descargan su lluvia y humedad fertilizando los campos. Es la fuerza de la tormenta, empuje y acometividad. Es la lluvia que fertiliza los campos.",
+ "Uiztocihuatl":"Representa a la esencia femenina del agua que corre sobre la tierra.",
+ "Teteo Inan":"Produce múltiples hijos, semillas y frutos que son cosechados.",
+ "Mixcoatl":"Pertenece al contexto de los elementos ordenadores del universo. Vista desde la tierra marca los momentos de siembra y cosecha según su posición en el cielo.",
+ "Piltzintecuhtli":"Es la luz que hace que apreciemos el colorido circundante.",
+ "Oxomohco":"Es la parte femenina de la tierra, donde los ancestros trazaron con sus pies las veredas."
+},
+NAT_TREC={
+ 0:"Tonacatecuhtli y Tonacacihuatl representan la energía masculina y la energía femenina.",
+ 1:"Quetzalcoatl representa todos los elementos que producen la vida sobre la Tierra.",
+ 4:"Chalchihuitl icue, La que tiene su falda de jade, posee en sus cualidades la fluidez del agua, la tenacidad y la constancia. Tlazohteotl, representa el calor de la Tierra, el cariño con que todo provee a sus hijos.",
+ 5:"Tonatiuh es calor, resplandor, luz, fuerza. Tonatiuh, El Sol, es equilibrado por la fuerza de la Luna.",
+ 6:"Tlaloc simboliza con la fuerza de la tormenta, empuje y acometividad. Por Chalchiuhtlicue, tiene las mismas cualidades del agua corrediza que son fluidez, transparencia y tenacidad. Por Chicomecoatl, fertilidad y sustento.",
+ 7:"Mayahuel existe dentro del maguey como esencia femenina de la planta y del aguamiel.",
+ 8:"Coatl es vibración. Con la ondulación de las serpientes se representa la vibración, ondulante también, de la fuerza que se desprende de la tierra y que se manifiesta absolutamente en todo lo que existe sobre ella.",
+ 9:"Tonatiuh es calor, resplandor, luz, fuerza. Mictlantecuhtli, quien todo lo transforma y renueva.",
+ 10:"Tlazohteotl, la Tierra, que como madre procura la salud de todos sus hijos.",
+ 14:"Itzpapalotl es energía femenina que se despierta desde el anochecer hasta que vuelve a salir el Sol.",
+ 15:"La conjunción de Tlaloc con Tonatiuh, es la misma que encontramos con los elementos de calor que se armonizan con los del agua.",
+ 17:"Dentro del hogar, se junta el calor que viene del cielo y el calor que brota de las entrañas de la tierra: Xiuhtecuhtli y Huehueteotl.",
+ 19:"Xipe Totec e Itztapaltotec pertenecen al contexto cuando suceden los cambios de piel de la tierra poniendo orden en toda la creación."
+};
 function textoCuenta(o){
+ const vistos=new Set(),
+  libro=campo=>{const m=M(campo),r=m.filter(([k,n])=>NAT[n]&&!vistos.has(n)).map(([k,n])=>{vistos.add(n);return(m.length>1?k+": ":"")+NAT[n]});return r.length?" — "+r.join("  ·  "):""},
+  ac=(rotulo,campo,texto)=>et("acomp",rotulo)+": "+E(campo)+(texto?" — "+texto:libro(campo));
  const n=o.nem?o.nn:o.n,nz=o.nem?o.nzz:o.nz+1,may=t=>t.charAt(0).toUpperCase()+t.slice(1),
   anio=i=>TR[[7,12,17,2][i]],d=SD[n-1],z=SN[nz-1],
   l=[et("rumbo","Rumbo")+": "+o.rb.slice(0,4).join(", "),"Tezcatlipoca del rumbo: "+E(o.rb[4]),""];
  if(o.hasT){l.push(et("momento","Momento")+": "+S[o.ms]+", "+TR[o.ms],et("hora","Hora")+": "+(o.im+1)+" · "+EB(FR[o.im][0]));
   if(o.um)l.push("Umbral: "+ms(o.um[0])+"  ↔  "+ms(o.um[1]));l.push("")}
  l.push("Tonalli – Día – Luz","Cuenta del día: "+NU[n-1]+" "+S[o.s]+" · "+may(NUE[n-1])+" "+TR[o.s],
-  et("acomp","Acompañante del signo")+": "+E(AC[o.s]),et("sdia","Señor del día")+": "+E(d[0]),et("volatil","Animal volátil")+": "+VG(d[1],false),et("acomp","Acompañante interno")+": "+E(d[2]),"",
+  ac("Acompañante del signo",AC[o.s]),et("sdia","Señor del día")+": "+E(d[0]),et("volatil","Animal volátil")+": "+VG(d[1],false),ac("Acompañante interno",d[2]),"",
   "Yohualli – Noche – Obscuridad",et("snoche","Señor de la noche")+": "+nz+", "+z[0]+", "+z[1],et("animal","Animal")+": "+z[2]+", "+ANI[z[2]],"",
   "Trecena y veintena");
  if(o.nem)l.push(et("trecena","Trecena")+": sin definir (Nemontemi)","Cempohualli – Veintena: Nemontemi (día "+o.nd+" de 5)");
- else l.push(et("trecena","Trecena")+": Ce "+S[o.st]+", Uno "+TR[o.st],et("acomp","Acompañante de la trecena")+": "+E(TC[o.t0]),
-  "Cempohualli – Veintena: "+VE[o.v][0]+", "+VE[o.v][1]+" (veintena "+(o.v+1)+") — "+VT[o.v],et("acomp","Acompañante de la veintena")+": "+E(VE[o.v][2]));
+ else l.push(et("trecena","Trecena")+": Ce "+S[o.st]+", Uno "+TR[o.st],ac("Acompañante de la trecena",TC[o.t0],NAT_TREC[o.t0]),
+  "Cempohualli – Veintena: "+VE[o.v][0]+", "+VE[o.v][1]+" (veintena "+(o.v+1)+") — "+VT[o.v],ac("Acompañante de la veintena",VE[o.v][2]));
  l.push("","Año y atado de años","Xiuitl – Año: "+o.Nn+"-"+PO[o.P]+" · "+may(NUE[o.Nn-1])+" "+anio(o.P),
-  et("acomp","Acompañante del año")+": "+E(TP[o.tb][o.row]),et("acomp","Acompañantes del portador")+": "+E(YRT[o.P][0]),
-  "Tlalpilli – Atado de años: Ce "+PO[o.tb]+", Uno "+anio(o.tb),et("acomp","Acompañante del atado")+": "+E(TP[o.tb][0]));
+  ac("Acompañante del año",TP[o.tb][o.row]),ac("Acompañantes del portador",YRT[o.P][0]),
+  "Tlalpilli – Atado de años: Ce "+PO[o.tb]+", Uno "+anio(o.tb),ac("Acompañante del atado",TP[o.tb][0]));
  if(o.um||o.Y<1610||o.Y>2051){l.push("");
   if(o.um)l.push("· La hora cae en un umbral entre dos Momentos: cuentan los dos lados.");
   if(o.Y<1610||o.Y>2051)l.push("· Año fuera del rango verificado de la Tabla 7 (1610–2051).")}
