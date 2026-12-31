@@ -61,6 +61,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .ir{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 26px;margin-top:22px}
 .ir a{display:inline-flex;align-items:center;min-height:44px;font:italic 400 20px/1.2 var(--serif);color:var(--oro-vivo);text-decoration:underline;text-decoration-color:var(--oro-borde-med);text-underline-offset:6px;transition:color var(--t-fast)}
 .ir a:hover{color:var(--blanco)}
+.ir a.cta-btn:hover{color:#0A0806}
+.ir{row-gap:12px}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @keyframes dibuja{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
@@ -399,10 +401,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 <section class="parte t-base" id="reloj">
 <header class="hero">
 <p class="eyebrow">Correlación Arturo Meza</p>
-<h1 class="h1">El Tonalpohualli <em>de ahora</em></h1>
+<h1 class="h1"><em>Reloj</em></h1>
 <div class="linea"></div>
 <p class="promesa" id="fechaReloj">&nbsp;</p>
-<nav class="ir" aria-label="Partes de la página"><a href="#mecanismo">Mecanismo</a><a href="#calculadora">Calculadora</a></nav>
+<nav class="ir" aria-label="Partes de la página"><a class="cta-btn" href="#mecanismo">Mecanismo</a><a class="cta-btn" href="#calculadora">Calculadora</a></nav>
 </header>
 
 <div class="card cr">
@@ -428,7 +430,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 <!-- ═══════════ 2 · MECANISMO ═══════════ -->
 <section class="parte t-mec" id="mecanismo">
 <header class="hero">
-<p class="h1" role="heading" aria-level="2">Mecanismo del <em>Cauhpohualli</em></p>
+<p class="h1" role="heading" aria-level="2"><em>Cauhpohualli</em></p>
 <p class="sub">La cuenta del tiempo</p>
 <div class="linea"></div>
 <p class="promesa" id="cuando">&nbsp;</p>
@@ -448,7 +450,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 </div>
 
 <div class="secs">
-<details class="sec" id="lectura"><summary>Lectura de este momento</summary><div class="cu"><div class="lt"><span>Del centro hacia afuera. Toca una línea para ver su aro.</span><span>cambia en</span></div><div id="lee"></div></div></details>
+<details class="sec" id="lectura" hidden><summary>Lectura de este momento</summary><div class="cu"><div class="lt"><span>Del centro hacia afuera. Toca una línea para ver su aro.</span><span>cambia en</span></div><div id="lee"></div></div></details>
 <details class="sec" id="engranes"><summary>Los engranes</summary><div class="cu"><p>El mismo empujón mueve todas las ruedas del día. Como tienen distinto número de lugares, tardan en volver a encontrarse, y de ese desfase nace la cuenta.</p>
 <div class="fila"><button type="button" data-paso="1440">+1 día</button><button type="button" data-paso="18720">+13 días</button><button type="button" data-paso="525960">+1 año</button><button type="button" id="ahora2">Ahora</button></div>
 <div class="par ing"><figure><svg id="tren1" viewBox="0 0 640 300" role="img" aria-label="Engranes del día: numeral de 13, signo de 20, noche de 9"></svg><figcaption id="cap1"></figcaption></figure>
@@ -505,7 +507,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 <p class="h1" role="heading" aria-level="2">Calculadora del <em>Tonalpohualli</em></p>
 <div class="linea"></div>
 <p class="promesa">Mapa del Ihiyotl (el primer aliento)</p>
-<p class="intro">Escribe el nombre, fecha, y lugar de nacimiento; si no sabes la hora, déjala vacía.</p>
 </header>
 
 <div class="card"><div class="g">
